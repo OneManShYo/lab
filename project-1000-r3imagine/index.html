@@ -870,7 +870,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
     <div class="pra-x pf-lanes pra-lanes" id="prLanes"></div>
     <div class="pra-roll" id="prRollBox"><canvas id="prRoll"></canvas></div>
     <div class="pra-x pra-status" id="prStatus"></div>
-    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V13]</div>
+    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V14]</div>
     <div class="pr-bottom">
       <div class="pr-plur">PLUR</div>
     </div>
@@ -883,7 +883,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
   <div class="header">
     <div class="hdr-left">
       <span class="brand"><span id="brandTxt">ONEMANSHYO</span> <span class="sub">vizzie app</span></span>
-      <span class="ver">[Lab&nbsp;YouTube&nbsp;V13]</span>
+      <span class="ver">[Lab&nbsp;YouTube&nbsp;V14]</span>
     </div>
     <div class="hdr-right">
       <span class="hdr-desc" id="descTxt">Music makes magic!</span>
@@ -3287,10 +3287,10 @@ const P1000_WGSL = `
 // @desc Blender's default cube (2 m, default material grey) on ASSET_BG, front orthographic: AUTHORING's start for an object
 // Default Cube: the authoring template with Blender's default cube as its content, for authoring a single object (an asset) that later goes into a scene. 3D asset (R14).
 // V01 (2026-12-10, V1.8.16c, BLOG0785): a 1 m cube on its own framing. V02 (V1.8.16d): on the one template structure (TPL_FRAME camera, shared harness); Blender's 2 m cube.
-// Content (2026-12-10): the Project 1000 R3magine cycle, everything on Project1000_TopView_V32, in place of the cube. V05: V04's music mapping taken out. V06: exploded CDJ, mixer and DJ out; LED timer top right, Ø 1 m. V07: lights red, blue, white, off by section; spotlight on with the lights off. V08: the LED timer counts the 1,000 tracks from the track mapping. V09: its top shows the elapsed time. V10: white world lit by the red lights. V11: lit in red, blue, white by section, the spotlight with the lights off. V12: white first, everything in its standard colour. V13: the light boxes edged. V14: screens black on the white decks. V15: white lights wash like the others; full white in the last section only. V16: the DJ in yellow, red and white. V17: the DJ moves unit to unit on the track mapping. V18: skin-tone arms. V19: the clock's disc dark blue-purple. V20: head nods to the drums, arms swing to the bass. V21: the DJ moves at most two units, slides or steps round. V22: arm swing 1 to 3 x, per track. V23: the body twists on the travel ring. V24: he bobs on the travel ring. V25: no spotlight pool. V26: no off state, the lights cycle white, red, blue. V27: the posts orbit, strobe, pulse and spin. V28: the spotlight lights the centre in the shortest paces. V29: the posts lap the truss once a bar. V30: posts strobe on the kick; packed with the mix's first 5 minutes. V31: a 1 m can top left with the JNO logo. V32: the spotlight strobes on the kick. V33: two cans at the bottom, JNO and Juice. V34: clock top left, Yobot Squint top right. V35: spotlight strobe on the highest pace. V36: CDJ screens show track numbers in blue; nothing before the music starts; Yobot black, strobing with the spotlight; dark grey canvas. Opens in the top view (VIEW 5) framed as the drawing (SCALE 0.7538).
+// Content (2026-12-10): the Project 1000 R3magine cycle, everything on Project1000_TopView_V32, in place of the cube. V05: V04's music mapping taken out. V06: exploded CDJ, mixer and DJ out; LED timer top right, Ø 1 m. V07: lights red, blue, white, off by section; spotlight on with the lights off. V08: the LED timer counts the 1,000 tracks from the track mapping. V09: its top shows the elapsed time. V10: white world lit by the red lights. V11: lit in red, blue, white by section, the spotlight with the lights off. V12: white first, everything in its standard colour. V13: the light boxes edged. V14: screens black on the white decks. V15: white lights wash like the others; full white in the last section only. V16: the DJ in yellow, red and white. V17: the DJ moves unit to unit on the track mapping. V18: skin-tone arms. V19: the clock's disc dark blue-purple. V20: head nods to the drums, arms swing to the bass. V21: the DJ moves at most two units, slides or steps round. V22: arm swing 1 to 3 x, per track. V23: the body twists on the travel ring. V24: he bobs on the travel ring. V25: no spotlight pool. V26: no off state, the lights cycle white, red, blue. V27: the posts orbit, strobe, pulse and spin. V28: the spotlight lights the centre in the shortest paces. V29: the posts lap the truss once a bar. V30: posts strobe on the kick; packed with the mix's first 5 minutes. V31: a 1 m can top left with the JNO logo. V32: the spotlight strobes on the kick. V33: two cans at the bottom, JNO and Juice. V34: clock top left, Yobot Squint top right. V35: spotlight strobe on the highest pace. V36: CDJ screens show track numbers in blue; nothing before the music starts; Yobot black, strobing with the spotlight; dark grey canvas. V37: Yobot's eyes and cups flash two triplets at 50 % white as a highest-pace span starts. V38: cans 25 % shorter, 25 % wider; Yobot's eyes and cups drift through slime green every bar. V39: cans black; the 8 lights pulse 10 % on the beat; white equipment only 10 % tinted; 1/16 strobe on the last bar of the top pace; Squint and the cans on discs like the clock. V40: the colour graded: truss full, bar counter 70 %, equipment counter 40 %, equipment 10 %; Squint's green cycles once a section. V41: framing baked in, SCALE default 1. Opens in the top view (VIEW 5) framed as the drawing (SCALE 0.7538).
 // Size: the plan 9.4 x 5.3 m (the drawing's frame); the truss Ø 3.556 m
 // Run date: 2026-12-10
-` + TPL_HARNESS.replace('@setting VIEW settings[4].x 0 6 1 1 |', '@setting VIEW settings[4].x 0 6 1 5 |').replace('SCALE settings[0].x 0.25 4 0.05 1 |', 'SCALE settings[0].x 0.25 4 0.05 0.7538 |') + `
+` + TPL_HARNESS.replace('@setting VIEW settings[4].x 0 6 1 1 |', '@setting VIEW settings[4].x 0 6 1 5 |') + `
 // ======== CONTENT: Project 1000 R3magine cycle (R19), in place of the cube (Wes 2026-12-10). The whole of Project1000_TopView_V32 (V04), laid flat on the ground (Y = 0), seen from the top (VIEW 5). ========
 // Plan: X right, -Z up the screen in the top view (the drawing's +Y); metres. The ring centre on the origin. Opens framed as the drawing: SCALE 0.7538 (5.306 m tall), VIEW 5.
 // Back to front, as on the drawing: 06 BAR COUNTER · 07 EQUIPMENT COUNTER · 04 TRUSS · 05 TRUSS POSTS 1-4 · 01 CDJ-3000s 1-16 and 02 DJM-A9s 1-4 · 03 DJ · 08 LIGHTS 1-8 · 09 SPOTLIGHT;
@@ -3330,6 +3330,18 @@ const P1000_WGSL = `
 // V36 (Wes): 01 CDJ screens: one line of blue digits, the next track each deck plays; the deck he is at shows the counter's number, the rest count up from there.
 //   13 YOBOT SQUINT black; the canvas dark grey, never black: a touch lighter round the ring and the lights.
 //   Nothing happens until the music starts (bar 1, where the drums come in, 2.31 s): lights, spotlight, posts and screens off before it. 13 YOBOT SQUINT: eyes and cups strobe white with the spotlight (highest pace).
+// V37 (Wes): 13 YOBOT SQUINT: eyes and cups flash at 50 % white, two triplets (tap tap tap, tap tap tap) at the start of each highest-pace span, then stop.
+// V38 (Wes): 11 CANS 25 % shorter and 25 % wider (about 0.50 x 0.75 m); the logos unchanged.
+//   13 YOBOT SQUINT: eyes and cups drift into slime green (#7FFF00) and back, a full cycle every bar; the triplet taps over it.
+// V39 (Wes): 11 CANS black, like Squint (was red); the ends and logos unchanged.
+//   08 LIGHTS 1-8 pulse: up to 10 % bigger on every beat, easing back (as the posts' pulse)
+//   The white parts (equipment, counters, truss) take only 10 % of the lights' colour; the floor between takes it all.
+//   09 SPOTLIGHT: on the last bar of each highest-pace span, a rapid 1/16 note flash (four a beat) in place of the kick.
+//   13 YOBOT SQUINT on a Ø 1 m disc like the clock's (#241B4D), 25 % smaller.
+//   11 CANS each on a Ø 1 m disc the same, 10 % smaller (about 0.45 x 0.67 m); the logos as they were.
+// V40 (Wes): the lights' colour graded by part: truss (ring 1) and floor 100 %, bar counter (ring 2) 70 %, equipment counter 40 %, equipment 10 %; brightness unchanged.
+//   13 YOBOT SQUINT: the slime green drift now takes the whole section for one cycle (was one bar).
+// V41 (Wes): the framing baked into the content (P1K_FIT 0.7538); SCALE's default back to 1, so the stage shows the whole plan even where SCALE opens at 1.
 // Units drawn shape for shape from Wes's SVGs (millimetres), backgrounds left out (R17); the LED timer from Blocks/LCD Counter/OMS_Vizzie_Beta_V1_8_16d_LEDTimer_V01.
 const CUBE_SHOW: f32 = 1.;                      // the object: 1 = shown (AUTHORING's OBJECTS TOGGLE switches it in its preview copy only)
 fn cdjRect(p: vec2<f32>, c: vec2<f32>, hs: vec2<f32>, r: f32) -> f32 { let q = abs(p - c) - hs + vec2(r); return length(max(q, vec2(0.))) + min(max(q.x, q.y), 0.) - r; }
@@ -3781,7 +3793,8 @@ const UNIT_TRACKS = array<u32, 500>(   // V36: the tracks each unit plays (DJ_UN
   0x01450121u, 0x01490147u, 0x0150014Eu, 0x015D0153u, 0x01850182u, 0x01FB0192u, 0x02420209u, 0x027A0245u, 0x0289027Eu, 0x028E028Bu,
   0x02A502A3u, 0x02AB02A9u, 0x02F102AFu, 0x02FA02F7u, 0x0310030Cu, 0x03160312u, 0x034B0343u, 0x03730350u, 0x03B2038Cu, 0x03C703B4u);
 const LCD_BLUE = vec3<f32>(0.0, 0.55, 1.0);
-const YB_BLACK = vec3<f32>(0., 0., 0.);   // V36: 13 YOBOT SQUINT black
+const YB_BLACK = vec3<f32>(0., 0., 0.);
+const SLIME_GREEN = vec3<f32>(0.4980, 1.0, 0.0);   // V38: #7FFF00, Yobot's eyes and cups on the bar   // V36: 13 YOBOT SQUINT black
 const BG_FAR = 0.10;    // V36: the canvas: never true black; the darkest grey away from the ring
 const BG_NEAR = 0.16;   // V36: a touch lighter round the ring and the lights, fading out   // V36: the CDJ screens' track number, blue
 fn unitTrack(i: u32, n: u32) -> u32 {      // V36: the next track unit i plays from track n on (n itself if he plays it there); past its last, its last
@@ -4735,7 +4748,9 @@ fn yobotParts(ph: vec2<f32>) -> YB {
 // coverage of one signed distance over one pixel
 fn ybCover(d: f32, px: f32) -> f32 { return 1. - smoothstep(-px, px, d); }
 struct CubeHit { cov: f32, col: vec3<f32>, };
-fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x, z); t: music time, beats
+const P1K_FIT: f32 = 0.7538;   // V41: the framing baked into the content (was the SCALE default 0.7538), so it fits the stage at SCALE 1 wherever it plays
+fn p1k_draw(q0: vec2<f32>, pxm0: f32, t: f32) -> CubeHit {   // q0: plan metres (x, z); t: music time, beats
+  let q = q0 / P1K_FIT; let pxm = pxm0 / P1K_FIT;          // V41: the whole plan at 0.7538 of its size: 8 m wide fits the 16:9 frame
   var h = CubeHit(0., vec3(0.));
   if (CUBE_SHOW < 0.5) { return h; }
   var L = CdjLayer(vec3(0.), 0.);                         // what the lights fall on (white, edged)
@@ -4743,9 +4758,11 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
   let px = max(pxm * 1000., 1e-4);
   let m = vec2(q.x, -q.y) * 1000.;                         // the drawing's millimetres: x right, y up
   let r = length(m);
+  var eqD = 1e9;                                           // V40: distance to the nearest unit (CDJ or mixer)
   let live = u.v[1].y >= 1.;                               // V36: the music has started: the drums come in on bar 1 (2.31 s); bar 0 is the YouTube video's silence, so nothing happens before it
   let pace = amuRow(4u, i32(u.v[3].w));
-  let hiStrobe = live && pace.lvl.y > 0.5 && pace.lvl.y < 1.5 && fract(t) < 0.15;   // V35/V36: the highest pace spans (pace level 1), a white flash on every kick (the first 15 % of the beat)
+  let lastBar = t - pace.pos.x >= pace.pos.y - 4.;       // V39: the span's last bar
+  let hiStrobe = live && pace.lvl.y > 0.5 && pace.lvl.y < 1.5 && select(fract(t) < 0.15, fract(t * 4.) < 0.5, lastBar);   // V39: its last bar a rapid 1/16 flash   // V35/V36: the highest pace spans (pace level 1), a white flash on every kick (the first 15 % of the beat)
   if (r < 2300.) {
     L = litOver(L, max(r - 1778., 1382. - r), COL_BAR, px);         // 06 BAR COUNTER, 396 mm, outer edge at the truss's
     L = litOver(L, max(r - 1487., 979. - r), COL_EQUIP, px);        // 07 EQUIPMENT COUNTER, the fronts to 50 mm past the mixers
@@ -4756,6 +4773,7 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
       for (var i = 0u; i < 20u; i++) {                      // 01 CDJ-3000s 1-16, 02 DJM-A9s 1-4
         let u = RING[i]; let d = (q - u.xy) * 1000.;
         let l = vec2(u.z * d.x + u.w * d.y, -u.w * d.x + u.z * d.y);
+        eqD = min(eqD, select(cdjRect(l, vec2(0., 15.), vec2(203.7, 229.15), 3.), cdjRect(l, vec2(0.), vec2(144.5, 206.), 3.), RING_TYPE[i] == 0u));   // V40: the units' outlines, for the light's tint
         if (RING_TYPE[i] == 0u) { if (abs(l.x) < 146. && abs(l.y) < 208.) { L = artCdj(L, l + vec2(164.5, 227.), px);
           let sp = vec2(l.x, -(l.y + 227. - 101.5));          // V36: the touchscreen, y up, from its centre (art 164.5, 101.5)
           if (abs(sp.x) < 88. && abs(sp.y) < 50.) {            // one line of blue digits: the next track this deck plays (the deck he is at: the counter's number)
@@ -4771,7 +4789,7 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
     let al = (round(a / 0.7853982)) * 0.7853982;             // 08 LIGHTS 1-8: 250 x 125 mm, 250 mm outside the truss
     let lc = vec2(cos(al), sin(al)) * 2090.5; let ll = m - lc; let cl = cos(al); let sl = sin(al);
     let ls = u32(max(u.v[5].x, 0.)) % 3u;                   // the section's light state: 0 white · 1 red · 2 blue (V26: no off state; the lights are always on)
-    E = edgeOver(E, cdjRect(vec2(cl * ll.x + sl * ll.y, -sl * ll.x + cl * ll.y), vec2(0.), vec2(62.5, 125.), 0.), select(vec3(0.), LIGHT_CYCLE[ls], live), px);
+    E = edgeOver(E, cdjRect(vec2(cl * ll.x + sl * ll.y, -sl * ll.x + cl * ll.y), vec2(0.), vec2(62.5, 125.) * select(1., 1. + 0.1 * pow(1. - fract(t), 2.), live), 0.), select(vec3(0.), LIGHT_CYCLE[ls], live), px);   // V39: up to 10 % bigger on the beat, easing back
     // 09 SPOTLIGHT's housing is not drawn (V28): only its light shows, below
     if (r > 1550. && r < 1910.) {                             // 05 TRUSS POSTS 1-4, on the music (V27, V29): a full lap of the truss every bar, a strobe and a pulse on every beat
       let orbit = select(0., fract(t / 4.) * 6.2831853, live);   // V36: still until the music starts                  // V29: round the truss, a full lap every bar (1, 2, 3, 4), like bearings
@@ -4794,17 +4812,24 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
       let bob = 1. - 0.10 * pose.out * (0.5 - 0.5 * cos(6.2831853 * t));   // V24: out on the travel ring he bobs, knees bending once a beat: up to 10 % smaller from above
       let ax = vec2(-pose.f.y, pose.f.x); E = djOwn(E, vec2(dot(dd, ax), -dot(dd, pose.f)) / bob, vec2(0.), px / bob, nod, swing, pose.tw); }   // 09 SPOTLIGHT, Ø 300 mm, over the centre: on while the lights are off
   }
-  if (abs(m.x - 3500.) < 500. && abs(m.y - 1500.) < 400.) {   // 13 YOBOT SQUINT (V34): top right, where the clock was (X 3 to 4, Y 1 to 2); the template's own Yobot, 0.9 m wide, white, eyes and cups open
-    let ys = 490.; let yb = yobotParts((m - vec2(3500., 1500.)) / ys);   // logo units (about 1.83 wide)
+  if (length(m - vec2(3500., 1500.)) < 520.) {   // 13 YOBOT SQUINT (V34): top right, where the clock was (X 3 to 4, Y 1 to 2); the template's own Yobot, 0.9 m wide, white, eyes and cups open
+    E = cdjOver(E, length(m - vec2(3500., 1500.)) - 500., LED_BODY, px);   // V39: on a Ø 1 m disc, the clock's, for the symmetry
+    let ys = 367.5; let yb = yobotParts((m - vec2(3500., 1500.)) / ys);   // logo units (about 1.83 wide); V39: 25 % smaller (about 0.67 m) to sit in the disc
     E = cdjOver(E, min(yb.hp, min(yb.dome, yb.mouth)) * ys, YB_BLACK, px);   // V36: black, as in the app; eyes and cups open to the canvas
-    if (hiStrobe) { E = cdjOver(E, min(min(yb.eyeR, yb.eyeL), min(yb.cupR, yb.cupL)) * ys, vec3(1.), px); }   // V36: eyes and cups strobe white with the spotlight (highest pace)
+    if (live) { let ysec = amuRow(0u, i32(u.v[5].x)); let yg = 0.5 - 0.5 * cos(clamp((t - ysec.pos.x) / max(ysec.pos.y, 1.), 0., 1.) * 6.2831853);   // V38: eyes and cups drift into slime green and back; V40: a full cycle every section (was every bar)
+      let yd = min(min(yb.eyeR, yb.eyeL), min(yb.cupR, yb.cupL)) * ys; let yk = clamp(0.5 - yd / px, 0., 1.) * yg;
+      E = CdjLayer(E.c * (1. - yk) + SLIME_GREEN * yk, E.a * (1. - yk) + yk); }
+    let ye = t - pace.pos.x;                                 // V37: beats into the pace span
+    let ytap = live && pace.lvl.y > 0.5 && pace.lvl.y < 1.5 && ye >= 0. && ye < 2. && fract(ye * 3.) < 0.4;   // V37: at the start of a highest-pace span: tap tap tap, tap tap tap (triplets over its first two beats), then nothing
+    if (ytap) { E = cdjOver(E, min(min(yb.eyeR, yb.eyeL), min(yb.cupR, yb.cupL)) * ys, vec3(0.5), px); }   // V37: eyes and cups at 50 % white
   }
   for (var ci = 0; ci < 2; ci++) {                          // 11 CANS (V33): bottom left with the JNO logo, bottom right with the Juice logo; side on, 1 m tall
     let cc = select(vec2(3500., -1500.), vec2(-3500., -1500.), ci == 0);   // X -4 to -3 / 3 to 4, Y -2 to -1
-    if (abs(m.x - cc.x) < 230. && abs(m.y - cc.y) < 520.) {
-      let k = 1000. / 133.; let e3 = (m - cc) / k;           // can millimetres, centre at its middle (53 x 133 mm x 7.52)
-      E = edgeOver(E, cdjRect(e3, vec2(0.), vec2(26.5, 66.5), 3.) * k, CAN_ALU, px);
-      E = edgeOver(E, cdjRect(e3, vec2(0., (6.6 + 123.3) * 0.5 - 66.5), vec2(26.5, (123.3 - 6.6) * 0.5), 0.) * k, CAN_RED, px);
+    if (length(m - cc) < 520.) {
+      E = cdjOver(E, length(m - cc) - 500., LED_BODY, px);   // V39: on a Ø 1 m disc, as the clock and Squint
+      let k = 1000. / 133. * 0.9; let ks = vec2(k * 1.25, k * 0.75); let e3 = (m - cc) / ks;   // V39: 10 % smaller to sit in the disc (about 0.45 x 0.67 m); can millimetres, centre at its middle; V38: 25 % wider, 25 % shorter (about 0.50 x 0.75 m)
+      E = edgeOver(E, cdjRect(e3, vec2(0.), vec2(26.5, 66.5), 3.) * ks.y, CAN_ALU, px);
+      E = edgeOver(E, cdjRect(e3, vec2(0., (6.6 + 123.3) * 0.5 - 66.5), vec2(26.5, (123.3 - 6.6) * 0.5), 0.) * ks.y, YB_BLACK, px);   // V39: black, like Squint
       let lw = 0.34;                                         // each logo 340 mm wide, centred on the can
       if (ci == 0) {                                         // JNO, from Blocks/Decals/JNO
         let lq = (m - cc) / 1000. / lw + vec2(0., JNO_HALF.y);
@@ -4834,7 +4859,10 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
   if (u.v[5].x >= amuT.head[0].y - 1.) { light = vec3(1.); }
   if (!live) { light = vec3(0.); }                          // V36: the lights off until the music starts
   light = max(light, vec3(mix(BG_FAR, BG_NEAR, 1. - smoothstep(2000., 3600., r))));   // V36: the canvas floor: dim grey, a little lighter round the ring and lights, never black   // V15: the last AMU section only: everything in its standard colour, all over (house lights up)
-  let lit = albedo * light;
+  let kz = select(1., select(0.7, 0.4, r < 1487.), r > 979. && r < 1679.);   // V40: how much of the lights' colour each part takes: truss (ring 1) and floor 100 %, bar counter (ring 2) 70 %, equipment counter 40 %
+  let kc = mix(kz, 0.1, 1. - smoothstep(-px, px, eqD));    //   the equipment itself 10 %
+  let lw = mix(vec3(max(light.r, max(light.g, light.b))), light, kc);   //   as bright, less colour take only 10 % of the lights' colour: as bright, mostly white
+  let lit = albedo * lw;
   h.cov = 1.; h.col = E.c + lit * (1. - E.a);
   return h; }
 // tplDraw: the content drawn over the template's background
@@ -9146,7 +9174,7 @@ main().catch(e=>{ note('Error: '+e.message); });
     e.preventDefault(); e.stopPropagation(); const L=document.getElementById('labLibSec'), off=!L.classList.contains('pr-libcol'); window.__glide(L,()=>L.classList.toggle('pr-libcol',off)); showMessage('LIBRARY: list '+(off?'hidden':'shown'),'state'); },true); })();
 </script>
 <script>
-// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V13, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
+// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V14, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
 // Not a build. The question: can PLAY's deck run on YouTube's player (IFrame Player API) for its sound, with the AMU made from the master driving the
 // clock and the shader, PLAY's transport, scrubbing and the chips driving the player? The player's time is the position; Vizzie never gets its audio.
 // The source object has the same shape as makeDeckAudio's (currentTime, play, pause, paused, rate, lockAt, gain, pre), so the deck code is untouched.
