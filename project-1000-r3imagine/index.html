@@ -870,7 +870,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
     <div class="pra-x pf-lanes pra-lanes" id="prLanes"></div>
     <div class="pra-roll" id="prRollBox"><canvas id="prRoll"></canvas></div>
     <div class="pra-x pra-status" id="prStatus"></div>
-    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V11]</div>
+    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V12]</div>
     <div class="pr-bottom">
       <div class="pr-plur">PLUR</div>
     </div>
@@ -883,7 +883,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
   <div class="header">
     <div class="hdr-left">
       <span class="brand"><span id="brandTxt">ONEMANSHYO</span> <span class="sub">vizzie app</span></span>
-      <span class="ver">[Lab&nbsp;YouTube&nbsp;V11]</span>
+      <span class="ver">[Lab&nbsp;YouTube&nbsp;V12]</span>
     </div>
     <div class="hdr-right">
       <span class="hdr-desc" id="descTxt">Music makes magic!</span>
@@ -3275,6 +3275,537 @@ fn tplDraw(bg: vec3<f32>, ro: vec3<f32>, rd: vec3<f32>, sun: vec3<f32>, pxm: f32
       let cov = clamp(0.5 - shapeDist(h, P.x, P.y) / ha, 0., 1.);
       col = mix(col, stdGrade(INK[P.z]), cov);           // head tone
     }
+  }
+  return col; }
+` + TPL_FS;
+// Lab V12 (Wes): the Project 1000 R3imagine shader, from Library/02_Visuals/Cycles/Project 1000/Shader/OMS_Vizzie_Beta_V1_8_16d_Project1000_V23.html (its Default Cube content), PLAY's shader in this lab; the default scene stays as the fallback
+const P1000_WGSL = `
+// OMS_Vizzie_Shader_DefaultCube_V02.wgsl
+// @title Project 1000 R3imagine
+// @author Wes Smith
+// @type asset
+// @desc Blender's default cube (2 m, default material grey) on ASSET_BG, front orthographic: AUTHORING's start for an object
+// Default Cube: the authoring template with Blender's default cube as its content, for authoring a single object (an asset) that later goes into a scene. 3D asset (R14).
+// V01 (2026-12-10, V1.8.16c, BLOG0785): a 1 m cube on its own framing. V02 (V1.8.16d): on the one template structure (TPL_FRAME camera, shared harness); Blender's 2 m cube.
+// Content (2026-12-10): the Project 1000 R3magine cycle, everything on Project1000_TopView_V32, in place of the cube. V05: V04's music mapping taken out. V06: exploded CDJ, mixer and DJ out; LED timer top right, Ø 1 m. V07: lights red, blue, white, off by section; spotlight on with the lights off. V08: the LED timer counts the 1,000 tracks from the track mapping. V09: its top shows the elapsed time. V10: white world lit by the red lights. V11: lit in red, blue, white by section, the spotlight with the lights off. V12: white first, everything in its standard colour. V13: the light boxes edged. V14: screens black on the white decks. V15: white lights wash like the others; full white in the last section only. V16: the DJ in yellow, red and white. V17: the DJ moves unit to unit on the track mapping. V18: skin-tone arms. V19: the clock's disc dark blue-purple. V20: head nods to the drums, arms swing to the bass. V21: the DJ moves at most two units, slides or steps round. V22: arm swing 1 to 3 x, per track. V23: the body twists on the travel ring. Opens in the top view (VIEW 5) framed as the drawing (SCALE 0.7538).
+// Size: the plan 9.4 x 5.3 m (the drawing's frame); the truss Ø 3.556 m
+// Run date: 2026-12-10
+` + TPL_HARNESS.replace('@setting VIEW settings[4].x 0 6 1 1 |', '@setting VIEW settings[4].x 0 6 1 5 |').replace('SCALE settings[0].x 0.25 4 0.05 1 |', 'SCALE settings[0].x 0.25 4 0.05 0.7538 |') + `
+// ======== CONTENT: Project 1000 R3magine cycle (R19), in place of the cube (Wes 2026-12-10). The whole of Project1000_TopView_V32 (V04), laid flat on the ground (Y = 0), seen from the top (VIEW 5). ========
+// Plan: X right, -Z up the screen in the top view (the drawing's +Y); metres. The ring centre on the origin. Opens framed as the drawing: SCALE 0.7538 (5.306 m tall), VIEW 5.
+// Back to front, as on the drawing: 06 BAR COUNTER · 07 EQUIPMENT COUNTER · 04 TRUSS · 05 TRUSS POSTS 1-4 · 01 CDJ-3000s 1-16 and 02 DJM-A9s 1-4 · 03 DJ · 08 LIGHTS 1-8 · 09 SPOTLIGHT;
+// the exploded parts left of the -2.5 m divider, centred on X -3.608 m: CDJ-3000 (Y 2), DJM-A9 (Y 1), DJ (Y 0), 10 LED TIMER (Y -1, face on, Ø 500 mm), 11 CAN (Y -2, side on, 3.5 x);
+// 12 PATCH CABLES 1-4 (X 2.25 to 2.75 m, Y -1.4 to -1.85 m).
+// V05: V04's music mapping taken out (Wes): nothing moves; the LED TIMER shows 00:04:20 and 0069 as on the drawing.
+// V06: the exploded CDJ-3000, DJM-A9 and DJ taken out (each already has its place in the ring); 10 LED TIMER moved to the top right, Ø 1 m, centred X 3.5, Y 1.5 m.
+// V07 (Wes): 08 LIGHTS change colour on each AMU section: red, blue, white, off; 09 SPOTLIGHT goes on when the lights go off, and off when they come back.
+// V08 (Wes): 10 LED TIMER counts the tracks, 0001 to 1000, from the track mapping's table (TRACK_START).
+// V09 (Wes): 10 LED TIMER's top shows the elapsed time from 1.1.1, HH:MM:SS (a readout from the music clock, R24: nothing moves on seconds).
+// V10 (Wes): the lighting look, red first: the ground, rings, posts, equipment and DJ are white, edged, and seen only by the lights' red wash, black outside it.
+// V11 (Wes): the section cycle back on: the wash takes the lights' colour, red, blue, white; with the lights off, the spotlight's white pool lights the centre.
+// V12 (Wes): white first (white, red, blue, off); under white everything shows in its standard colour, all over.
+// V13 (Wes): the 8 light boxes get the same thin dark edge as everything else.
+// V14 (Wes): white deck skins: the screens black (each CDJ's touchscreen, each A9's beat FX screen); every other surface stays white, edged.
+// V15 (Wes): white lights light the circle like red and blue (the same wash, black outside); everything all-white only in the last AMU section.
+// V16 (Wes): 03 DJ always in his colours: Yellow Man head, red body, white arms; one red (#FF0000) for the DJ's body, the can and the clock digits.
+// V17 (Wes): 03 DJ moves from unit to unit on the track mapping, by the travel ring, one beat a move; starts at the CDJ clockwise of the bottom mixer.
+// V18 (Wes): 03 DJ's arms skin tone (#C68C6A).
+// V19 (Wes): 10 LED TIMER's disc dark blue-purple (#241B4D).
+// V20 (Wes): 03 DJ: the head nods toward the equipment to the drums; the arms swing at the shoulders, 5 degrees, to the bass; the body as it was.
+// V21 (Wes): 03 DJ moves at most two units left or right; half of each track at the deck, half moving; one along he slides, two along he steps back and round.
+// V22 (Wes): 03 DJ's arm swing 1 to 3 times bigger (5 to 15 degrees), set per track from the track mapping.
+// V23 (Wes): 03 DJ's body twists, up to 20 degrees, while he is out on the travel ring (the two-unit moves).
+// Units drawn shape for shape from Wes's SVGs (millimetres), backgrounds left out (R17); the LED timer from Blocks/LCD Counter/OMS_Vizzie_Beta_V1_8_16d_LEDTimer_V01.
+const CUBE_SHOW: f32 = 1.;                      // the object: 1 = shown (AUTHORING's OBJECTS TOGGLE switches it in its preview copy only)
+fn cdjRect(p: vec2<f32>, c: vec2<f32>, hs: vec2<f32>, r: f32) -> f32 { let q = abs(p - c) - hs + vec2(r); return length(max(q, vec2(0.))) + min(max(q.x, q.y), 0.) - r; }
+fn cdjPoly8(p: vec2<f32>, v: array<vec2<f32>, 8>, n: u32) -> f32 {
+  var d = dot(p - v[0], p - v[0]); var s = 1.; var j = n - 1u;
+  for (var i = 0u; i < n; i++) {
+    let e = v[j] - v[i]; let w = p - v[i]; let b = w - e * clamp(dot(w, e) / dot(e, e), 0., 1.); d = min(d, dot(b, b));
+    let c1 = p.y >= v[i].y; let c2 = p.y < v[j].y; let c3 = e.x * w.y > e.y * w.x;
+    if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) { s = -s; }
+    j = i; }
+  return s * sqrt(d); }
+fn cdjCapsule(p: vec2<f32>, a: vec2<f32>, b: vec2<f32>, r: f32) -> f32 { let pa = p - a; let ba = b - a; let h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h) - r; }
+struct CdjLayer { c: vec3<f32>, a: f32, };     // premultiplied colour and coverage
+fn cdjOver(l: CdjLayer, d: f32, c: vec3<f32>, px: f32) -> CdjLayer { let k = clamp(0.5 - d / px, 0., 1.); return CdjLayer(l.c * (1. - k) + c * k, l.a * (1. - k) + k); }
+// V10 (Wes): everything the lights fall on is white (the ground, the three rings, the posts, the equipment, the DJ); a thin dark edge keeps the parts apart.
+const LIT_EDGE = vec3<f32>(0.06, 0.06, 0.06);   // the edge line
+const LCD_BLACK = vec3<f32>(0.02, 0.02, 0.02);  // V14: the screens (CDJ touchscreen, A9 beat FX screen) black, as on a white deck skin
+fn litOver(l: CdjLayer, d: f32, c: vec3<f32>, px: f32) -> CdjLayer {   // white fill, then a 1.2 px edge on the shape's outline (c, its cryptomatte colour, unused)
+  let k = clamp(0.5 - d / px, 0., 1.); var o = CdjLayer(l.c * (1. - k) + vec3(k), l.a * (1. - k) + k);
+  let e = clamp(0.6 - (abs(d) - 0.6 * px) / px, 0., 1.); return CdjLayer(o.c * (1. - e) + LIT_EDGE * e, o.a * (1. - e) + e); }
+fn edgeOver(l: CdjLayer, d: f32, c: vec3<f32>, px: f32) -> CdjLayer {   // a fill in its own colour, then the same 1.2 px dark edge (V13: the light boxes)
+  let k = clamp(0.5 - d / px, 0., 1.); let o = CdjLayer(l.c * (1. - k) + c * k, l.a * (1. - k) + k);
+  let e = clamp(0.6 - (abs(d) - 0.6 * px) / px, 0., 1.); return CdjLayer(o.c * (1. - e) + LIT_EDGE * e, o.a * (1. - e) + e); }
+// CDJ-3000 art, SVG millimetres (box 20..309 x 21..433, centre 164.5, 227)
+fn artCdj(L0: CdjLayer, s: vec2<f32>, px: f32) -> CdjLayer {
+  var L = L0;
+  L = litOver(L, cdjRect(s, vec2(164.5, 240), vec2(144.5, 193), 3), vec3<f32>(0.1961, 0.0196, 0.4314), px);
+  L = litOver(L, cdjPoly8(s, array<vec2<f32>, 8>(vec2(20, 427), vec2(78, 427), vec2(88, 423), vec2(241, 423), vec2(251, 427), vec2(309, 427), vec2(309, 433), vec2(20, 433)), 8u), vec3<f32>(0.7804, 0.0314, 0.3569), px);
+  L = litOver(L, cdjRect(s, vec2(164.5, 34), vec2(101.5, 13), 2), vec3<f32>(0.0157, 0.0471, 0.4784), px);
+  L = litOver(L, cdjRect(s, vec2(85, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(149, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(181, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(213, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(245, 39.5), vec2(13, 3.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(164.5, 104), vec2(101.5, 57), 0), vec3<f32>(0.3490, 0.0431, 0.2392), px);
+  L = edgeOver(L, cdjRect(s, vec2(164.5, 101.5), vec2(87.5, 49.5), 0), LCD_BLACK, px);
+  L = litOver(L, cdjRect(s, vec2(34.5, 61), vec2(9.5, 9), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(52, 74)) - 6, vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, cdjRect(s, vec2(41.5, 96), vec2(16.5, 10), 2), vec3<f32>(0.0510, 0.4784, 0.4078), px);
+  L = litOver(L, length(s - vec2(41, 126)) - 4, vec3<f32>(0.1961, 0.7804, 0.4000), px);
+  L = litOver(L, cdjRect(s, vec2(32.5, 144.5), vec2(6.5, 3.5), 1), vec3<f32>(1.0000, 0.1176, 0.2588), px);
+  L = litOver(L, cdjRect(s, vec2(50.5, 144.5), vec2(6.5, 3.5), 1), vec3<f32>(1.0000, 0.1176, 0.2588), px);
+  L = litOver(L, cdjRect(s, vec2(282.5, 96.5), vec2(16.5, 39.5), 14), vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, cdjRect(s, vec2(271.5, 73), vec2(6.5, 8), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(286.5, 73), vec2(6.5, 8), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(271.5, 123.5), vec2(6.5, 9.5), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(286.5, 123.5), vec2(6.5, 9.5), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(279, 99)) - 20, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, cdjRect(s, vec2(36, 173.5), vec2(10, 5.5), 2), vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, cdjRect(s, vec2(73, 173.5), vec2(10, 5.5), 2), vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(99, 173.5), vec2(10, 5.5), 2), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(125, 173.5), vec2(10, 5.5), 2), vec3<f32>(1.0000, 0.9490, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(151, 173.5), vec2(10, 5.5), 2), vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(177, 173.5), vec2(10, 5.5), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(203, 173.5), vec2(10, 5.5), 2), vec3<f32>(0.0000, 0.2667, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(229, 173.5), vec2(10, 5.5), 2), vec3<f32>(0.9020, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(255, 173.5), vec2(10, 5.5), 2), vec3<f32>(0.5490, 0.0000, 1.0000), px);
+  L = litOver(L, length(s - vec2(285, 173)) - 6, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, length(s - vec2(34, 196)) - 7.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(57, 196)) - 7.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(84, 196)) - 7.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(34, 220)) - 5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(57, 220)) - 5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(34.5, 241.5), vec2(6.5, 5.5), 1.5), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(57.5, 241.5), vec2(6.5, 5.5), 1.5), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(42.5, 272), vec2(16.5, 10), 2), vec3<f32>(0.4784, 0.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(43, 305.5), vec2(16, 7.5), 7.5), vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, length(s - vec2(35, 305.5)) - 5.5, vec3<f32>(0.0000, 0.3333, 1.0000), px);
+  L = litOver(L, length(s - vec2(52, 305.5)) - 5.5, vec3<f32>(0.0000, 0.3333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(43, 328.5), vec2(16, 7.5), 7.5), vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, length(s - vec2(35, 328.5)) - 5.5, vec3<f32>(0.0000, 0.3333, 1.0000), px);
+  L = litOver(L, length(s - vec2(52, 328.5)) - 5.5, vec3<f32>(0.0000, 0.3333, 1.0000), px);
+  L = litOver(L, length(s - vec2(43.5, 364)) - 15.5, vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, length(s - vec2(43.5, 405)) - 16.5, vec3<f32>(0.9490, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(205, 196)) - 4, vec3<f32>(1.0000, 0.6000, 0.5020), px);
+  L = litOver(L, length(s - vec2(221, 196)) - 4, vec3<f32>(1.0000, 0.7686, 0.2118), px);
+  L = litOver(L, length(s - vec2(240, 196)) - 6, vec3<f32>(0.7216, 0.0510, 0.2824), px);
+  L = litOver(L, length(s - vec2(256, 196)) - 4, vec3<f32>(0.5020, 0.4784, 0.0000), px);
+  L = litOver(L, length(s - vec2(245, 222)) - 6, vec3<f32>(0.4510, 0.9020, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(285.5, 195.5), vec2(16.5, 6.5), 2), vec3<f32>(0.7216, 0.0510, 0.2824), px);
+  L = litOver(L, cdjRect(s, vec2(294, 195.5), vec2(6, 4.5), 1), vec3<f32>(0.5020, 0.4784, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(285.5, 228.5), vec2(16.5, 15.5), 2), vec3<f32>(0.7216, 0.0510, 0.2824), px);
+  L = litOver(L, cdjRect(s, vec2(278, 221.5), vec2(6, 5.5), 1), vec3<f32>(0.5020, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(294, 221.5), vec2(6, 5.5), 1), vec3<f32>(0.9490, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(285.5, 236), vec2(9.5, 4), 1), vec3<f32>(0.4667, 0.0000, 1.0000), px);
+  L = litOver(L, length(s - vec2(164.5, 302)) - 97, vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(164.5, 302)) - 90, vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, length(s - vec2(164.5, 302)) - 88.5, vec3<f32>(0.0431, 0.3686, 0.0000), px);
+  L = litOver(L, length(s - vec2(164.5, 302)) - 30.5, vec3<f32>(0.0000, 0.3333, 1.0000), px);
+  L = litOver(L, length(s - vec2(285, 267)) - 4, vec3<f32>(0.6588, 0.6078, 0.4000), px);
+  L = litOver(L, length(s - vec2(285, 288)) - 4, vec3<f32>(0.5490, 0.1020, 1.0000), px);
+  L = litOver(L, length(s - vec2(258, 358)) - 6, vec3<f32>(1.0000, 0.6000, 0.5020), px);
+  L = litOver(L, cdjRect(s, vec2(285, 358), vec2(11, 58), 3), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(285, 359), vec2(8, 7), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  return L; }
+// DJM-A9 art, SVG millimetres (box 0..407.4 x -30..458.3, centre 203.7, 214.15)
+fn artA9(L0: CdjLayer, s: vec2<f32>, px: f32) -> CdjLayer {
+  var L = L0;
+  L = litOver(L, cdjRect(s, vec2(22.5, -15), vec2(4.5, 15), 3), vec3<f32>(0.2784, 0.3333, 0.4118), px);
+  L = litOver(L, cdjRect(s, vec2(191, -3.5), vec2(99, 3.5), 1), vec3<f32>(0.2000, 0.2549, 0.3333), px);
+  L = litOver(L, cdjRect(s, vec2(203.7, 229.15), vec2(203.7, 229.15), 4), vec3<f32>(0.1647, 0.0196, 0.3490), px);
+  L = litOver(L, cdjRect(s, vec2(26, 29), vec2(14, 7), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(26, 240), vec2(16, 194), 2), vec3<f32>(0.2392, 0.0314, 0.4000), px);
+  L = litOver(L, length(s - vec2(26, 74)) - 8, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(26, 108)) - 8, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(26, 142)) - 7, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(26, 172)) - 7, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(26, 202)) - 6, vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(26, 232), vec2(9, 4), 1), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(26, 246), vec2(9, 4), 1), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(26, 260), vec2(9, 4), 1), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, length(s - vec2(26, 288)) - 8, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, cdjRect(s, vec2(26, 318), vec2(9, 4), 1), vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(26, 346)) - 8, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, length(s - vec2(26, 404)) - 7, vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 29), vec2(14, 7), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 57.5), vec2(9, 3.5), 1), vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 79.5), vec2(9, 3.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 105.5), vec2(9, 3.5), 1), vec3<f32>(0.5490, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 200), vec2(19, 74), 2), vec3<f32>(0.3490, 0.0431, 0.2392), px);
+  L = litOver(L, cdjRect(s, vec2(70, 140.5), vec2(14, 4.5), 1.5), vec3<f32>(0.9490, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(61, 164.5), vec2(7, 4.5), 1), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(79, 164.5), vec2(7, 4.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(61, 180.5), vec2(7, 4.5), 1), vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(79, 180.5), vec2(7, 4.5), 1), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(61, 196.5), vec2(7, 4.5), 1), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(79, 196.5), vec2(7, 4.5), 1), vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, length(s - vec2(70, 236)) - 10, vec3<f32>(0.5490, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(70, 358), vec2(19, 76), 2), vec3<f32>(0.2902, 0.0392, 0.4706), px);
+  L = litOver(L, cdjRect(s, vec2(70, 298.5), vec2(15, 4.5), 1.5), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, length(s - vec2(70, 326)) - 9, vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(70, 364)) - 9, vec3<f32>(0.5020, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(70, 414)) - 7, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 39), vec2(11, 5), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(159, 39), vec2(11, 5), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(201, 39), vec2(11, 5), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(243, 39), vec2(11, 5), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(117, 62)) - 8, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, length(s - vec2(159, 62)) - 8, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, length(s - vec2(201, 62)) - 8, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, length(s - vec2(243, 62)) - 8, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, length(s - vec2(117, 94)) - 8.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(159, 94)) - 8.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(201, 94)) - 8.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(243, 94)) - 8.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(117, 126)) - 8.5, vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(159, 126)) - 8.5, vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(201, 126)) - 8.5, vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(243, 126)) - 8.5, vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(117, 158)) - 8.5, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(159, 158)) - 8.5, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(201, 158)) - 8.5, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(243, 158)) - 8.5, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, length(s - vec2(117, 194)) - 11, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, length(s - vec2(159, 194)) - 11, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, length(s - vec2(201, 194)) - 11, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, length(s - vec2(243, 194)) - 11, vec3<f32>(1.0000, 0.0000, 0.3333), px);
+  L = litOver(L, cdjRect(s, vec2(137.5, 127), vec2(2.5, 71), 1), vec3<f32>(0.0510, 0.4784, 0.4078), px);
+  L = litOver(L, cdjRect(s, vec2(179.5, 127), vec2(2.5, 71), 1), vec3<f32>(0.0510, 0.4784, 0.4078), px);
+  L = litOver(L, cdjRect(s, vec2(221.5, 127), vec2(2.5, 71), 1), vec3<f32>(0.0510, 0.4784, 0.4078), px);
+  L = litOver(L, cdjRect(s, vec2(263.5, 127), vec2(2.5, 71), 1), vec3<f32>(0.0510, 0.4784, 0.4078), px);
+  L = litOver(L, cdjRect(s, vec2(109.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(151.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(193.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(235.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(124.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(166.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(208.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(250.5, 222.5), vec2(5.5, 4.5), 1.5), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 239.5), vec2(10, 3.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(159, 239.5), vec2(10, 3.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(201, 239.5), vec2(10, 3.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(243, 239.5), vec2(10, 3.5), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 300), vec2(10, 42), 2), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 298), vec2(8, 6), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(159, 300), vec2(10, 42), 2), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(159, 298), vec2(8, 6), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(201, 300), vec2(10, 42), 2), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(201, 298), vec2(8, 6), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(243, 300), vec2(10, 42), 2), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(243, 298), vec2(8, 6), 1.5), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(117, 356.5), vec2(9, 4.5), 1), vec3<f32>(0.9020, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(159, 356.5), vec2(9, 4.5), 1), vec3<f32>(0.9020, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(201, 356.5), vec2(9, 4.5), 1), vec3<f32>(0.9020, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(243, 356.5), vec2(9, 4.5), 1), vec3<f32>(0.9020, 0.0000, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(180, 422), vec2(62, 16), 2), vec3<f32>(0.3490, 0.0431, 0.2392), px);
+  L = litOver(L, cdjRect(s, vec2(180, 422), vec2(50, 8), 2), vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(180, 422), vec2(8, 11), 1.5), vec3<f32>(0.9490, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(298, 48)) - 11, vec3<f32>(1.0000, 0.0314, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(281, 135), vec2(3, 65), 1), vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(291, 135), vec2(3, 65), 1), vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(306, 116)) - 6, vec3<f32>(0.5020, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(306, 142)) - 6, vec3<f32>(0.5020, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(306, 176)) - 9, vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(297, 286), vec2(21, 74), 2), vec3<f32>(0.2902, 0.0392, 0.4706), px);
+  L = litOver(L, cdjRect(s, vec2(287.5, 222.5), vec2(6.5, 4.5), 1.5), vec3<f32>(1.0000, 0.4510, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(305.5, 222.5), vec2(6.5, 4.5), 1.5), vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(296.5, 268.5), vec2(15.5, 4.5), 1.5), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, length(s - vec2(297, 296)) - 8.5, vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(297, 330)) - 8.5, vec3<f32>(0.5020, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(297, 401), vec2(21, 33), 2), vec3<f32>(0.2392, 0.0314, 0.4000), px);
+  L = litOver(L, cdjRect(s, vec2(297, 382), vec2(14, 4), 1), vec3<f32>(0.6314, 0.0431, 0.2588), px);
+  L = litOver(L, cdjRect(s, vec2(297, 402), vec2(14, 4), 1), vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(297, 422), vec2(14, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(360, 63), vec2(34, 41), 2), vec3<f32>(0.2392, 0.0314, 0.4000), px);
+  L = litOver(L, length(s - vec2(342, 46)) - 7.5, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(342, 80)) - 8.5, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(375, 68.5), vec2(11, 4.5), 1.5), vec3<f32>(0.0000, 0.7843, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(360, 135), vec2(34, 23), 2), vec3<f32>(0.3490, 0.0431, 0.2392), px);
+  L = edgeOver(L, cdjRect(s, vec2(360, 135), vec2(29, 18), 1.5), LCD_BLACK, px);
+  L = litOver(L, cdjRect(s, vec2(360, 173), vec2(34, 9), 2), vec3<f32>(0.0000, 0.9608, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(344, 195), vec2(12, 5), 1.5), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(376, 195), vec2(12, 5), 1.5), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, length(s - vec2(360, 214)) - 9, vec3<f32>(0.0980, 1.0000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(339, 240), vec2(9, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(360, 240), vec2(9, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(381, 240), vec2(9, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, length(s - vec2(360, 274)) - 14, vec3<f32>(1.0000, 0.4000, 0.0000), px);
+  L = litOver(L, cdjRect(s, vec2(336, 312), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(352, 312), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(368, 312), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(384, 312), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(336, 328), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(352, 328), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(368, 328), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, cdjRect(s, vec2(384, 328), vec2(6, 4), 1), vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  L = litOver(L, length(s - vec2(360, 354)) - 9, vec3<f32>(0.2667, 1.0000, 0.0000), px);
+  L = litOver(L, length(s - vec2(360, 386)) - 11, vec3<f32>(1.0000, 0.8353, 0.0000), px);
+  L = litOver(L, length(s - vec2(360, 422)) - 11, vec3<f32>(0.0000, 0.5333, 1.0000), px);
+  return L; }
+// the ring: per unit, its centre on the plan (x, z, metres) and its turn (cos, sin; the art's back edge faces out)
+const RING = array<vec4<f32>, 20>(vec4<f32>(-0.71411, -0.95842, 0.80189, -0.59747), vec4<f32>(-0.41011, -1.12265, 0.93929, -0.34313), vec4<f32>(-0.00000, -1.22288, 1.00000, -0.00000), vec4<f32>(0.41011, -1.12265, 0.93929, 0.34313), vec4<f32>(0.71411, -0.95842, 0.80189, 0.59747), vec4<f32>(0.95842, -0.71411, 0.59747, 0.80189), vec4<f32>(1.12265, -0.41011, 0.34313, 0.93929), vec4<f32>(1.22288, -0.00000, 0.00000, 1.00000), vec4<f32>(1.12265, 0.41011, -0.34313, 0.93929), vec4<f32>(0.95842, 0.71411, -0.59747, 0.80189), vec4<f32>(0.71411, 0.95842, -0.80189, 0.59747), vec4<f32>(0.41011, 1.12265, -0.93929, 0.34313), vec4<f32>(0.00000, 1.22288, -1.00000, 0.00000), vec4<f32>(-0.41011, 1.12265, -0.93929, -0.34313), vec4<f32>(-0.71411, 0.95842, -0.80189, -0.59747), vec4<f32>(-0.95842, 0.71411, -0.59747, -0.80189), vec4<f32>(-1.12265, 0.41011, -0.34313, -0.93929), vec4<f32>(-1.22288, 0.00000, -0.00000, -1.00000), vec4<f32>(-1.12265, -0.41011, 0.34313, -0.93929), vec4<f32>(-0.95842, -0.71411, 0.59747, -0.80189));
+const RING_TYPE = array<u32, 20>(0u, 0u, 1u, 0u, 0u, 0u, 0u, 1u, 0u, 0u, 0u, 0u, 1u, 0u, 0u, 0u, 0u, 1u, 0u, 0u);   // 0 CDJ-3000, 1 DJM-A9
+const COL_BAR = vec3<f32>(0.4980, 0.8275, 1.0000);   // 06 BAR COUNTER #7FD3FF
+const COL_EQUIP = vec3<f32>(0.2902, 0.3333, 0.4078); // 07 EQUIPMENT COUNTER #4A5568
+const COL_TRUSS = vec3<f32>(0.9608, 0.0000, 1.0000); // 04 TRUSS #F500FF
+const COL_POST = vec3<f32>(0.2000, 0.2549, 0.3333);  // 05 TRUSS POST #334155
+const DJ_COL = vec3<f32>(1.0000, 0.1647, 0.5216);    // 03 DJ: head and arms #FF2A85
+const DJ_BODY = vec3<f32>(0.7020, 0.0980, 0.3608);   // 03 DJ: body #B3195C
+const COL_LIGHT = vec3<f32>(1., 1., 1.);              // 08 LIGHTS, 09 SPOTLIGHT: white
+const COL_OFF = vec3<f32>(0.30, 0.30, 0.30);           // 08 LIGHTS and 09 SPOTLIGHT when off
+// 08 LIGHTS by AMU section (u.v[5].x, slot 20): red, blue, white, off, then round again; 09 SPOTLIGHT on only while the lights are off
+const LIGHT_CYCLE = array<vec3<f32>, 4>(vec3(1., 1., 1.), vec3(1., 0., 0.), vec3(0., 0., 1.), vec3(0.30, 0.30, 0.30));   // V12: white first
+const COL_CABLE = vec3<f32>(0.9020, 0.9020, 0.9020);   // 12 PATCH CABLES #E6E6E6
+const COL_PLUG = vec3<f32>(0.6039, 0.6275, 0.6510);    // 12 plugs #9AA0A6
+const CAN_RED = vec3<f32>(1., 0., 0.);                 // 11 CAN label #FF0000
+const CAN_ALU = vec3<f32>(0.8, 0.8, 0.8);              // 11 CAN aluminium #CCCCCC
+// the DJ at plan point c (millimetres, the drawing's x and y), facing the drawing's bottom
+fn dj(L0: CdjLayer, m: vec2<f32>, c: vec2<f32>, px: f32) -> CdjLayer {
+  var L = L0; let p = m - c;
+  L = litOver(L, cdjCapsule(p, vec2(-90., 0.), vec2(90., 0.), 130.), DJ_BODY, px);
+  L = litOver(L, length(p) - 95., DJ_COL, px);
+  L = litOver(L, cdjCapsule(p, vec2(-170., -105.), vec2(-170., -295.), 35.), DJ_COL, px);
+  L = litOver(L, cdjCapsule(p, vec2(170., -105.), vec2(170., -295.), 35.), DJ_COL, px);
+  return L; }
+// V16 (Wes): the DJ in his own colours, always (not lit): Yellow Man head, red body (the can's and the clock digits' red), white arms; each edged
+const DJ_HEAD = vec3<f32>(1., 0.9412, 0.);      // Yellow Man #FFF000
+const DJ_RED = vec3<f32>(1., 0., 0.);           // #FF0000
+const DJ_SKIN = vec3<f32>(0.7765, 0.5490, 0.4157);   // V18: the arms, skin tone #C68C6A
+fn djOwn(L0: CdjLayer, m: vec2<f32>, c: vec2<f32>, px: f32, nod: f32, swing: f32, tw: f32) -> CdjLayer {   // nod: mm the head moves toward the equipment; swing: radians the arms turn at the shoulders; tw: the body's twist
+  var L = L0; let p0 = m - c; let ct = cos(tw); let st = sin(tw); let p = vec2(ct * p0.x - st * p0.y, st * p0.x + ct * p0.y);   // body and arms turned by the twist (one rotation)
+  L = edgeOver(L, cdjCapsule(p, vec2(-90., 0.), vec2(90., 0.), 130.), DJ_RED, px);
+  let hand = vec2(sin(swing), -cos(swing)) * 190.;             // shoulder to hand, turned by the swing
+  L = edgeOver(L, cdjCapsule(p, vec2(-170., -105.), vec2(-170., -105.) + hand, 35.), DJ_SKIN, px);
+  L = edgeOver(L, cdjCapsule(p, vec2(170., -105.), vec2(170., -105.) + hand, 35.), DJ_SKIN, px);
+  L = edgeOver(L, length(p0 - vec2(0., -nod)) - 95., DJ_HEAD, px);   // the head stays on its own axis
+  return L; }
+// ---- 10 LED TIMER (from its block; unit radius, drawn at R 0.125 m) ----
+const LED_BODY = vec3<f32>(0.1412, 0.1059, 0.3020);   // V19: the disc dark blue-purple #241B4D
+const LED_PANEL = vec3<f32>(0.020, 0.020, 0.020);
+const LED_SCREW = vec3<f32>(0.35, 0.35, 0.37);
+const LED_ON = vec3<f32>(1., 0., 0.);          // V16: the same red as the can and the DJ's body
+// digit bits: a b c d e f g (bit 0 = a, top; clockwise; g the middle)
+const LED_SEG = array<u32, 10>(0x3Fu, 0x06u, 0x5Bu, 0x4Fu, 0x66u, 0x6Du, 0x7Du, 0x07u, 0x7Fu, 0x6Fu);
+fn ledBox(p: vec2<f32>, h: vec2<f32>, r: f32) -> f32 { let q = abs(p) - h + vec2(r); return length(max(q, vec2(0.))) + min(max(q.x, q.y), 0.) - r; }
+fn ledSegH(p: vec2<f32>, l: f32, t: f32) -> f32 { let q = abs(p); return max(q.y - t * 0.5, q.x + q.y - l); }   // horizontal segment, cut ends
+fn ledSegV(p: vec2<f32>, l: f32, t: f32) -> f32 { let q = abs(p); return max(q.x - t * 0.5, q.y + q.x - l); }   // vertical segment, cut ends
+// one digit of height h at centre c: the lit segments' distance
+fn ledDigit(p0: vec2<f32>, c: vec2<f32>, h: f32, d: u32) -> f32 {
+  let p = p0 - c; let w = h * 0.56; let t = h * 0.13; let g = h * 0.02;   // width, segment thickness, gap
+  let hx = w * 0.5 - t * 0.5; let hy = h * 0.5 - t * 0.5;                 // segment centre lines
+  let lh = hx - g; let lv = hy * 0.5 - g;                                  // half lengths
+  let m = LED_SEG[d]; var s = 1e9;
+  if ((m & 1u) != 0u) { s = min(s, ledSegH(p - vec2(0., hy), lh, t)); }
+  if ((m & 2u) != 0u) { s = min(s, ledSegV(p - vec2(hx, hy * 0.5), lv, t)); }
+  if ((m & 4u) != 0u) { s = min(s, ledSegV(p - vec2(hx, -hy * 0.5), lv, t)); }
+  if ((m & 8u) != 0u) { s = min(s, ledSegH(p - vec2(0., -hy), lh, t)); }
+  if ((m & 16u) != 0u) { s = min(s, ledSegV(p - vec2(-hx, -hy * 0.5), lv, t)); }
+  if ((m & 32u) != 0u) { s = min(s, ledSegV(p - vec2(-hx, hy * 0.5), lv, t)); }
+  if ((m & 64u) != 0u) { s = min(s, ledSegH(p, lh, t)); }
+  return s; }
+fn ledColon(p: vec2<f32>, c: vec2<f32>, h: f32) -> f32 { let q = p - c; let e = h * 0.065;
+  return min(ledBox(q - vec2(0., h * 0.2), vec2(e), e * 0.3), ledBox(q + vec2(0., h * 0.2), vec2(e), e * 0.3)); }
+
+fn ledTimer(L0: CdjLayer, p: vec2<f32>, px: f32, secs: u32, track: u32) -> CdjLayer {   // p: unit radius, the drawing's y up
+  var L = L0;
+  let dd = length(p) - 1.; if (dd > px) { return L; }
+  L = cdjOver(L, dd, LED_BODY, px);
+  let pt = p - vec2(0., 0.33); let pb = p + vec2(0., 0.34);
+  L = cdjOver(L, ledBox(pt, vec2(0.50, 0.177), 0.05), LED_PANEL, px);
+  L = cdjOver(L, ledBox(pb, vec2(0.50, 0.183), 0.05), LED_PANEL, px);
+  var sc = 1e9; sc = min(sc, length(abs(pt) - vec2(0.59, 0.)) - 0.008); sc = min(sc, length(abs(pb) - vec2(0.59, 0.)) - 0.008);
+  L = cdjOver(L, sc, LED_SCREW, px);
+  let ht = 0.15; let dx = ht * 0.85; var s = 1e9;
+  let hh = secs / 3600u; let mi = (secs / 60u) % 60u; let ss = secs % 60u;
+  let tops = array<u32, 6>((hh / 10u) % 10u, hh % 10u, mi / 10u, mi % 10u, ss / 10u, ss % 10u);   // elapsed time
+  let tx = array<f32, 6>(-3.05, -2.05, -0.5, 0.5, 2.05, 3.05);
+  for (var i = 0; i < 6; i++) { s = min(s, ledDigit(pt, vec2(tx[i] * dx, 0.), ht, tops[i])); }
+  s = min(s, ledColon(pt, vec2(-1.27 * dx, 0.), ht)); s = min(s, ledColon(pt, vec2(1.27 * dx, 0.), ht));
+  let hb = 0.24; let bx = hb * 0.72;
+  let bots = array<u32, 4>((track / 1000u) % 10u, (track / 100u) % 10u, (track / 10u) % 10u, track % 10u);   // track count
+  let bxs = array<f32, 4>(-1.85, -0.75, 0.75, 1.85);
+  for (var i = 0; i < 4; i++) { s = min(s, ledDigit(pb, vec2(bxs[i] * bx, 0.), hb, bots[i])); }
+  L = cdjOver(L, s, LED_ON, px);
+  return L; }
+// 10 LED TIMER's track count (V08): the track mapping (Mapping/Project1000#AMU#Components), its 1,000 tracks laid out as a table of start bars:
+// 221 of 2 bars, 659 of 4, 80 of 6, 40 of 8, in a shuffled order (seed 1000), after the 1-bar intro (bar 0); the last track ends at bar 3,879.
+// The count reads the AMU's current bar (u.v[1].y, slot 5) and steps up as it reaches each start: always on a bar line, never an even divide.
+const TRACK_START = array<u32, 1000>(
+1u, 5u, 9u, 13u, 19u, 23u, 27u, 31u, 33u, 37u, 41u, 45u, 49u, 57u, 59u, 67u, 71u, 75u, 79u, 83u,
+89u, 91u, 93u, 97u, 101u, 105u, 113u, 117u, 121u, 123u, 127u, 131u, 135u, 139u, 143u, 145u, 151u, 153u, 155u, 159u,
+163u, 165u, 169u, 173u, 181u, 187u, 191u, 193u, 197u, 201u, 205u, 209u, 213u, 217u, 223u, 227u, 233u, 237u, 239u, 243u,
+245u, 247u, 251u, 255u, 257u, 261u, 263u, 267u, 271u, 273u, 277u, 279u, 281u, 285u, 287u, 289u, 291u, 295u, 299u, 303u,
+309u, 313u, 317u, 321u, 325u, 331u, 335u, 339u, 343u, 345u, 349u, 351u, 355u, 357u, 363u, 367u, 369u, 373u, 377u, 381u,
+383u, 385u, 389u, 393u, 397u, 401u, 403u, 405u, 409u, 413u, 415u, 419u, 423u, 429u, 433u, 437u, 445u, 447u, 451u, 457u,
+461u, 465u, 469u, 473u, 477u, 479u, 483u, 487u, 491u, 495u, 497u, 501u, 505u, 509u, 511u, 515u, 519u, 521u, 525u, 529u,
+533u, 537u, 543u, 549u, 553u, 557u, 561u, 565u, 569u, 571u, 573u, 577u, 579u, 581u, 583u, 587u, 591u, 595u, 599u, 603u,
+607u, 609u, 613u, 617u, 621u, 625u, 629u, 633u, 637u, 639u, 647u, 651u, 655u, 659u, 663u, 667u, 671u, 675u, 679u, 681u,
+683u, 687u, 691u, 693u, 697u, 701u, 705u, 709u, 713u, 717u, 721u, 725u, 727u, 731u, 735u, 739u, 743u, 747u, 751u, 753u,
+757u, 763u, 765u, 771u, 775u, 779u, 783u, 787u, 791u, 795u, 799u, 803u, 809u, 813u, 817u, 825u, 827u, 831u, 835u, 837u,
+839u, 843u, 845u, 849u, 857u, 859u, 867u, 869u, 873u, 875u, 877u, 881u, 883u, 887u, 889u, 893u, 897u, 901u, 905u, 909u,
+913u, 917u, 921u, 925u, 929u, 931u, 933u, 941u, 945u, 953u, 955u, 963u, 967u, 971u, 975u, 979u, 983u, 987u, 991u, 995u,
+999u, 1003u, 1005u, 1009u, 1013u, 1017u, 1021u, 1025u, 1027u, 1031u, 1033u, 1035u, 1043u, 1047u, 1053u, 1057u, 1059u, 1067u, 1071u, 1075u,
+1079u, 1087u, 1091u, 1095u, 1099u, 1103u, 1107u, 1115u, 1119u, 1123u, 1125u, 1129u, 1135u, 1139u, 1143u, 1147u, 1151u, 1155u, 1159u, 1163u,
+1167u, 1171u, 1175u, 1179u, 1183u, 1185u, 1189u, 1193u, 1199u, 1203u, 1207u, 1211u, 1215u, 1219u, 1223u, 1227u, 1231u, 1237u, 1241u, 1245u,
+1249u, 1255u, 1257u, 1261u, 1263u, 1267u, 1271u, 1273u, 1277u, 1281u, 1285u, 1289u, 1293u, 1299u, 1303u, 1307u, 1311u, 1315u, 1319u, 1323u,
+1325u, 1327u, 1333u, 1335u, 1337u, 1341u, 1345u, 1351u, 1353u, 1357u, 1359u, 1363u, 1367u, 1369u, 1373u, 1377u, 1381u, 1383u, 1387u, 1389u,
+1393u, 1397u, 1399u, 1405u, 1409u, 1413u, 1417u, 1421u, 1423u, 1431u, 1435u, 1439u, 1443u, 1449u, 1451u, 1455u, 1459u, 1461u, 1465u, 1469u,
+1473u, 1477u, 1481u, 1487u, 1491u, 1493u, 1497u, 1501u, 1505u, 1509u, 1511u, 1519u, 1523u, 1529u, 1533u, 1537u, 1541u, 1543u, 1547u, 1551u,
+1555u, 1559u, 1563u, 1567u, 1573u, 1577u, 1581u, 1585u, 1589u, 1593u, 1595u, 1599u, 1603u, 1607u, 1611u, 1613u, 1617u, 1623u, 1625u, 1629u,
+1631u, 1635u, 1641u, 1645u, 1649u, 1653u, 1657u, 1663u, 1669u, 1673u, 1675u, 1677u, 1679u, 1683u, 1687u, 1689u, 1695u, 1699u, 1701u, 1707u,
+1713u, 1717u, 1723u, 1727u, 1731u, 1735u, 1737u, 1741u, 1747u, 1751u, 1755u, 1759u, 1761u, 1765u, 1769u, 1773u, 1777u, 1781u, 1783u, 1787u,
+1791u, 1793u, 1797u, 1803u, 1807u, 1811u, 1815u, 1817u, 1821u, 1825u, 1827u, 1831u, 1835u, 1839u, 1843u, 1849u, 1855u, 1857u, 1861u, 1865u,
+1871u, 1875u, 1877u, 1879u, 1883u, 1887u, 1891u, 1895u, 1899u, 1905u, 1907u, 1911u, 1915u, 1919u, 1923u, 1925u, 1927u, 1931u, 1937u, 1945u,
+1949u, 1953u, 1955u, 1959u, 1963u, 1967u, 1971u, 1973u, 1975u, 1981u, 1985u, 1987u, 1991u, 1995u, 1999u, 2003u, 2005u, 2007u, 2013u, 2017u,
+2019u, 2023u, 2027u, 2031u, 2035u, 2037u, 2041u, 2045u, 2049u, 2055u, 2059u, 2065u, 2069u, 2073u, 2079u, 2081u, 2085u, 2089u, 2093u, 2097u,
+2101u, 2103u, 2107u, 2111u, 2115u, 2119u, 2123u, 2127u, 2131u, 2137u, 2141u, 2143u, 2147u, 2149u, 2155u, 2159u, 2163u, 2167u, 2171u, 2175u,
+2179u, 2187u, 2189u, 2195u, 2203u, 2209u, 2211u, 2215u, 2217u, 2225u, 2231u, 2235u, 2239u, 2243u, 2247u, 2251u, 2257u, 2261u, 2263u, 2265u,
+2273u, 2277u, 2281u, 2283u, 2285u, 2291u, 2293u, 2297u, 2301u, 2305u, 2309u, 2313u, 2317u, 2321u, 2325u, 2327u, 2331u, 2335u, 2339u, 2343u,
+2345u, 2349u, 2353u, 2359u, 2361u, 2365u, 2369u, 2371u, 2375u, 2379u, 2383u, 2385u, 2387u, 2391u, 2395u, 2399u, 2407u, 2411u, 2415u, 2419u,
+2421u, 2425u, 2431u, 2433u, 2437u, 2441u, 2443u, 2447u, 2451u, 2455u, 2457u, 2461u, 2465u, 2469u, 2473u, 2475u, 2479u, 2485u, 2489u, 2493u,
+2497u, 2501u, 2509u, 2513u, 2517u, 2525u, 2527u, 2529u, 2533u, 2537u, 2541u, 2545u, 2549u, 2555u, 2559u, 2563u, 2567u, 2571u, 2579u, 2583u,
+2587u, 2591u, 2595u, 2599u, 2603u, 2607u, 2609u, 2613u, 2617u, 2619u, 2621u, 2625u, 2629u, 2631u, 2635u, 2637u, 2643u, 2647u, 2651u, 2655u,
+2659u, 2661u, 2669u, 2673u, 2677u, 2685u, 2689u, 2693u, 2697u, 2701u, 2705u, 2709u, 2713u, 2717u, 2721u, 2723u, 2725u, 2729u, 2733u, 2735u,
+2739u, 2743u, 2745u, 2751u, 2755u, 2759u, 2763u, 2767u, 2771u, 2775u, 2779u, 2781u, 2783u, 2785u, 2789u, 2793u, 2797u, 2799u, 2803u, 2807u,
+2811u, 2815u, 2819u, 2821u, 2825u, 2829u, 2835u, 2837u, 2841u, 2843u, 2847u, 2851u, 2855u, 2859u, 2861u, 2863u, 2867u, 2871u, 2875u, 2879u,
+2883u, 2887u, 2891u, 2895u, 2897u, 2901u, 2905u, 2909u, 2913u, 2915u, 2919u, 2923u, 2931u, 2935u, 2939u, 2941u, 2945u, 2949u, 2951u, 2955u,
+2959u, 2963u, 2965u, 2967u, 2971u, 2975u, 2979u, 2983u, 2985u, 2989u, 2993u, 2997u, 3001u, 3003u, 3009u, 3011u, 3015u, 3017u, 3023u, 3027u,
+3035u, 3039u, 3043u, 3047u, 3049u, 3053u, 3057u, 3059u, 3063u, 3067u, 3071u, 3073u, 3077u, 3079u, 3083u, 3087u, 3091u, 3095u, 3099u, 3101u,
+3105u, 3109u, 3113u, 3117u, 3121u, 3125u, 3129u, 3133u, 3135u, 3139u, 3143u, 3145u, 3149u, 3155u, 3159u, 3163u, 3167u, 3171u, 3175u, 3179u,
+3187u, 3189u, 3191u, 3195u, 3199u, 3203u, 3207u, 3209u, 3211u, 3213u, 3217u, 3219u, 3223u, 3225u, 3229u, 3233u, 3235u, 3239u, 3243u, 3245u,
+3251u, 3253u, 3255u, 3257u, 3261u, 3263u, 3271u, 3275u, 3277u, 3279u, 3283u, 3289u, 3295u, 3299u, 3303u, 3309u, 3313u, 3317u, 3323u, 3331u,
+3339u, 3343u, 3347u, 3351u, 3353u, 3357u, 3361u, 3365u, 3369u, 3373u, 3377u, 3381u, 3385u, 3389u, 3391u, 3395u, 3399u, 3401u, 3405u, 3409u,
+3413u, 3419u, 3423u, 3429u, 3433u, 3437u, 3441u, 3445u, 3449u, 3453u, 3457u, 3459u, 3461u, 3463u, 3467u, 3473u, 3475u, 3479u, 3483u, 3489u,
+3495u, 3497u, 3501u, 3505u, 3509u, 3517u, 3519u, 3521u, 3525u, 3529u, 3533u, 3537u, 3541u, 3549u, 3557u, 3561u, 3565u, 3567u, 3573u, 3579u,
+3583u, 3587u, 3591u, 3595u, 3603u, 3607u, 3611u, 3615u, 3619u, 3621u, 3623u, 3627u, 3631u, 3635u, 3639u, 3643u, 3647u, 3651u, 3655u, 3657u,
+3661u, 3665u, 3667u, 3669u, 3673u, 3675u, 3679u, 3681u, 3685u, 3689u, 3695u, 3697u, 3701u, 3705u, 3709u, 3713u, 3717u, 3725u, 3729u, 3733u,
+3737u, 3739u, 3741u, 3747u, 3751u, 3755u, 3759u, 3763u, 3767u, 3769u, 3773u, 3777u, 3781u, 3783u, 3785u, 3789u, 3793u, 3797u, 3801u, 3805u,
+3809u, 3811u, 3815u, 3819u, 3823u, 3827u, 3831u, 3835u, 3837u, 3841u, 3845u, 3847u, 3851u, 3853u, 3857u, 3861u, 3863u, 3867u, 3871u, 3875u);
+fn trackAt(bar: u32) -> u32 {                    // 1 to 1,000: how many tracks have started by this bar
+  var lo = 0u; var hi = 1000u;
+  for (var i = 0; i < 11; i++) { if (lo >= hi) { break; } let mid = (lo + hi) / 2u; if (TRACK_START[mid] <= bar) { lo = mid + 1u; } else { hi = mid; } }
+  return max(lo, 1u); }
+// V17 / V21 (Wes): the DJ moves on the track mapping (TRACK_START, the same math as the counter). V21: from one unit he goes at most two along, left or right
+// (-2, -1, +1, +2 in RING order, chosen once offline with seed 1000 from the track numbers and kept here, so the same bar always puts him at the same unit).
+// Each track: the first quarter at his unit, the middle half moving to the next track's unit, the last quarter there (so half the time at a deck, half moving).
+// One unit along: he slides along the decks. Two units along: he steps back to the travel ring, goes round, and steps in. Units numbered 1 to 20 clockwise from the
+// top mixer ((RING index + 18) % 20 + 1); he starts at RING index 13, the CDJ just clockwise of the bottom mixer (unit 12).
+const DJ_AT = 750.;             // mm from the centre, standing at a unit (the fronts at about 1,000)
+const DJ_TRAVEL = 490.;         // mm: the travel ring, halfway between the fronts and the centre
+const DJ_UNIT = array<u32, 167>(   // RING index per track, five bits each, six a word
+487044589u, 486032880u, 621330991u, 19416561u, 521752115u, 449266160u, 379958667u, 517354957u, 54084045u, 1152130u, 656428034u, 656982578u,
+1147968u, 71402515u, 240223841u, 105062633u, 590349314u, 452410831u, 278144332u, 276047110u, 104926342u, 106140805u, 206672997u, 104961125u,
+1151076u, 637586995u, 2132065u, 309497921u, 345217256u, 382017832u, 449262989u, 416654667u, 449261899u, 449129771u, 20500015u, 590383202u,
+347520527u, 485963116u, 520667596u, 586591629u, 553141775u, 485932462u, 520666543u, 586625488u, 586697231u, 518538835u, 452476368u, 18894383u,
+487113267u, 587778607u, 520667728u, 552057326u, 555236815u, 622413330u, 54087251u, 657049602u, 35703826u, 604012578u, 517456435u, 487010768u,
+313928077u, 449129771u, 417873359u, 622311822u, 590349920u, 417838576u, 656981518u, 416760370u, 518504942u, 621262317u, 67174993u, 348602944u,
+309635368u, 205691047u, 175317288u, 310715622u, 379889930u, 243576202u, 309636425u, 274999591u, 483865994u, 413410636u, 244590990u, 36870310u,
+36752416u, 106039426u, 19957858u, 140677218u, 241340514u, 379988230u, 487044589u, 379957613u, 451325260u, 345318732u, 482682089u, 587708847u,
+53496434u, 139560034u, 208938213u, 205589671u, 208973095u, 136317029u, 278108422u, 241343654u, 136418405u, 622446594u, 451431008u, 587810319u,
+637586483u, 551992882u, 518535694u, 556287470u, 20532783u, 624479794u, 452513328u, 452411852u, 552094222u, 413545935u, 417737098u, 517351819u,
+483865998u, 347520463u, 276045099u, 382018826u, 518435244u, 487116369u, 638144048u, 174231649u, 140645476u, 638124099u, 639224337u, 68798482u,
+313826500u, 206706855u, 276081959u, 174333194u, 243474628u, 209916101u, 35755205u, 604012595u, 553176657u, 521750130u, 347517389u, 451326281u,
+483865039u, 589873613u, 587678192u, 172032051u, 205724839u, 413442277u, 19450382u, 521750130u, 485965261u, 383103308u, 517456332u, 383235469u,
+552091085u, 657050159u, 486032914u, 348565869u, 2234600u, 101811219u, 206702693u, 244655336u, 586591528u, 487014962u, 509455u);
+fn djUnit(k: u32) -> u32 {      // the RING index he plays in track k (1 to 1,000)
+  let i = min(max(k, 1u), 1000u) - 1u; return (DJ_UNIT[i / 6u] >> ((i % 6u) * 5u)) & 31u; }
+fn djAngle(i: u32) -> f32 { let c = RING[i].xy; return atan2(-c.y, c.x); }   // the unit's angle in the drawing (x right, y up)
+struct DjPose { p: vec2<f32>, f: vec2<f32>, tw: f32, };   // where he stands (mm), which way he faces, and his body's twist (radians, V23)
+fn djPose(beats: f32) -> DjPose {
+  let barf = max(beats, 0.) / 4.; let k = trackAt(u32(floor(barf)));
+  let a0 = djAngle(djUnit(k)); var pose = DjPose(vec2(cos(a0), sin(a0)) * DJ_AT, vec2(cos(a0), sin(a0)), 0.);
+  if (k >= 1000u) { return pose; }
+  let s0 = f32(TRACK_START[k - 1u]); let len = f32(TRACK_START[k]) - s0;
+  let s = (barf - s0) / len; if (s < 0.25) { return pose; }
+  let u0 = djUnit(k); let u1 = djUnit(k + 1u);
+  let a1 = djAngle(u1); var d = a1 - a0; d = d - 6.2831853 * round(d / 6.2831853);   // the short way round
+  let g = clamp((s - 0.25) / 0.5, 0., 1.);                   // the move, 0 to 1, over the middle half
+  var a = a0 + d; var r = DJ_AT;
+  let steps = min((u1 + 20u - u0) % 20u, (u0 + 20u - u1) % 20u);
+  if (steps <= 1u) { a = a0 + d * smoothstep(0., 1., g); }  // one along: slide
+  else {                                                     // two along: back, round, in
+    if (g < 0.25) { a = a0; r = mix(DJ_AT, DJ_TRAVEL, smoothstep(0., 1., g / 0.25)); }
+    else if (g < 0.75) { a = a0 + d * smoothstep(0., 1., (g - 0.25) / 0.5); r = DJ_TRAVEL; pose.tw = -sign(d) * 0.3490659 * sin(3.1415927 * (g - 0.25) / 0.5); }   // V23: on the travel ring the body twists, up to 20 degrees, toward where he is going
+    else { r = mix(DJ_TRAVEL, DJ_AT, smoothstep(0., 1., (g - 0.75) / 0.25)); }
+  }
+  pose.p = vec2(cos(a), sin(a)) * r; pose.f = vec2(cos(a), sin(a));
+  return pose; }
+struct CubeHit { cov: f32, col: vec3<f32>, };
+fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x, z); t: music time, beats
+  var h = CubeHit(0., vec3(0.));
+  if (CUBE_SHOW < 0.5) { return h; }
+  var L = CdjLayer(vec3(0.), 0.);                         // what the lights fall on (white, edged)
+  var E = CdjLayer(vec3(0.), 0.);                         // what gives its own light or colour: the lights, the spotlight, the LED timer, the can, the cables
+  let px = max(pxm * 1000., 1e-4);
+  let m = vec2(q.x, -q.y) * 1000.;                         // the drawing's millimetres: x right, y up
+  let r = length(m);
+  if (r < 2300.) {
+    L = litOver(L, max(r - 1778., 1382. - r), COL_BAR, px);         // 06 BAR COUNTER, 396 mm, outer edge at the truss's
+    L = litOver(L, max(r - 1487., 979. - r), COL_EQUIP, px);        // 07 EQUIPMENT COUNTER, the fronts to 50 mm past the mixers
+    L = litOver(L, max(r - 1778., 1679. - r), COL_TRUSS, px);       // 04 TRUSS, 99 mm
+    let a = atan2(m.y, m.x); let ap = (floor(a / 1.5707963) + 0.5) * 1.5707963;   // 05 TRUSS POSTS at 45, 135, 225, 315 degrees
+    let pc = vec2(cos(ap), sin(ap)) * 1728.5; let pl = m - pc; let ca = cos(ap); let sa = sin(ap);
+    L = litOver(L, cdjRect(vec2(ca * pl.x + sa * pl.y, -sa * pl.x + ca * pl.y), vec2(0.), vec2(49.5), 0.), COL_POST, px);
+    if (r < 1530.) {
+      for (var i = 0u; i < 20u; i++) {                      // 01 CDJ-3000s 1-16, 02 DJM-A9s 1-4
+        let u = RING[i]; let d = (q - u.xy) * 1000.;
+        let l = vec2(u.z * d.x + u.w * d.y, -u.w * d.x + u.z * d.y);
+        if (RING_TYPE[i] == 0u) { if (abs(l.x) < 146. && abs(l.y) < 208.) { L = artCdj(L, l + vec2(164.5, 227.), px); } }
+        else { if (abs(l.x) < 205. && abs(l.y) < 246.) { L = artA9(L, l + vec2(203.7, 214.15), px); } }
+      }
+    }
+    let al = (round(a / 0.7853982)) * 0.7853982;             // 08 LIGHTS 1-8: 250 x 125 mm, 250 mm outside the truss
+    let lc = vec2(cos(al), sin(al)) * 2090.5; let ll = m - lc; let cl = cos(al); let sl = sin(al);
+    let ls = u32(max(u.v[5].x, 0.)) % 4u;                   // the section's light state: 0 white · 1 red · 2 blue · 3 off
+    E = edgeOver(E, cdjRect(vec2(cl * ll.x + sl * ll.y, -sl * ll.x + cl * ll.y), vec2(0.), vec2(62.5, 125.), 0.), LIGHT_CYCLE[ls], px);
+    E = cdjOver(E, r - 150., select(COL_OFF, COL_LIGHT, ls == 3u), px);
+    let pose = djPose(u.v[3].y); let dd = m - pose.p;        // 03 DJ, moving on the track mapping, facing his unit, over the spotlight so he always shows
+    if (dot(dd, dd) < 202500.) {
+      let bar = amuRow(3u, i32(u.v[1].y)); let react = settings[1].y;       // this bar's drum and bass, 0 to 1 in the song's range
+      let nod = 22. * bar.norm.x * react * pow(1. - fract(t), 2.);         // V20: the head nods toward the equipment on each beat, up to 22 mm (5 % of the DJ), with the drums
+      let tk = trackAt(u32(max(u.v[1].y, 0.)));                              // V22: the track sets how big the swing is, 1 to 3 times, from the track mapping
+      var hx = tk * 747796405u + 2891336453u; hx = ((hx >> ((hx >> 28u) + 4u)) ^ hx) * 277803737u; hx = (hx >> 22u) ^ hx;
+      let big = 1. + 2. * f32(hx % 1024u) / 1023.;
+      let swing = 0.0872665 * big * bar.norm.y * react * sin(3.1415927 * t);   // V20: the arms swing at the shoulders, a beat each way, with the bass; 5 degrees x 1 to 3 (V22)
+      let ax = vec2(-pose.f.y, pose.f.x); E = djOwn(E, vec2(dot(dd, ax), -dot(dd, pose.f)), vec2(0.), px, nod, swing, pose.tw); }   // 09 SPOTLIGHT, Ø 300 mm, over the centre: on while the lights are off
+  }
+  if (abs(m.x + 3608.) < 320. && abs(m.y + 2000.) < 300.) {   // 11 CAN, side on, 3.5 x: 53 x 133 mm, red label 6.6 to 123.3 mm up
+    let e3 = (m - vec2(-3608., -2000.)) / 3.5;
+    E = cdjOver(E, cdjRect(e3, vec2(0.), vec2(26.5, 66.5), 3.) * 3.5, CAN_ALU, px);
+    E = cdjOver(E, cdjRect(e3, vec2(0., (6.6 + 123.3) * 0.5 - 66.5), vec2(26.5, (123.3 - 6.6) * 0.5), 0.) * 3.5, CAN_RED, px);
+  }
+  if (length(m - vec2(3500., 1500.)) < 520.) {               // 10 LED TIMER, face on, Ø 1 m, top right (X 3 to 4, Y 1 to 2)
+    let secs = u32(max(u.v[3].y, 0.) * 60. / max(amuT.head[3].y, 1.));   // elapsed time from 1.1.1: song beats (u.v[3].y, slot 13) at the AMU tempo (amuT.head[3].y)
+    E = ledTimer(E, (m - vec2(3500., 1500.)) / 500., px / 500., secs, trackAt(u32(max(u.v[1].y, 0.))));   // top the elapsed time; bottom the track count
+  }
+  if (m.x > 2200. && m.x < 2800. && m.y < -1350. && m.y > -1900.) {   // 12 PATCH CABLES 1-4
+    let cy = clamp(round((m.y + 1400.) / -150.), 0., 3.) * -150. - 1400.; let c = m - vec2(2500., cy);
+    E = cdjOver(E, cdjRect(c, vec2(0.), vec2(200., 7.5), 0.), COL_CABLE, px);
+    E = cdjOver(E, cdjRect(vec2(abs(c.x) - 225., c.y), vec2(0.), vec2(25., 15.), 0.), COL_PLUG, px);
+  }
+  // the light: the ring of lights faces in, so the wash starts faint just inside them and builds to full over the equipment; outside it is black
+  let wash = pow(clamp((2350. - r) / 900., 0., 1.), 1.6);   // 0 beyond the lights · about 0.14 at the lights · 0.55 at the truss · 0.86 at the bar counter · 1 from the equipment in
+  let albedo = L.c + vec3(1. - L.a);                        // white ground under the parts
+  let ls = u32(max(u.v[5].x, 0.)) % 4u;                   // the section's light state, as for the lights
+  let spot = pow(clamp(1. - r / 1300., 0., 1.), 1.2);       // 09 SPOTLIGHT's pool: full under it, gone by 1.3 m (inside the equipment)
+  var light = select(LIGHT_CYCLE[ls] * wash, COL_LIGHT * spot, ls == 3u);   // red or blue from the ring of lights; with them off, white from the spotlight
+  if (u.v[5].x >= amuT.head[0].y - 1.) { light = vec3(1.); }   // V15: the last AMU section only: everything in its standard colour, all over (house lights up)
+  let lit = albedo * light;
+  h.cov = 1.; h.col = E.c + lit * (1. - E.a);
+  return h; }
+// tplDraw: the content drawn over the template's background
+fn tplDraw(bg: vec3<f32>, ro: vec3<f32>, rd: vec3<f32>, sun: vec3<f32>, pxm: f32, t: f32) -> vec3<f32> {
+  var col = bg;
+  if (abs(rd.y) < 1e-6) { return col; }
+  let ty = -ro.y / rd.y; if (ty <= 0.) { return col; }    // the ground plane Y = 0
+  let q = ro + rd * ty;
+  let h = p1k_draw(q.xz, pxm, t);
+  if (h.cov > 0.) { let obj = stdGrade(h.col);
+    col = mix(col, obj, clamp(h.cov, 0., 1.));            // cube
   }
   return col; }
 ` + TPL_FS;
@@ -7575,7 +8106,7 @@ main().catch(e=>{ note('Error: '+e.message); });
     e.preventDefault(); e.stopPropagation(); const L=document.getElementById('labLibSec'), off=!L.classList.contains('pr-libcol'); window.__glide(L,()=>L.classList.toggle('pr-libcol',off)); showMessage('LIBRARY: list '+(off?'hidden':'shown'),'state'); },true); })();
 </script>
 <script>
-// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V11, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
+// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V12, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
 // Not a build. The question: can PLAY's deck run on YouTube's player (IFrame Player API) for its sound, with the AMU made from the master driving the
 // clock and the shader, PLAY's transport, scrubbing and the chips driving the player? The player's time is the position; Vizzie never gets its audio.
 // The source object has the same shape as makeDeckAudio's (currentTime, play, pause, paused, rate, lockAt, gain, pre), so the deck code is untouched.
@@ -7709,7 +8240,11 @@ main().catch(e=>{ note('Error: '+e.message); });
     w=Math.floor(w); h=Math.floor(h); if(w!==pw||h!==ph){ v.style.width=w+'px'; v.style.height=h+'px'; pw=w; ph=h; } const col=P.querySelector('.nerd-col'); if(col) col.style.height=h+'px'; }   // V11: the stats box as tall as the video
   setInterval(sizeDock,300); window.addEventListener('resize',sizeDock);
   // V04: the lab opens on PLAY with the default shader (Template Default Scene), not CREATE's authoring view, so the timing shows on the AMU-driven scene
-  function toPlay(){ try{ if(authorOn) switchPanel('lab'); if(DK.wgsl!==DECK_DEFAULT_WGSL) shaderNow(DK,DECK_DEFAULT_WGSL,'Template Default Scene'); }catch(_){} }
+  // V12: PLAY's shader is Project 1000 R3imagine; if it does not build, the default scene
+  let p1kTried=false;
+  function toPlay(){ try{ if(authorOn) switchPanel('lab'); if(DK.wgsl===P1000_WGSL) return;
+      if(!p1kTried&&window.__applyWGSL){ p1kTried=true; DK.shaderName='Project 1000 R3imagine'; window.__applyWGSL(P1000_WGSL).then(ok=>{ if(!ok) shaderNow(DK,DECK_DEFAULT_WGSL,'Template Default Scene'); }); }
+      else if(!window.__applyWGSL) setTimeout(toPlay,500); }catch(_){} }
   function start(){ toPlay(); setTimeout(toPlay,1500); loadYT(); }
   if(document.readyState==='complete') start(); else window.addEventListener('load',start);
   // the readout: drift between PLAY's clock and the player, and how long seeks take to land
