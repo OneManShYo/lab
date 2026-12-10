@@ -870,7 +870,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
     <div class="pra-x pf-lanes pra-lanes" id="prLanes"></div>
     <div class="pra-roll" id="prRollBox"><canvas id="prRoll"></canvas></div>
     <div class="pra-x pra-status" id="prStatus"></div>
-    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V12]</div>
+    <div class="pr-ver" style="margin-top:-4px;"><span class="pr-sub">vizzie app</span> &nbsp; [Lab&nbsp;YouTube&nbsp;V13]</div>
     <div class="pr-bottom">
       <div class="pr-plur">PLUR</div>
     </div>
@@ -883,7 +883,7 @@ html:not(.author-on) #songInfo{ top:2px; bottom:2px; right:2px; }   /* PUBLIC: t
   <div class="header">
     <div class="hdr-left">
       <span class="brand"><span id="brandTxt">ONEMANSHYO</span> <span class="sub">vizzie app</span></span>
-      <span class="ver">[Lab&nbsp;YouTube&nbsp;V12]</span>
+      <span class="ver">[Lab&nbsp;YouTube&nbsp;V13]</span>
     </div>
     <div class="hdr-right">
       <span class="hdr-desc" id="descTxt">Music makes magic!</span>
@@ -3278,7 +3278,7 @@ fn tplDraw(bg: vec3<f32>, ro: vec3<f32>, rd: vec3<f32>, sun: vec3<f32>, pxm: f32
   }
   return col; }
 ` + TPL_FS;
-// Lab V12 (Wes): the Project 1000 R3imagine shader, from Library/02_Visuals/Cycles/Project 1000/Shader/OMS_Vizzie_Beta_V1_8_16d_Project1000_V23.html (its Default Cube content), PLAY's shader in this lab; the default scene stays as the fallback
+// Lab V12 (Wes): the Project 1000 R3imagine shader, from Library/02_Visuals/Cycles/Project 1000/Shader/OMS_Vizzie_Beta_V1_8_16d_Project1000_V36.html (its Default Cube content; V13), PLAY's shader in this lab; the default scene stays as the fallback
 const P1000_WGSL = `
 // OMS_Vizzie_Shader_DefaultCube_V02.wgsl
 // @title Project 1000 R3imagine
@@ -3287,7 +3287,7 @@ const P1000_WGSL = `
 // @desc Blender's default cube (2 m, default material grey) on ASSET_BG, front orthographic: AUTHORING's start for an object
 // Default Cube: the authoring template with Blender's default cube as its content, for authoring a single object (an asset) that later goes into a scene. 3D asset (R14).
 // V01 (2026-12-10, V1.8.16c, BLOG0785): a 1 m cube on its own framing. V02 (V1.8.16d): on the one template structure (TPL_FRAME camera, shared harness); Blender's 2 m cube.
-// Content (2026-12-10): the Project 1000 R3magine cycle, everything on Project1000_TopView_V32, in place of the cube. V05: V04's music mapping taken out. V06: exploded CDJ, mixer and DJ out; LED timer top right, Ø 1 m. V07: lights red, blue, white, off by section; spotlight on with the lights off. V08: the LED timer counts the 1,000 tracks from the track mapping. V09: its top shows the elapsed time. V10: white world lit by the red lights. V11: lit in red, blue, white by section, the spotlight with the lights off. V12: white first, everything in its standard colour. V13: the light boxes edged. V14: screens black on the white decks. V15: white lights wash like the others; full white in the last section only. V16: the DJ in yellow, red and white. V17: the DJ moves unit to unit on the track mapping. V18: skin-tone arms. V19: the clock's disc dark blue-purple. V20: head nods to the drums, arms swing to the bass. V21: the DJ moves at most two units, slides or steps round. V22: arm swing 1 to 3 x, per track. V23: the body twists on the travel ring. Opens in the top view (VIEW 5) framed as the drawing (SCALE 0.7538).
+// Content (2026-12-10): the Project 1000 R3magine cycle, everything on Project1000_TopView_V32, in place of the cube. V05: V04's music mapping taken out. V06: exploded CDJ, mixer and DJ out; LED timer top right, Ø 1 m. V07: lights red, blue, white, off by section; spotlight on with the lights off. V08: the LED timer counts the 1,000 tracks from the track mapping. V09: its top shows the elapsed time. V10: white world lit by the red lights. V11: lit in red, blue, white by section, the spotlight with the lights off. V12: white first, everything in its standard colour. V13: the light boxes edged. V14: screens black on the white decks. V15: white lights wash like the others; full white in the last section only. V16: the DJ in yellow, red and white. V17: the DJ moves unit to unit on the track mapping. V18: skin-tone arms. V19: the clock's disc dark blue-purple. V20: head nods to the drums, arms swing to the bass. V21: the DJ moves at most two units, slides or steps round. V22: arm swing 1 to 3 x, per track. V23: the body twists on the travel ring. V24: he bobs on the travel ring. V25: no spotlight pool. V26: no off state, the lights cycle white, red, blue. V27: the posts orbit, strobe, pulse and spin. V28: the spotlight lights the centre in the shortest paces. V29: the posts lap the truss once a bar. V30: posts strobe on the kick; packed with the mix's first 5 minutes. V31: a 1 m can top left with the JNO logo. V32: the spotlight strobes on the kick. V33: two cans at the bottom, JNO and Juice. V34: clock top left, Yobot Squint top right. V35: spotlight strobe on the highest pace. V36: CDJ screens show track numbers in blue; nothing before the music starts; Yobot black, strobing with the spotlight; dark grey canvas. Opens in the top view (VIEW 5) framed as the drawing (SCALE 0.7538).
 // Size: the plan 9.4 x 5.3 m (the drawing's frame); the truss Ø 3.556 m
 // Run date: 2026-12-10
 ` + TPL_HARNESS.replace('@setting VIEW settings[4].x 0 6 1 1 |', '@setting VIEW settings[4].x 0 6 1 5 |').replace('SCALE settings[0].x 0.25 4 0.05 1 |', 'SCALE settings[0].x 0.25 4 0.05 0.7538 |') + `
@@ -3315,6 +3315,21 @@ const P1000_WGSL = `
 // V21 (Wes): 03 DJ moves at most two units left or right; half of each track at the deck, half moving; one along he slides, two along he steps back and round.
 // V22 (Wes): 03 DJ's arm swing 1 to 3 times bigger (5 to 15 degrees), set per track from the track mapping.
 // V23 (Wes): 03 DJ's body twists, up to 20 degrees, while he is out on the travel ring (the two-unit moves).
+// V24 (Wes): 03 DJ bobs out on the travel ring: the whole figure up to 10 % smaller, once a beat, as if bending his knees.
+// V25 (Wes): no spotlight pool.
+// V26 (Wes): no off state, never all black: the lights cycle white, red, blue, always lighting the circle; the spotlight stays off (grey).
+// V27 (Wes): 05 TRUSS POSTS on the music: round the truss (a lap every 8 bars), strobe black and white on the beat, pulse 25 % on the beat, a full turn every bar.
+// V28 (Wes): 09 SPOTLIGHT: its housing hidden; it lights the centre circle in the shortest pace spans (4 bars), added on top of the lights' colour.
+// V29 (Wes): 05 TRUSS POSTS: no turn of their own; the set goes a full lap round the truss every bar.
+// V30 (Wes): 05 TRUSS POSTS strobe: a short white flash on every beat (the kick), black between. The page packs the mix's first 5 minutes and its AMU (R12).
+// V31 (Wes): 11 CAN moved to the top left (X -4 to -3, Y 1 to 2, opposite the clock), 1 m tall, with the JNO logo on the middle of its label.
+// V32 (Wes): 09 SPOTLIGHT strobes in the shortest pace spans: a full white flash on every kick, the lights' colour between.
+// V33 (Wes): 11 CANS: the JNO can mirrored to the bottom left (X -4 to -3, Y -2 to -1); a second can bottom right (X 3 to 4, Y -2 to -1), below the clock, with the Juice logo.
+// V34 (Wes): 10 LED TIMER moved to the top left (X -4 to -3, Y 1 to 2); 13 YOBOT SQUINT added top right, where the clock was.
+// V35 (Wes): 09 SPOTLIGHT strobes in the highest pace spans (pace level 1), not the shortest ones.
+// V36 (Wes): 01 CDJ screens: one line of blue digits, the next track each deck plays; the deck he is at shows the counter's number, the rest count up from there.
+//   13 YOBOT SQUINT black; the canvas dark grey, never black: a touch lighter round the ring and the lights.
+//   Nothing happens until the music starts (bar 1, where the drums come in, 2.31 s): lights, spotlight, posts and screens off before it. 13 YOBOT SQUINT: eyes and cups strobe white with the spotlight (highest pace).
 // Units drawn shape for shape from Wes's SVGs (millimetres), backgrounds left out (R17); the LED timer from Blocks/LCD Counter/OMS_Vizzie_Beta_V1_8_16d_LEDTimer_V01.
 const CUBE_SHOW: f32 = 1.;                      // the object: 1 = shown (AUTHORING's OBJECTS TOGGLE switches it in its preview copy only)
 fn cdjRect(p: vec2<f32>, c: vec2<f32>, hs: vec2<f32>, r: f32) -> f32 { let q = abs(p - c) - hs + vec2(r); return length(max(q, vec2(0.))) + min(max(q.x, q.y), 0.) - r; }
@@ -3713,11 +3728,71 @@ const DJ_UNIT = array<u32, 167>(   // RING index per track, five bits each, six 
 552091085u, 657050159u, 486032914u, 348565869u, 2234600u, 101811219u, 206702693u, 244655336u, 586591528u, 487014962u, 509455u);
 fn djUnit(k: u32) -> u32 {      // the RING index he plays in track k (1 to 1,000)
   let i = min(max(k, 1u), 1000u) - 1u; return (DJ_UNIT[i / 6u] >> ((i % 6u) * 5u)) & 31u; }
+const UNIT_OFF = array<u32, 21>(0u, 42u, 80u, 114u, 150u, 182u, 223u, 261u, 300u, 336u, 380u, 425u, 461u, 517u, 582u, 660u, 743u, 818u, 885u, 943u, 1000u);   // V36: where each unit's tracks start in UNIT_TRACKS
+const UNIT_TRACKS = array<u32, 500>(   // V36: the tracks each unit plays (DJ_UNIT turned round), in order, two per word (low 16 bits first)
+  0x003C0018u, 0x0040003Eu, 0x004E0049u, 0x00620050u, 0x00960064u, 0x00A2009Bu, 0x011E00D2u, 0x014C0120u, 0x01590152u, 0x0181015Bu,
+  0x01A70184u, 0x01AB01A9u, 0x020A01F9u, 0x02620244u, 0x027D0278u, 0x02A6028Du, 0x030902F9u, 0x0314030Bu, 0x03470345u, 0x038A0375u,
+  0x03C803C6u, 0x003B0036u, 0x004D004Bu, 0x00550051u, 0x00630057u, 0x009A0095u, 0x00A0009Du, 0x00D600A3u, 0x0154014Au, 0x01580156u,
+  0x0183015Au, 0x01FA01F8u, 0x01FE01FCu, 0x02460208u, 0x028A0249u, 0x02FB028Cu, 0x03170311u, 0x03440342u, 0x03740346u, 0x03CB03C9u,
+  0x003D0037u, 0x0054004Au, 0x007C0061u, 0x00A1009Fu, 0x00D300A4u, 0x014B00D5u, 0x01570155u, 0x01AA01A8u, 0x020101FFu, 0x02070205u,
+  0x0211020Bu, 0x02560247u, 0x02630261u, 0x02770275u, 0x03180308u, 0x03760341u, 0x03CF03C5u, 0x004C003Au, 0x00580052u, 0x007B0060u,
+  0x0084007Eu, 0x00880086u, 0x008E008Cu, 0x00920090u, 0x009E0094u, 0x01F700D4u, 0x020401FDu, 0x020C0206u, 0x02480212u, 0x0255024Au,
+  0x02720260u, 0x02FC0274u, 0x03070302u, 0x03CA0340u, 0x03CE03CCu, 0x00530038u, 0x007A005Fu, 0x0080007Du, 0x0091008Fu, 0x00A50093u,
+  0x020001BBu, 0x020D0202u, 0x02130210u, 0x0257024Cu, 0x02760264u, 0x030102FDu, 0x03060304u, 0x03220319u, 0x03390331u, 0x037D0377u,
+  0x03D003C4u, 0x00590039u, 0x0081007Fu, 0x00850083u, 0x00890087u, 0x008D008Bu, 0x01B800A6u, 0x01C201BAu, 0x01F601F4u, 0x020E0203u,
+  0x024B0214u, 0x0254024Du, 0x026C025Fu, 0x0271026Eu, 0x02FE0273u, 0x03030300u, 0x03230320u, 0x03370330u, 0x033F033Du, 0x037A0378u,
+  0x03CD037Fu, 0x005E03D1u, 0x00790073u, 0x00AB008Au, 0x01BC01B9u, 0x01C301C0u, 0x01F301DFu, 0x020F01F5u, 0x02170215u, 0x02580252u,
+  0x0265025Eu, 0x026B0267u, 0x02FF026Fu, 0x031A0305u, 0x03240321u, 0x0332032Fu, 0x03380334u, 0x033C033Au, 0x037C033Eu, 0x03C3037Eu,
+  0x005A03D2u, 0x0077005Cu, 0x00A70082u, 0x00AC00AAu, 0x01B701B5u, 0x01C401C1u, 0x01D901D4u, 0x01F201DBu, 0x02360216u, 0x0251024Eu,
+  0x02590253u, 0x0268025Du, 0x0270026Du, 0x02E102DFu, 0x031F031Bu, 0x03290325u, 0x0336032Du, 0x037B0379u, 0x03C20380u, 0x03D803D4u,
+  0x0070005Du, 0x00740072u, 0x00780076u, 0x00AF00A9u, 0x01B100B1u, 0x01BF01BDu, 0x01CA01C7u, 0x01DE01D3u, 0x01EA01E0u, 0x021801F0u,
+  0x02660250u, 0x02E0026Au, 0x02E402E2u, 0x032C032Au, 0x0333032Eu, 0x033B0335u, 0x03C10381u, 0x03D903D3u, 0x006F005Bu, 0x00750071u,
+  0x00AD00A8u, 0x00BD00B0u, 0x016E00C8u, 0x01B20170u, 0x01B601B4u, 0x01C501BEu, 0x01CC01C8u, 0x01D501D2u, 0x01DA01D8u, 0x01E901DCu,
+  0x023101F1u, 0x02350233u, 0x024F0237u, 0x025C025Au, 0x02DE0269u, 0x031C02E5u, 0x0326031Eu, 0x035B0328u, 0x03D50382u, 0x03DA03D7u,
+  0x006E0029u, 0x00B200AEu, 0x00C200BCu, 0x00DE00CAu, 0x0172016Bu, 0x01B301B0u, 0x01C901C6u, 0x01CD01CBu, 0x01D601CFu, 0x01E101DDu,
+  0x01EB01E8u, 0x021901EFu, 0x0227021Bu, 0x0230022Au, 0x02340232u, 0x02C30238u, 0x02C702C5u, 0x02DC02CDu, 0x02E602E3u, 0x035A032Bu,
+  0x0383035Cu, 0x03C00398u, 0x002503D6u, 0x002A0028u, 0x00BB00B4u, 0x00C100BEu, 0x00C900C7u, 0x00E000DDu, 0x016D00EDu, 0x0171016Fu,
+  0x01D101CEu, 0x021C01D7u, 0x02260224u, 0x022B0228u, 0x02CB025Bu, 0x02DD02DBu, 0x031D02E8u, 0x03590327u, 0x039C039Au, 0x03BC03A8u,
+  0x002303DBu, 0x002E0026u, 0x00B3006Du, 0x00B900B6u, 0x00C300C0u, 0x00CB00C5u, 0x00E500DFu, 0x010500ECu, 0x016A0165u, 0x0173016Cu,
+  0x017C017Au, 0x0198018Cu, 0x01D001AFu, 0x01E701E2u, 0x01EE01ECu, 0x0225021Au, 0x022F0229u, 0x02B30239u, 0x02C402C2u, 0x02C802C6u,
+  0x02CC02CAu, 0x02D202CEu, 0x02E902E7u, 0x035702EBu, 0x0363035Du, 0x03970384u, 0x039D0399u, 0x03BD03A4u, 0x000103BFu, 0x00240003u,
+  0x002B0027u, 0x002F002Du, 0x006C0031u, 0x00B700B5u, 0x00BF00BAu, 0x00CC00C6u, 0x00E100DCu, 0x00EE00EBu, 0x00FA00F8u, 0x011A00FEu,
+  0x01690161u, 0x01890174u, 0x019F0197u, 0x01E301A1u, 0x021D01E5u, 0x0223021Fu, 0x022E022Cu, 0x0282023Cu, 0x02B20292u, 0x02C102B8u,
+  0x02D302CFu, 0x02DA02D5u, 0x02EC02EAu, 0x03580355u, 0x0360035Eu, 0x03670365u, 0x039B0391u, 0x03A303A1u, 0x03A703A5u, 0x03BB03A9u,
+  0x03DC03BEu, 0x000C0006u, 0x002C0022u, 0x00680032u, 0x00B8006Au, 0x00E200C4u, 0x00E600E4u, 0x00FC00F7u, 0x01060104u, 0x01160113u,
+  0x01330126u, 0x01370135u, 0x0164013Au, 0x01680166u, 0x01790176u, 0x017D017Bu, 0x018D018Bu, 0x01990196u, 0x01AE019Du, 0x01E601E4u,
+  0x022201EDu, 0x023A022Du, 0x0281023Du, 0x02950293u, 0x02990297u, 0x02B4029Bu, 0x02B902B6u, 0x02C002BDu, 0x02D102C9u, 0x02D602D4u,
+  0x02ED02D8u, 0x035602F4u, 0x0362035Fu, 0x03660364u, 0x03700368u, 0x03920385u, 0x03960394u, 0x03AA039Eu, 0x03BA03ADu, 0x03E403E2u,
+  0x00040002u, 0x000B0008u, 0x0014000Du, 0x0020001Eu, 0x00670030u, 0x006B0069u, 0x00D900CDu, 0x00E300DBu, 0x00EF00EAu, 0x00F500F1u,
+  0x00FB00F9u, 0x00FF00FDu, 0x01070102u, 0x010D0109u, 0x01170114u, 0x011B0119u, 0x01320127u, 0x01360134u, 0x013B0139u, 0x01620160u,
+  0x01770175u, 0x0188017Eu, 0x018F018Au, 0x019C019Au, 0x01A0019Eu, 0x021E01A2u, 0x023B0220u, 0x0283023Eu, 0x029A0291u, 0x02A1029Cu,
+  0x02B702B1u, 0x02D002BFu, 0x02D902D7u, 0x034D02EEu, 0x03610354u, 0x0390036Eu, 0x03950393u, 0x03A203A0u, 0x03AB03A6u, 0x03B903AFu,
+  0x03E503DDu, 0x000503E8u, 0x000A0007u, 0x0011000Fu, 0x001F0016u, 0x00330021u, 0x00DA0045u, 0x00E900E7u, 0x00F400F2u, 0x010100F6u,
+  0x010A0103u, 0x0112010Cu, 0x01180115u, 0x01250123u, 0x012D012Bu, 0x0131012Fu, 0x013C0138u, 0x0140013Eu, 0x0163015Fu, 0x01780167u,
+  0x018E0187u, 0x019B0195u, 0x01AD01A3u, 0x023F0221u, 0x02840280u, 0x02940287u, 0x02980296u, 0x02A0029Eu, 0x02B502ADu, 0x02BC02BAu,
+  0x02F302BEu, 0x030E02F5u, 0x0369034Eu, 0x036F036Du, 0x03860371u, 0x03AC039Fu, 0x03B603AEu, 0x03E103B8u, 0x03E603E3u, 0x000E0009u,
+  0x00130010u, 0x001A0015u, 0x0044001Du, 0x00660046u, 0x00CE0098u, 0x00D800D0u, 0x00F000E8u, 0x010000F3u, 0x010E0108u, 0x011C0111u,
+  0x01240122u, 0x012A0128u, 0x0130012Cu, 0x0141013Du, 0x015E0143u, 0x0186017Fu, 0x01940190u, 0x024001A5u, 0x0285027Bu, 0x02900288u,
+  0x02A2029Du, 0x02AA02A8u, 0x02B002AEu, 0x02F202EFu, 0x030D02F6u, 0x034C0349u, 0x03530351u, 0x036C036Au, 0x03880372u, 0x038F038Du,
+  0x03B703B0u, 0x03E003DEu, 0x001203E7u, 0x001C0017u, 0x00410034u, 0x00470043u, 0x0110010Bu, 0x0129011Fu, 0x013F012Eu, 0x01440142u,
+  0x01480146u, 0x014F014Du, 0x015C0151u, 0x01910180u, 0x01A40193u, 0x01AC01A6u, 0x02430241u, 0x027C0279u, 0x0286027Fu, 0x029F028Fu,
+  0x02A702A4u, 0x02BB02ACu, 0x02F802F0u, 0x030F030Au, 0x03150313u, 0x034A0348u, 0x0352034Fu, 0x0387036Bu, 0x038B0389u, 0x03B1038Eu,
+  0x03B503B3u, 0x001903DFu, 0x0035001Bu, 0x0042003Fu, 0x004F0048u, 0x00650056u, 0x00990097u, 0x00CF009Cu, 0x00D700D1u, 0x011D010Fu,
+  0x01450121u, 0x01490147u, 0x0150014Eu, 0x015D0153u, 0x01850182u, 0x01FB0192u, 0x02420209u, 0x027A0245u, 0x0289027Eu, 0x028E028Bu,
+  0x02A502A3u, 0x02AB02A9u, 0x02F102AFu, 0x02FA02F7u, 0x0310030Cu, 0x03160312u, 0x034B0343u, 0x03730350u, 0x03B2038Cu, 0x03C703B4u);
+const LCD_BLUE = vec3<f32>(0.0, 0.55, 1.0);
+const YB_BLACK = vec3<f32>(0., 0., 0.);   // V36: 13 YOBOT SQUINT black
+const BG_FAR = 0.10;    // V36: the canvas: never true black; the darkest grey away from the ring
+const BG_NEAR = 0.16;   // V36: a touch lighter round the ring and the lights, fading out   // V36: the CDJ screens' track number, blue
+fn unitTrack(i: u32, n: u32) -> u32 {      // V36: the next track unit i plays from track n on (n itself if he plays it there); past its last, its last
+  let a = UNIT_OFF[i]; let b = UNIT_OFF[i + 1u]; var lo = a; var hi = b;
+  for (var k = 0; k < 8; k++) { if (lo >= hi) { break; } let mid = (lo + hi) / 2u; let v = (UNIT_TRACKS[mid / 2u] >> ((mid % 2u) * 16u)) & 0xFFFFu; if (v < n) { lo = mid + 1u; } else { hi = mid; } }
+  let j = min(lo, b - 1u); return (UNIT_TRACKS[j / 2u] >> ((j % 2u) * 16u)) & 0xFFFFu; }
 fn djAngle(i: u32) -> f32 { let c = RING[i].xy; return atan2(-c.y, c.x); }   // the unit's angle in the drawing (x right, y up)
-struct DjPose { p: vec2<f32>, f: vec2<f32>, tw: f32, };   // where he stands (mm), which way he faces, and his body's twist (radians, V23)
+struct DjPose { p: vec2<f32>, f: vec2<f32>, tw: f32, out: f32, };   // where he stands (mm), which way he faces, his body's twist (radians, V23), how far into the travel ring part he is (0 to 1, V24)
 fn djPose(beats: f32) -> DjPose {
   let barf = max(beats, 0.) / 4.; let k = trackAt(u32(floor(barf)));
-  let a0 = djAngle(djUnit(k)); var pose = DjPose(vec2(cos(a0), sin(a0)) * DJ_AT, vec2(cos(a0), sin(a0)), 0.);
+  let a0 = djAngle(djUnit(k)); var pose = DjPose(vec2(cos(a0), sin(a0)) * DJ_AT, vec2(cos(a0), sin(a0)), 0., 0.);
   if (k >= 1000u) { return pose; }
   let s0 = f32(TRACK_START[k - 1u]); let len = f32(TRACK_START[k]) - s0;
   let s = (barf - s0) / len; if (s < 0.25) { return pose; }
@@ -3729,11 +3804,936 @@ fn djPose(beats: f32) -> DjPose {
   if (steps <= 1u) { a = a0 + d * smoothstep(0., 1., g); }  // one along: slide
   else {                                                     // two along: back, round, in
     if (g < 0.25) { a = a0; r = mix(DJ_AT, DJ_TRAVEL, smoothstep(0., 1., g / 0.25)); }
-    else if (g < 0.75) { a = a0 + d * smoothstep(0., 1., (g - 0.25) / 0.5); r = DJ_TRAVEL; pose.tw = -sign(d) * 0.3490659 * sin(3.1415927 * (g - 0.25) / 0.5); }   // V23: on the travel ring the body twists, up to 20 degrees, toward where he is going
+    else if (g < 0.75) { a = a0 + d * smoothstep(0., 1., (g - 0.25) / 0.5); r = DJ_TRAVEL; pose.tw = -sign(d) * 0.3490659 * sin(3.1415927 * (g - 0.25) / 0.5); pose.out = sin(3.1415927 * (g - 0.25) / 0.5); }   // V23: on the travel ring the body twists, up to 20 degrees, toward where he is going
     else { r = mix(DJ_TRAVEL, DJ_AT, smoothstep(0., 1., (g - 0.75) / 0.25)); }
   }
   pose.p = vec2(cos(a), sin(a)) * r; pose.f = vec2(cos(a), sin(a));
   return pose; }
+// ---- 11 CAN's logo (V31): the JNO logo, carried as it is from Blocks/Decals/JNO/OMS_Vizzie_Shader_JNOLogo_V01.wgsl ----
+// Model space: metres, Y up, right +X, origin at the bottom centre of the white frame (Y = 0 is the ground). From the SVG: x = (svg x - 540) / 1000, y = (539.57 - svg y) / 1000.
+const JNO_HALF = vec3<f32>(0.5, 0.249785, 0.);   // half the size, metres: 1.000 x 0.500 m, standing on the origin
+// the source's objects: 1 = shown (AUTHORING's OBJECTS TOGGLE switches them in its preview copy only)
+const JNO_FILL_SHOW: f32 = 1.;
+const JNO_CROSSBAR_BACK_SHOW: f32 = 1.;
+const JNO_CROSSBAR_FRONT_SHOW: f32 = 1.;
+const JNO_SHOW: f32 = 1.;
+// fills, as in the SVG
+const JNO_FILL_COL = vec3<f32>(1., 1., 1.);                    // jno_fill: #ffffff
+const JNO_CROSSBAR_BACK_COL = vec3<f32>(0.1725, 0.1725, 0.1725);  // jno_crossbar_back: #2c2c2c
+const JNO_CROSSBAR_FRONT_COL = vec3<f32>(0.1725, 0.1725, 0.1725); // jno_crossbar_front: #2c2c2c
+const JNO_COL = vec3<f32>(0., 0., 0.);                         // jno: #000000
+// rectangles: centre, half size (metres)
+const JNO_FILL_C = vec2(0.00000, 0.24979);             const JNO_FILL_H = vec2(0.50000, 0.24979);
+const JNO_CROSSBAR_BACK_C = vec2(0.00027, 0.15914);    const JNO_CROSSBAR_BACK_H = vec2(0.45432, 0.00563);
+const JNO_CROSSBAR_FRONT_C = vec2(-0.00032, 0.15897);   const JNO_CROSSBAR_FRONT_H = vec2(0.45466, 0.00563);
+// jno: the panel with J·N·O and NIGHTOUT cut out, 8 outlines filled even-odd as in the SVG; exact corners. 714 points (R1: under 2047).
+const JNO_P = array<vec2<f32>, 714>(
+  vec2(-0.41993,0.15140), vec2(-0.37844,0.09270), vec2(-0.37743,0.09159), vec2(-0.37719,0.11054), vec2(-0.37717,0.15358), vec2(-0.34303,0.15358),
+  vec2(-0.34303,0.04283), vec2(-0.31970,0.04283), vec2(-0.31952,0.15340), vec2(-0.28329,0.15340), vec2(-0.28312,0.04283), vec2(-0.23328,0.04274),
+  vec2(-0.23094,0.04278), vec2(-0.23069,0.04290), vec2(-0.23077,0.04304), vec2(-0.23728,0.04630), vec2(-0.24164,0.04910), vec2(-0.24501,0.05172),
+  vec2(-0.24778,0.05416), vec2(-0.25084,0.05754), vec2(-0.25371,0.06149), vec2(-0.25505,0.06364), vec2(-0.25751,0.06824), vec2(-0.25962,0.07314),
+  vec2(-0.26133,0.07824), vec2(-0.26224,0.08218), vec2(-0.26321,0.08929), vec2(-0.26364,0.09689), vec2(-0.26347,0.10397), vec2(-0.26277,0.10937),
+  vec2(-0.26138,0.11573), vec2(-0.25942,0.12167), vec2(-0.25692,0.12717), vec2(-0.25387,0.13223), vec2(-0.25214,0.13459), vec2(-0.24828,0.13896),
+  vec2(-0.24452,0.14244), vec2(-0.24061,0.14545), vec2(-0.23651,0.14801), vec2(-0.23218,0.15016), vec2(-0.22758,0.15190), vec2(-0.22267,0.15327),
+  vec2(-0.22041,0.15340), vec2(-0.20145,0.15351), vec2(-0.17496,0.15339), vec2(-0.16929,0.15118), vec2(-0.16505,0.14909), vec2(-0.16254,0.14756),
+  vec2(-0.16024,0.14590), vec2(-0.15707,0.14307), vec2(-0.15473,0.14042), vec2(-0.15307,0.13823), vec2(-0.14936,0.13252), vec2(-0.14837,0.13058),
+  vec2(-0.14712,0.12754), vec2(-0.14624,0.12493), vec2(-0.14603,0.12369), vec2(-0.18041,0.11771), vec2(-0.18239,0.12122), vec2(-0.18335,0.12260),
+  vec2(-0.18507,0.12463), vec2(-0.18632,0.12584), vec2(-0.18758,0.12687), vec2(-0.18921,0.12789), vec2(-0.19146,0.12895), vec2(-0.19394,0.12979),
+  vec2(-0.19658,0.13041), vec2(-0.19928,0.13078), vec2(-0.20328,0.13083), vec2(-0.20598,0.13052), vec2(-0.20854,0.12999), vec2(-0.21096,0.12922),
+  vec2(-0.21323,0.12823), vec2(-0.21535,0.12702), vec2(-0.21732,0.12560), vec2(-0.21912,0.12396), vec2(-0.22076,0.12211), vec2(-0.22224,0.12006),
+  vec2(-0.22354,0.11780), vec2(-0.22466,0.11535), vec2(-0.22560,0.11270), vec2(-0.22639,0.10932), vec2(-0.22696,0.10520), vec2(-0.22728,0.10063),
+  vec2(-0.22736,0.09589), vec2(-0.22717,0.09127), vec2(-0.22670,0.08704), vec2(-0.22602,0.08341), vec2(-0.22514,0.08021), vec2(-0.22403,0.07737),
+  vec2(-0.22187,0.07362), vec2(-0.21901,0.07028), vec2(-0.21652,0.06810), vec2(-0.21522,0.06720), vec2(-0.21388,0.06640), vec2(-0.21097,0.06513),
+  vec2(-0.20939,0.06465), vec2(-0.20591,0.06396), vec2(-0.20191,0.06363), vec2(-0.19867,0.06358), vec2(-0.19371,0.06385), vec2(-0.19139,0.06434),
+  vec2(-0.18824,0.06527), vec2(-0.18150,0.06795), vec2(-0.17600,0.07088), vec2(-0.17581,0.08148), vec2(-0.20021,0.08148), vec2(-0.20021,0.10482),
+  vec2(-0.14413,0.10482), vec2(-0.14415,0.05693), vec2(-0.15243,0.05192), vec2(-0.16041,0.04758), vec2(-0.16563,0.04513), vec2(-0.17147,0.04286),
+  vec2(-0.12427,0.04283), vec2(-0.12427,0.15358), vec2(-0.08822,0.15340), vec2(-0.08804,0.11387), vec2(-0.04851,0.11405), vec2(-0.04833,0.15357),
+  vec2(-0.01211,0.15357), vec2(-0.01211,0.04282), vec2(0.03875,0.04282), vec2(0.03875,0.12571), vec2(0.00183,0.12571), vec2(0.00183,0.15358),
+  vec2(0.11190,0.15358), vec2(0.11190,0.12571), vec2(0.07498,0.12571), vec2(0.07498,0.04285), vec2(0.14120,0.04272), vec2(0.14928,0.04278),
+  vec2(0.14933,0.04293), vec2(0.14814,0.04365), vec2(0.14318,0.04601), vec2(0.13874,0.04881), vec2(0.13584,0.05101), vec2(0.13300,0.05343),
+  vec2(0.12922,0.05733), vec2(0.12597,0.06160), vec2(0.12407,0.06469), vec2(0.12236,0.06800), vec2(0.12079,0.07156), vec2(0.11950,0.07502),
+  vec2(0.11805,0.08031), vec2(0.11705,0.08613), vec2(0.11627,0.09443), vec2(0.11618,0.09812), vec2(0.11656,0.10356), vec2(0.11744,0.11056),
+  vec2(0.11876,0.11680), vec2(0.12058,0.12243), vec2(0.12296,0.12758), vec2(0.12437,0.13003), vec2(0.12769,0.13475), vec2(0.13121,0.13883),
+  vec2(0.13464,0.14207), vec2(0.13838,0.14497), vec2(0.14243,0.14751), vec2(0.14681,0.14971), vec2(0.15151,0.15158), vec2(0.15801,0.15360),
+  vec2(0.19777,0.15339), vec2(0.20576,0.15055), vec2(0.20958,0.14877), vec2(0.21322,0.14672), vec2(0.21668,0.14440), vec2(0.21996,0.14181),
+  vec2(0.22305,0.13896), vec2(0.22562,0.13618), vec2(0.22794,0.13322), vec2(0.23002,0.13006), vec2(0.23186,0.12672), vec2(0.23345,0.12320),
+  vec2(0.23479,0.11949), vec2(0.23589,0.11561), vec2(0.23675,0.11154), vec2(0.23735,0.10729), vec2(0.23771,0.10287), vec2(0.23782,0.09827),
+  vec2(0.23768,0.09350), vec2(0.23716,0.08663), vec2(0.23657,0.08245), vec2(0.23576,0.07867), vec2(0.23452,0.07445), vec2(0.23278,0.06972),
+  vec2(0.23079,0.06550), vec2(0.22845,0.06157), vec2(0.22664,0.05902), vec2(0.22409,0.05598), vec2(0.22106,0.05304), vec2(0.21763,0.05025),
+  vec2(0.21387,0.04765), vec2(0.20984,0.04530), vec2(0.20561,0.04325), vec2(0.20885,0.04303), vec2(0.22096,0.04290), vec2(0.28242,0.04284),
+  vec2(0.27738,0.04535), vec2(0.27353,0.04787), vec2(0.26983,0.05094), vec2(0.26549,0.05553), vec2(0.26236,0.05990), vec2(0.26067,0.06304),
+  vec2(0.25857,0.06843), vec2(0.25689,0.07440), vec2(0.25598,0.07917), vec2(0.25555,0.08682), vec2(0.25542,0.15358), vec2(0.29148,0.15340),
+  vec2(0.29182,0.07957), vec2(0.29332,0.07561), vec2(0.29465,0.07307), vec2(0.29628,0.07092), vec2(0.29825,0.06912), vec2(0.30060,0.06763),
+  vec2(0.30338,0.06640), vec2(0.30740,0.06524), vec2(0.31050,0.06490), vec2(0.31488,0.06526), vec2(0.31901,0.06615), vec2(0.32083,0.06676),
+  vec2(0.32401,0.06833), vec2(0.32662,0.07038), vec2(0.32869,0.07295), vec2(0.33027,0.07607), vec2(0.33102,0.07836), vec2(0.33138,0.08289),
+  vec2(0.33151,0.09187), vec2(0.33173,0.15358), vec2(0.36776,0.15340), vec2(0.36774,0.10127), vec2(0.36758,0.08485), vec2(0.36729,0.07939),
+  vec2(0.36691,0.07663), vec2(0.36583,0.07146), vec2(0.36431,0.06671), vec2(0.36234,0.06234), vec2(0.35988,0.05830), vec2(0.35691,0.05453),
+  vec2(0.35338,0.05092), vec2(0.35006,0.04809), vec2(0.34654,0.04580), vec2(0.34094,0.04285), vec2(0.41879,0.04283), vec2(0.41879,0.12571),
+  vec2(0.38187,0.12571), vec2(0.38187,0.15358), vec2(0.45467,0.15358), vec2(0.45467,0.03133), vec2(-0.45555,0.03133), vec2(-0.45537,0.15340),
+  vec2(-0.42145,0.15358), vec2(-0.39419,0.06464), vec2(-0.42026,0.10143), vec2(-0.42115,0.10238), vec2(-0.42139,0.08416), vec2(-0.42141,0.04283),
+  vec2(-0.37889,0.04283), vec2(-0.04842,0.06450), vec2(-0.04851,0.08618), vec2(-0.08805,0.08636), vec2(-0.08805,0.04283), vec2(-0.04833,0.04283),
+  vec2(0.16890,0.12800), vec2(0.16647,0.12710), vec2(0.16422,0.12593), vec2(0.16239,0.12461), vec2(0.16043,0.12287), vec2(0.15861,0.12095),
+  vec2(0.15718,0.11909), vec2(0.15578,0.11659), vec2(0.15464,0.11364), vec2(0.15375,0.11024), vec2(0.15310,0.10639), vec2(0.15261,0.09977),
+  vec2(0.15272,0.09116), vec2(0.15326,0.08594), vec2(0.15369,0.08363), vec2(0.15488,0.07955), vec2(0.15566,0.07773), vec2(0.15761,0.07445),
+  vec2(0.15879,0.07295), vec2(0.16158,0.07017), vec2(0.16473,0.06791), vec2(0.16641,0.06701), vec2(0.16999,0.06567), vec2(0.17386,0.06494),
+  vec2(0.17802,0.06481), vec2(0.18248,0.06529), vec2(0.18444,0.06571), vec2(0.18632,0.06628), vec2(0.18980,0.06786), vec2(0.19139,0.06886),
+  vec2(0.19425,0.07125), vec2(0.19663,0.07412), vec2(0.19846,0.07742), vec2(0.19915,0.07922), vec2(0.19993,0.08210), vec2(0.20062,0.08568),
+  vec2(0.20117,0.08964), vec2(0.20166,0.09564), vec2(0.20173,0.09923), vec2(0.20145,0.10346), vec2(0.20080,0.10827), vec2(0.20036,0.11043),
+  vec2(0.19923,0.11429), vec2(0.19774,0.11764), vec2(0.19685,0.11914), vec2(0.19586,0.12055), vec2(0.19355,0.12312), vec2(0.19167,0.12469),
+  vec2(0.18955,0.12603), vec2(0.18723,0.12713), vec2(0.18475,0.12800), vec2(0.18216,0.12863), vec2(0.17949,0.12901), vec2(0.17679,0.12914),
+  vec2(0.17410,0.12902), vec2(0.17145,0.12864), vec2(-0.38633,0.16852), vec2(-0.38705,0.16472), vec2(-0.45516,0.16472), vec2(-0.45529,0.16341),
+  vec2(-0.45555,0.46876), vec2(0.45467,0.46876), vec2(0.45467,0.16472), vec2(0.39161,0.16472), vec2(0.39041,0.16855), vec2(0.38613,0.18518),
+  vec2(0.38057,0.21111), vec2(0.37832,0.22409), vec2(0.37667,0.23538), vec2(0.37519,0.24755), vec2(0.37385,0.26241), vec2(0.37337,0.27417),
+  vec2(0.37328,0.28704), vec2(0.37343,0.29507), vec2(0.37396,0.30453), vec2(0.37560,0.32021), vec2(0.37709,0.33187), vec2(0.38012,0.35226),
+  vec2(0.38325,0.37054), vec2(0.38818,0.39674), vec2(0.39198,0.41516), vec2(0.39680,0.43699), vec2(0.40070,0.45319), vec2(0.40146,0.45727),
+  vec2(0.38063,0.45727), vec2(0.37521,0.43476), vec2(0.36757,0.39902), vec2(0.36005,0.35892), vec2(0.35605,0.33287), vec2(0.35561,0.33089),
+  vec2(0.35493,0.32889), vec2(0.35400,0.32690), vec2(0.35286,0.32492), vec2(0.35150,0.32297), vec2(0.34823,0.31925), vec2(0.34429,0.31585),
+  vec2(0.34211,0.31432), vec2(0.33740,0.31166), vec2(0.33279,0.30971), vec2(0.32793,0.30819), vec2(0.32263,0.30707), vec2(0.31668,0.30630),
+  vec2(0.30985,0.30587), vec2(0.29645,0.30576), vec2(0.29107,0.30592), vec2(0.28073,0.30657), vec2(0.27095,0.30765), vec2(0.26629,0.30835),
+  vec2(0.26179,0.30916), vec2(0.25328,0.31110), vec2(0.24547,0.31345), vec2(0.24031,0.31550), vec2(0.23568,0.31789), vec2(0.23166,0.32058),
+  vec2(0.22833,0.32349), vec2(0.22575,0.32659), vec2(0.22476,0.32818), vec2(0.22399,0.32980), vec2(0.22343,0.33168), vec2(0.22321,0.33480),
+  vec2(0.22330,0.33866), vec2(0.22352,0.33981), vec2(0.22395,0.34090), vec2(0.22491,0.34267), vec2(0.22580,0.34389), vec2(0.22801,0.34597),
+  vec2(0.23092,0.34761), vec2(0.23463,0.34886), vec2(0.23926,0.34977), vec2(0.25037,0.35081), vec2(0.25207,0.35265), vec2(0.25255,0.35366),
+  vec2(0.25254,0.35562), vec2(0.25204,0.35685), vec2(0.25108,0.35793), vec2(0.24964,0.35888), vec2(0.24684,0.36003), vec2(0.24453,0.36057),
+  vec2(0.24215,0.36082), vec2(0.23971,0.36077), vec2(0.23722,0.36042), vec2(0.23470,0.35979), vec2(0.23216,0.35887), vec2(0.22962,0.35767),
+  vec2(0.22709,0.35619), vec2(0.22458,0.35444), vec2(0.22212,0.35243), vec2(0.21805,0.34842), vec2(0.21656,0.34675), vec2(0.21405,0.34349),
+  vec2(0.21204,0.34007), vec2(0.21117,0.33822), vec2(0.20963,0.33403), vec2(0.20752,0.32603), vec2(0.20648,0.32081), vec2(0.20563,0.31508),
+  vec2(0.20497,0.30895), vec2(0.20449,0.30252), vec2(0.20420,0.29589), vec2(0.20418,0.28240), vec2(0.20490,0.26926), vec2(0.20555,0.26308),
+  vec2(0.20638,0.25728), vec2(0.20815,0.24873), vec2(0.20893,0.24578), vec2(0.21064,0.24058), vec2(0.21264,0.23615), vec2(0.21503,0.23227),
+  vec2(0.21793,0.22873), vec2(0.22146,0.22531), vec2(0.22386,0.22334), vec2(0.22630,0.22161), vec2(0.22876,0.22013), vec2(0.23123,0.21891),
+  vec2(0.23370,0.21794), vec2(0.23616,0.21722), vec2(0.23859,0.21677), vec2(0.24098,0.21659), vec2(0.24332,0.21667), vec2(0.24560,0.21702),
+  vec2(0.24779,0.21765), vec2(0.25050,0.21890), vec2(0.25187,0.22017), vec2(0.25257,0.22172), vec2(0.25256,0.22342), vec2(0.25213,0.22459),
+  vec2(0.25167,0.22533), vec2(0.25112,0.22588), vec2(0.25043,0.22628), vec2(0.24842,0.22667), vec2(0.24150,0.22699), vec2(0.23661,0.22780),
+  vec2(0.23238,0.22911), vec2(0.22886,0.23090), vec2(0.22739,0.23197), vec2(0.22611,0.23315), vec2(0.22505,0.23444), vec2(0.22393,0.23644),
+  vec2(0.22349,0.23786), vec2(0.22309,0.24031), vec2(0.22312,0.24364), vec2(0.22339,0.24509), vec2(0.22438,0.24787), vec2(0.22582,0.25051),
+  vec2(0.22770,0.25300), vec2(0.23002,0.25533), vec2(0.23279,0.25752), vec2(0.23599,0.25956), vec2(0.23964,0.26144), vec2(0.24374,0.26318),
+  vec2(0.24827,0.26477), vec2(0.25326,0.26622), vec2(0.25868,0.26751), vec2(0.26456,0.26866), vec2(0.27188,0.26974), vec2(0.28018,0.27060),
+  vec2(0.29333,0.27142), vec2(0.30183,0.27162), vec2(0.30953,0.27150), vec2(0.31601,0.27104), vec2(0.32194,0.27022), vec2(0.32750,0.26903),
+  vec2(0.33013,0.26830), vec2(0.33506,0.26658), vec2(0.33952,0.26453), vec2(0.34347,0.26214), vec2(0.34710,0.25913), vec2(0.35056,0.25548),
+  vec2(0.35188,0.25378), vec2(0.35274,0.25238), vec2(0.35359,0.24972), vec2(0.35434,0.24549), vec2(0.35538,0.23629), vec2(0.35680,0.22669),
+  vec2(0.36166,0.20023), vec2(0.36305,0.19363), vec2(0.36600,0.18130), vec2(0.37037,0.16511), vec2(0.34846,0.16484), vec2(0.25134,0.16472),
+  vec2(0.08190,0.16472), vec2(0.08409,0.18016), vec2(0.08749,0.20640), vec2(0.08879,0.21494), vec2(0.09024,0.22702), vec2(0.09280,0.24501),
+  vec2(0.09553,0.26680), vec2(0.09690,0.27556), vec2(0.10367,0.32737), vec2(0.12117,0.45727), vec2(0.08662,0.45727), vec2(0.07774,0.41567),
+  vec2(0.06218,0.34136), vec2(0.05365,0.30159), vec2(-0.04852,0.30159), vec2(-0.08133,0.45596), vec2(-0.08175,0.45695), vec2(-0.08224,0.45724),
+  vec2(-0.08947,0.45739), vec2(-0.11702,0.45717), vec2(-0.11412,0.43541), vec2(-0.11192,0.42120), vec2(-0.10934,0.40135), vec2(-0.10675,0.38440),
+  vec2(-0.10509,0.37112), vec2(-0.10338,0.36004), vec2(-0.10019,0.33612), vec2(-0.09697,0.31351), vec2(-0.09555,0.30471), vec2(-0.09288,0.28459),
+  vec2(-0.08685,0.24269), vec2(-0.08451,0.22477), vec2(-0.08313,0.21596), vec2(-0.07822,0.18014), vec2(-0.07590,0.16472), vec2(-0.36325,0.16472),
+  vec2(-0.36186,0.17252), vec2(-0.35935,0.18965), vec2(-0.35618,0.21591), vec2(-0.35526,0.22580), vec2(-0.35407,0.24216), vec2(-0.35316,0.25942),
+  vec2(-0.35274,0.27091), vec2(-0.35256,0.28042), vec2(-0.35253,0.29639), vec2(-0.35267,0.30721), vec2(-0.35310,0.32202), vec2(-0.35478,0.34958),
+  vec2(-0.35707,0.37356), vec2(-0.36001,0.39598), vec2(-0.36267,0.41298), vec2(-0.36747,0.43853), vec2(-0.37167,0.45727), vec2(-0.38758,0.45725),
+  vec2(-0.39459,0.45700), vec2(-0.39099,0.44294), vec2(-0.38673,0.42404), vec2(-0.38260,0.40270), vec2(-0.37891,0.37928), vec2(-0.37705,0.36539),
+  vec2(-0.37537,0.34855), vec2(-0.37404,0.32947), vec2(-0.37334,0.31255), vec2(-0.37313,0.29565), vec2(-0.37342,0.27860), vec2(-0.37420,0.26123),
+  vec2(-0.37548,0.24337), vec2(-0.37727,0.22527), vec2(-0.37921,0.21052), vec2(-0.38274,0.18835), vec2(-0.27704,0.45455), vec2(-0.26855,0.40410),
+  vec2(-0.26567,0.38583), vec2(-0.26130,0.36016), vec2(-0.25921,0.34695), vec2(-0.25796,0.34125), vec2(-0.25651,0.33702), vec2(-0.25492,0.33382),
+  vec2(-0.25363,0.33176), vec2(-0.25222,0.32992), vec2(-0.25067,0.32826), vec2(-0.24898,0.32679), vec2(-0.24656,0.32512), vec2(-0.24482,0.32423),
+  vec2(-0.24290,0.32353), vec2(-0.23979,0.32280), vec2(-0.23701,0.32241), vec2(-0.23516,0.32231), vec2(-0.23236,0.32243), vec2(-0.22946,0.32288),
+  vec2(-0.22588,0.32380), vec2(-0.22294,0.32479), vec2(-0.22026,0.32590), vec2(-0.21672,0.32782), vec2(-0.21376,0.33004), vec2(-0.21124,0.33260),
+  vec2(-0.20994,0.33468), vec2(-0.20919,0.33735), vec2(-0.20871,0.34085), vec2(-0.20847,0.34600), vec2(-0.20851,0.35160), vec2(-0.20901,0.35784),
+  vec2(-0.21289,0.38068), vec2(-0.21800,0.41566), vec2(-0.21995,0.42662), vec2(-0.22306,0.44581), vec2(-0.22474,0.45484), vec2(-0.22494,0.45727),
+  vec2(-0.27730,0.45727), vec2(0.07113,0.20257), vec2(0.07097,0.20048), vec2(0.07043,0.19764), vec2(0.06945,0.19477), vec2(0.06850,0.19263),
+  vec2(0.06699,0.18974), vec2(0.06585,0.18795), vec2(0.06458,0.18622), vec2(0.06236,0.18366), vec2(0.05863,0.18013), vec2(0.05414,0.17671),
+  vec2(0.04906,0.17357), vec2(0.04345,0.17073), vec2(0.04047,0.16945), vec2(0.03423,0.16715), vec2(0.03098,0.16616), vec2(0.02766,0.16527),
+  vec2(0.02568,0.16498), vec2(0.01700,0.16476), vec2(-0.02273,0.16476), vec2(-0.02881,0.16648), vec2(-0.03259,0.16776), vec2(-0.04053,0.17101),
+  vec2(-0.04607,0.17372), vec2(-0.04921,0.17550), vec2(-0.05245,0.17765), vec2(-0.05541,0.17993), vec2(-0.05808,0.18233), vec2(-0.06046,0.18484),
+  vec2(-0.06254,0.18746), vec2(-0.06431,0.19017), vec2(-0.06577,0.19296), vec2(-0.06692,0.19582), vec2(-0.06774,0.19874), vec2(-0.06823,0.20171),
+  vec2(-0.06838,0.20472), vec2(-0.06819,0.20777), vec2(-0.06771,0.21080), vec2(-0.06660,0.21519), vec2(-0.06560,0.21797), vec2(-0.06441,0.22061),
+  vec2(-0.06305,0.22307), vec2(-0.06116,0.22583), vec2(-0.05870,0.22887), vec2(-0.05400,0.23347), vec2(-0.04979,0.23691), vec2(-0.04439,0.24094),
+  vec2(-0.03232,0.24949), vec2(-0.02734,0.25339), vec2(-0.02226,0.25824), vec2(-0.01853,0.26254), vec2(-0.01688,0.26477), vec2(-0.01396,0.26946),
+  vec2(-0.01269,0.27193), vec2(-0.01051,0.27717), vec2(-0.00877,0.28288), vec2(-0.00720,0.29045), vec2(0.00945,0.29045), vec2(0.00997,0.28700),
+  vec2(0.01093,0.28252), vec2(0.01204,0.27824), vec2(0.01324,0.27486), vec2(0.01499,0.27112), vec2(0.01708,0.26742), vec2(0.01944,0.26389),
+  vec2(0.02198,0.26065), vec2(0.02595,0.25661), vec2(0.03047,0.25298), vec2(0.03858,0.24714), vec2(0.05054,0.23894), vec2(0.05656,0.23444),
+  vec2(0.06076,0.23064), vec2(0.06395,0.22682), vec2(0.06593,0.22386), vec2(0.06767,0.22068), vec2(0.06961,0.21574), vec2(0.07047,0.21231),
+  vec2(0.07098,0.20873), vec2(-0.04273,0.21207), vec2(-0.03976,0.21032), vec2(-0.03801,0.20903), vec2(-0.03359,0.20481), vec2(-0.03200,0.20805),
+  vec2(-0.03094,0.20985), vec2(-0.02967,0.21157), vec2(-0.02766,0.21375), vec2(-0.02643,0.21483), vec2(-0.02509,0.21574), vec2(-0.01902,0.21880),
+  vec2(-0.02304,0.22274), vec2(-0.02532,0.22444), vec2(-0.02796,0.22567), vec2(-0.02882,0.22586), vec2(-0.02960,0.22578), vec2(-0.03119,0.22502),
+  vec2(-0.03387,0.22343), vec2(-0.03620,0.22175), vec2(-0.03817,0.21997), vec2(-0.04145,0.21615), vec2(-0.04372,0.21305), vec2(-0.04370,0.21272)
+);
+const JNO_SUB = array<vec2<u32>, 8>(vec2<u32>(0u, 253u), vec2<u32>(253u, 6u), vec2<u32>(259u, 5u), vec2<u32>(264u, 56u), vec2<u32>(320u, 254u), vec2<u32>(574u, 39u), vec2<u32>(613u, 78u), vec2<u32>(691u, 23u));   // each outline: first point, point count
+const JNO_BB = array<vec4<f32>, 8>(            // each outline's box: min x, min y, max x, max y
+  vec4(-0.45555, 0.03133, 0.45467, 0.15360),
+  vec4(-0.42141, 0.04283, -0.37889, 0.10238),
+  vec4(-0.08805, 0.04283, -0.04833, 0.08636),
+  vec4(0.15261, 0.06481, 0.20173, 0.12914),
+  vec4(-0.45555, 0.16341, 0.45467, 0.46876),
+  vec4(-0.27730, 0.32231, -0.20847, 0.45727),
+  vec4(-0.06838, 0.16476, 0.07113, 0.29045),
+  vec4(-0.04372, 0.20481, -0.01902, 0.22586)
+);
+// jno_box: signed distance to a rectangle (negative inside), metres
+fn jno_box(q: vec2<f32>, c: vec2<f32>, h: vec2<f32>) -> f32 { let d = abs(q - c) - h; return length(max(d, vec2(0.))) + min(max(d.x, d.y), 0.); }
+// jno_shape: signed distance to the jno outlines, even-odd (negative inside), metres; each outline's box first
+fn jno_shape(q: vec2<f32>) -> f32 {
+  var dmin = 1e9; var inside = false;
+  for (var k = 0u; k < 8u; k++) {
+    let b = JNO_BB[k];
+    let bd = length(max(max(b.xy - q, q - b.zw), vec2(0.)));
+    let span = q.y >= b.y && q.y < b.w && q.x <= b.z;   // a crossing to the right is possible
+    if (bd * bd >= dmin && !span) { continue; }
+    let s = JNO_SUB[k].x; let n = JNO_SUB[k].y; var j = s + n - 1u;
+    for (var i = s; i < s + n; i++) {
+      let a = JNO_P[j]; let c = JNO_P[i]; let e = c - a;
+      let t = clamp(dot(q - a, e) / dot(e, e), 0., 1.); let w = q - a - e * t; dmin = min(dmin, dot(w, w));
+      if ((c.y > q.y) != (a.y > q.y) && q.x < (a.x - c.x) * (q.y - c.y) / (a.y - c.y) + c.x) { inside = !inside; }
+      j = i;
+    }
+  }
+  return select(1., -1., inside) * sqrt(dmin);
+}
+// coverage of a signed distance over one pixel (px metres)
+fn jno_cov(d: f32, px: f32) -> f32 { return clamp(0.5 - d / px, 0., 1.); }
+// jno_draw: the logo at point q (metres, model space), px = one pixel in metres. Returns colour premultiplied by coverage (rgb) and coverage (a). Back to front: jno_fill, jno_crossbar_back, jno_crossbar_front, jno.
+fn jno_draw(q: vec2<f32>, px: f32) -> vec4<f32> {
+  var acc = vec4(0.);
+  if (jno_box(q, JNO_FILL_C, JNO_FILL_H) > px) { return acc; }   // cost (R19): one box test first; nothing else outside the frame
+  var a = 0.;
+  if (JNO_FILL_SHOW > 0.5) { a = jno_cov(jno_box(q, JNO_FILL_C, JNO_FILL_H), px); acc = vec4(JNO_FILL_COL * a + acc.rgb * (1. - a), a + acc.a * (1. - a)); }                                     // jno_fill
+  if (JNO_CROSSBAR_BACK_SHOW > 0.5) { a = jno_cov(jno_box(q, JNO_CROSSBAR_BACK_C, JNO_CROSSBAR_BACK_H), px); acc = vec4(JNO_CROSSBAR_BACK_COL * a + acc.rgb * (1. - a), a + acc.a * (1. - a)); }       // jno_crossbar_back
+  if (JNO_CROSSBAR_FRONT_SHOW > 0.5) { a = jno_cov(jno_box(q, JNO_CROSSBAR_FRONT_C, JNO_CROSSBAR_FRONT_H), px); acc = vec4(JNO_CROSSBAR_FRONT_COL * a + acc.rgb * (1. - a), a + acc.a * (1. - a)); }   // jno_crossbar_front
+  if (JNO_SHOW > 0.5) { a = jno_cov(jno_shape(q), px); acc = vec4(JNO_COL * a + acc.rgb * (1. - a), a + acc.a * (1. - a)); }                                                                          // jno
+  return acc;
+}
+// ---- 11 CAN's Juice logo (V33): from Blocks/Decals/Juice/OMS_Vizzie_Beta_V1_8_16d_Juice_V01 (black and white, 512 x 304 texel map) ----
+const LOGO_W: f32 = 2;                          // width, metres
+const LOGO_H: f32 = 1.18750;                      // height, metres
+const LOGO_TX = vec2<i32>(512, 304);            // texels across, down
+const LOGO_COL = array<vec3<f32>, 3>(vec3(0.), vec3(0., 0., 0.), vec3(1., 1., 1.));   // 1 black #000000 · 2 white #FFFFFF (from the .ai)
+const LOGO_MAP = array<u32, 9728>(
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863300608u, 2863311530u,
+2863311530u, 174762u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 42u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311360u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2860515328u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 682u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2147483648u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 42u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2860515328u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 682u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863300608u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431661226u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 174762u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311360u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2840941994u, 1431661226u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 2863310250u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 2840941909u, 1431661226u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 2861913450u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431677610u, 2840941909u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 1431655786u, 2863311529u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2860515328u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655770u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 1431655770u, 2863306069u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 682u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863224149u, 1431655770u, 2857719125u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863308800u, 2863311530u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 2863311530u, 699050u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 2863310165u, 2863311530u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 2863311509u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 2773833045u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863300608u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 2863311530u, 174762u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1521134250u, 2863311529u, 1431656106u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 1433053866u, 2863311529u, 1431656106u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311530u, 2863311530u, 2863311530u, 1431661226u, 2863311525u, 1431656106u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 2863311530u, 2863311530u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 1431656106u, 2863311525u, 1431656106u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 2863311530u, 1431655770u, 2863311525u, 1431657130u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 2863311525u, 1431657130u, 1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863267840u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2863311525u, 1431657130u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 43690u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863308800u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2863311509u, 1431657130u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2863311530u, 699050u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1431677610u, 1431655765u, 2863311509u, 1431657130u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 2863311509u, 1431661226u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 1431655786u, 1431655765u, 2863311509u, 1431661226u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 2863311509u, 1431661226u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 2863311530u, 2u, 0u, 0u, 0u,
+0u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 2863311509u, 1431661226u, 1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 42u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311445u, 1431661226u, 1431655765u, 1431655765u, 1433053866u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u,
+0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311445u, 1431661226u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863267840u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311445u, 1431677610u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 43690u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863300608u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 2863311445u, 1431677610u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1789568426u, 1431655765u, 1431655765u, 2863311445u, 1431677610u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862000805u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311360u, 2863311530u, 2863311530u, 1789568346u, 1431655765u, 1431655765u, 2863311445u, 1431677610u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2841029285u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2863311530u, 2863311530u, 2863306070u, 1431655765u, 1431655765u, 2863311445u, 1431677610u, 1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505484965u, 2863311530u, 2863311530u, 178956970u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311528u, 2863311530u, 1789569706u, 2863306069u, 1431655765u, 1431655765u, 2863311189u, 1431677610u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 2863311529u, 2863311530u, 715827882u, 0u, 0u, 0u,
+0u, 0u, 2147483648u, 2863311530u, 2863311530u, 1454025386u, 2863306069u, 1431655765u, 1431655765u, 2863311189u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 2863311509u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 2684354560u, 2863311530u, 2863311530u, 1433053866u, 2863289685u, 1431655765u, 1431655765u, 2863311189u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677609u, 2863311189u, 2863311530u, 2863311530u, 10u, 0u, 0u,
+0u, 0u, 2852126720u, 2863311530u, 2863311530u, 1431743146u, 2863289685u, 1431655766u, 1431655765u, 2863311189u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677609u, 2863310165u, 2863311530u, 2863311530u, 170u, 0u, 0u,
+0u, 0u, 2860515328u, 2863311530u, 2863311530u, 1431661226u, 2863289685u, 1431655766u, 1431655765u, 2863311189u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677609u, 2863289685u, 2863311530u, 2863311530u, 682u, 0u, 0u,
+0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1431657130u, 2863289685u, 1431655766u, 1431655765u, 2863311189u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677609u, 2862962005u, 2863311530u, 2863311530u, 10922u, 0u, 0u,
+0u, 0u, 2863267840u, 2863311530u, 2863311530u, 1431655850u, 2863224149u, 1431655770u, 1431655765u, 2863310165u, 1431743146u, 1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2861913429u, 2863311530u, 2863311530u, 43690u, 0u, 0u,
+0u, 0u, 2863300608u, 2863311530u, 2863311530u, 1431655786u, 2863224149u, 1431655770u, 1431655765u, 2863310165u, 1432005290u, 1431655765u, 1431655765u, 1437248149u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2840941909u, 2863311530u, 2863311530u, 174762u, 0u, 0u,
+0u, 0u, 2863308800u, 2863311530u, 2863311530u, 1431655766u, 2863224149u, 1431655770u, 1431655765u, 2863310165u, 1432005290u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025301u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2505397589u, 2863311530u, 2863311530u, 699050u, 0u, 0u,
+0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1431655765u, 2862962005u, 1431655770u, 1431655765u, 2863310165u, 1432005290u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025301u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431661226u, 1431655765u, 2863311530u, 2863311530u, 2796202u, 0u, 0u,
+0u, 0u, 2863311488u, 2863311530u, 1521134250u, 1431655765u, 2862962005u, 1431655786u, 1431655765u, 2863310165u, 1432005290u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025301u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431661226u, 1431655765u, 2863311525u, 2863311530u, 44739242u, 0u, 0u,
+0u, 0u, 2863311520u, 2863311530u, 1454025386u, 1431655765u, 2862962005u, 1431655786u, 1431655765u, 2863310165u, 1432005290u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431661226u, 1431655765u, 2863311509u, 2863311530u, 178956970u, 0u, 0u,
+0u, 0u, 2863311528u, 2863311530u, 1433053866u, 1431655765u, 2862962005u, 1431655786u, 1431655765u, 2863306069u, 1432005290u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863311189u, 2863311530u, 715827882u, 0u, 0u,
+0u, 0u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 2863306069u, 1433053866u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863310165u, 2863311530u, 2863311530u, 0u, 0u,
+0u, 2147483648u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 2863306069u, 1433053866u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863306069u, 2863311530u, 2863311530u, 2u, 0u,
+0u, 2684354560u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 2863306069u, 1433053866u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431657130u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 10u, 0u,
+0u, 2818572288u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 2863306069u, 1433053866u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248149u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431657130u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 42u, 0u,
+0u, 2852126720u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 2863306069u, 1433053866u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248149u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431657130u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 170u, 0u,
+0u, 2860515328u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 2863289685u, 1433053866u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 682u, 0u,
+0u, 2862612480u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 2857719125u, 1431656106u, 1431655765u, 2863289685u, 1437248170u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2730u, 0u,
+0u, 2863136768u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 2857719125u, 1431656106u, 1431655765u, 2863289685u, 1437248170u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 10922u, 0u,
+0u, 2863267840u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 2863289685u, 1437248170u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 43690u, 0u,
+0u, 2863300608u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 2863289685u, 1437248170u, 1431655765u, 1431655765u, 1521133909u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 174762u, 0u,
+0u, 2863308800u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 2863289685u, 1437248170u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1437248165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 699050u, 0u,
+0u, 2863310848u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 2863224149u, 1437248170u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053861u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311509u, 2863311530u, 2796202u, 0u,
+0u, 2863311360u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 2863224149u, 1454025386u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053861u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 11184810u, 0u,
+0u, 2863311488u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863224149u, 1454025386u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 44739242u, 0u,
+0u, 2863311520u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863224149u, 1454025386u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431655850u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 178956970u, 0u,
+0u, 2863311520u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863224149u, 1454025386u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 178956970u, 0u,
+0u, 2863311528u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863224149u, 1454025386u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1433053865u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 715827882u, 0u,
+0u, 2863311530u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 2862962005u, 1454025386u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 2863311530u, 0u,
+2147483648u, 2863311530u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2862962005u, 1521134250u, 1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2u,
+2147483648u, 2863311530u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2862962005u, 1521134250u, 1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 2u,
+2684354560u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2862962005u, 1521134250u, 1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 10u,
+2818572288u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2862962005u, 1521134250u, 1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 42u,
+2818572288u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2861913429u, 1521134250u, 1431655765u, 1431655765u, 2863310165u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 42u,
+2852126720u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2861913429u, 1521134250u, 1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 170u,
+2860515328u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2861913429u, 1521134250u, 1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u,
+1431655765u, 1431655765u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 2505397589u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 682u,
+2860515328u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2861913429u, 1789569706u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u,
+1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431655766u, 2773833045u, 2863311530u, 2863311530u, 682u,
+2862612480u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2861913429u, 1789569706u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u,
+1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431655770u, 2505397589u, 2863311530u, 2863311530u, 2730u,
+2862612480u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2861913429u, 1789569706u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u,
+1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431655786u, 1431655765u, 2863311530u, 2863311530u, 10922u,
+2863136768u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2861913429u, 1789569706u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u,
+1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431656106u, 1431655765u, 2863311530u, 2863311530u, 10922u,
+2863267840u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2857719125u, 1789569706u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 1431655765u,
+1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431657130u, 1431655765u, 2863311529u, 2863311530u, 43690u,
+2863267840u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2857719125u, 1789569706u, 1431655765u, 1431655765u, 2863289685u, 1431655766u, 1431655765u,
+1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 2505397589u, 1431657130u, 1431655765u, 2863311529u, 2863311530u, 43690u,
+2863300608u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2857719125u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655766u, 1431655765u,
+1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 2505397589u, 1431661226u, 1431655765u, 2863311525u, 2863311530u, 174762u,
+2863300608u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2857719125u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2505397589u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 2505397589u, 1431677610u, 1431655765u, 2863311525u, 2863311530u, 174762u,
+2863308800u, 2863311530u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2857719125u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 2505397589u, 1431743146u, 1431655765u, 2863311509u, 2863311530u, 699050u,
+2863308800u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2857719125u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 2505397589u, 1432005290u, 1431655765u, 2863311509u, 2863311530u, 699050u,
+2863308800u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1454003541u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 2505397589u, 1432005290u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 2863289685u, 1431655766u, 2505397589u, 1433053866u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863289685u, 1431655770u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1789569621u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 2505397589u, 1433053866u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863311360u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655770u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1454025365u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863311360u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655770u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1431743141u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863311360u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743141u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655786u, 1431655765u,
+1431655765u, 2773833045u, 1431677610u, 1431655765u, 1431655765u, 1431657129u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863311488u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431743141u, 1431655765u, 2773833045u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655786u, 1431655765u,
+1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431656106u, 1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 44739242u,
+2863311488u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1431743141u, 1431655765u, 2773833045u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655786u, 1431655765u,
+1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431656106u, 1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 44739242u,
+2863311488u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 2773833045u, 2863311530u, 1431655765u, 1431655765u, 2863224149u, 1431655786u, 1431655765u,
+1431655765u, 2840941909u, 1431661226u, 1431655765u, 2505397589u, 1431655850u, 1431655765u, 1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 44739242u,
+2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 2505397589u, 2863311530u, 1431655765u, 1431655765u, 2862962005u, 1431655786u, 1431655765u,
+1431655765u, 2840941909u, 1431661226u, 1431655765u, 2505397589u, 1431655850u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 2505397589u, 1789569706u, 1431655765u, 1431655765u, 2862962005u, 1431655786u, 1431655765u,
+1431655765u, 2840941909u, 1431661226u, 1431655765u, 2505397589u, 1431655786u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1521134250u, 1431655765u, 1431655765u, 2862962005u, 1431655786u, 1431655765u,
+1431655765u, 2840941909u, 1431661226u, 1431655765u, 2773833045u, 1431655850u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1454025385u, 1431655765u, 1431655765u, 2862962005u, 1431655786u, 1431655765u,
+1431655765u, 2840941909u, 1431657130u, 1431655765u, 2773833045u, 1431655850u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1433053845u, 1431655765u, 1431655765u, 2862962005u, 1431655850u, 1431655765u,
+1431655765u, 2840941909u, 1431657130u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655850u, 1431655765u,
+1431655765u, 2840941909u, 1431657130u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655850u, 1431655765u,
+1431655765u, 2840941909u, 1431657130u, 1431655765u, 2840941909u, 1431661226u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655850u, 1431655765u,
+1431655765u, 2857719125u, 1431657130u, 1431655765u, 2840941909u, 1431743146u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655850u, 1431655765u,
+1431655765u, 2857719125u, 1431657130u, 1431655765u, 2840941909u, 1454025386u, 1431655765u, 1431655765u, 1521134245u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655850u, 1431655765u,
+1431655765u, 2857719125u, 1431657130u, 1431655765u, 2840941909u, 2863311530u, 1431655765u, 1431655765u, 1521134249u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655850u, 1431655765u,
+1431655765u, 2857719125u, 1431657130u, 1431655765u, 2840941909u, 2863311530u, 1431656106u, 2773833045u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u,
+1431655765u, 2857719125u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 1789569706u, 2863310165u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u,
+1431655765u, 2857719125u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u,
+1431655765u, 2857719125u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u,
+1431655765u, 2857719125u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u,
+1431655765u, 2861913429u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u,
+1431655765u, 2861913429u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u,
+1431655765u, 2861913429u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431657130u, 1431655765u,
+1431655765u, 2861913429u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431657130u, 1431655765u,
+1431655765u, 2861913429u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431657130u, 1431655765u,
+1431655765u, 2861913429u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2861913429u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 1431657130u, 2863306069u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431743146u, 1431655765u, 2863289685u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 1431655766u, 2863224149u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655850u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 2863289685u, 2863311530u, 2863311530u,
+2863311528u, 2863311530u, 1437248170u, 1431655765u, 2862962005u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431661226u, 1431655765u, 2863289685u, 2863311530u, 2863311530u,
+2863311528u, 2863311530u, 1431661226u, 1431655765u, 2861913429u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431661226u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 2840941909u, 2863311530u, 1431661226u, 2863311189u, 1521134250u, 1431655765u, 1431655765u, 1431657130u, 1431655765u, 2863289685u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 1431661226u, 1431655765u, 2861913429u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431661226u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 2840941909u, 1521134250u, 1431655765u, 2857719125u, 1521134250u, 1431655765u, 1431655765u, 1431657129u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 1431661226u, 1431655765u, 2861913429u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 2840941909u, 1432005290u, 1431655765u, 2505397589u, 1521134250u, 1431655765u, 1431655765u, 1431657129u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 1431661226u, 1431655765u, 1788171605u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 2840941909u, 1431677610u, 1431655765u, 1431655765u, 1521134245u, 1431655765u, 1431655765u, 1431657129u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311528u, 2863311530u, 1431661226u, 1431655765u, 1788171605u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u,
+1431655765u, 2863224149u, 1431655786u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431657125u, 1431655765u, 2863306069u, 2863311530u, 715827882u,
+2863311520u, 2863311530u, 1431661226u, 1431655765u, 1519736149u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u,
+1431655765u, 2863224149u, 1431655786u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431661205u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 1431661226u, 1431655765u, 1520784725u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u,
+1431655765u, 2863224149u, 1431655786u, 1431655765u, 2773833045u, 1431655850u, 1431655765u, 1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431661205u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 1431677610u, 1431655765u, 1453938005u, 1431655765u, 1431655765u, 1432005285u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431677610u, 1431655765u,
+1431655765u, 2863224149u, 1431655770u, 1431655765u, 2773833045u, 1431655850u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 1431743061u, 1431655765u, 2863306069u, 2863311530u, 178956970u,
+2863311520u, 2863311530u, 1431677610u, 1431655765u, 1437246805u, 1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431677610u, 1431655765u,
+1431655765u, 2863224149u, 1431655770u, 1431655765u, 2773833045u, 1431655850u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 1454024021u, 1431655765u, 2863310165u, 2863311530u, 178956970u,
+2863311488u, 2863311530u, 1431677610u, 1431655765u, 1433053865u, 1431655765u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431677610u, 1431655765u,
+1431655765u, 2863224149u, 1431655770u, 1431655765u, 2505397589u, 1431655786u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 2863306069u, 1431655766u, 2863310165u, 2863311530u, 44739242u,
+2863311488u, 2863311530u, 1431677610u, 1431655765u, 1432005289u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u,
+1431655765u, 2863224149u, 1431655770u, 1431655765u, 2505397589u, 1431655850u, 1431655765u, 1431655765u, 1789564245u, 1431655765u, 1431655765u, 2863224149u, 1431655765u, 2863310165u, 2863311530u, 44739242u,
+2863311488u, 2863311530u, 1431743146u, 1431655765u, 1431657109u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u,
+1431655765u, 2863289685u, 1431655770u, 1431655765u, 2505397589u, 1431656106u, 1431655765u, 1431655765u, 1789547861u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 44739242u,
+2863311360u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u,
+1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431656106u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863311360u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u,
+1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431657130u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863311360u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431743146u, 1431655765u,
+1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 2863289685u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u,
+2863310848u, 2863311530u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743145u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431743146u, 1431655765u,
+1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1437248169u, 1431655765u, 1431655765u, 2863224149u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863310848u, 2863311530u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431743146u, 1431655765u,
+1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1521134229u, 1431655765u, 1431655765u, 2863224149u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863308800u, 2863311530u, 1433053866u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u,
+1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1521134165u, 1431655765u, 1431655765u, 2863224149u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2796202u,
+2863308800u, 2863311530u, 1433053866u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1521128789u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u, 699050u,
+2863300608u, 2863311530u, 1433053866u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u, 699050u,
+2863300608u, 2863311530u, 1437248170u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 174762u,
+2863300608u, 2863311530u, 1437248170u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 174762u,
+2863267840u, 2863311530u, 1454025386u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005290u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 43690u,
+2863267840u, 2863311530u, 1454025386u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005290u, 1431655765u,
+1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 43690u,
+2863136768u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 10922u,
+2863136768u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 2863306069u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 10922u,
+2862612480u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 2730u,
+2860515328u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 682u,
+2860515328u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655770u, 1431655765u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 682u,
+2852126720u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1432005289u, 1431655765u,
+1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655770u, 1431655765u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 170u,
+2818572288u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053865u, 1431655765u,
+1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655770u, 1431655765u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 42u,
+2818572288u, 2863311530u, 2863311530u, 1431655770u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 42u,
+2684354560u, 2863311530u, 2863311530u, 1431655786u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2861913429u, 1431655786u, 1431655765u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 10u,
+2147483648u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789568341u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655786u, 1431655765u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 2u,
+2147483648u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655786u, 1431655765u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 2u,
+0u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655786u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 0u,
+0u, 2863311528u, 2863311530u, 1431657130u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1433053861u, 1431655765u,
+1431655765u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 715827882u, 0u,
+0u, 2863311520u, 2863311530u, 1431661226u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248165u, 1431655765u,
+1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863289685u, 2863311530u, 178956970u, 0u,
+0u, 2863311488u, 2863311530u, 1431677610u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 178956970u, 0u,
+0u, 2863311488u, 2863311530u, 1431677610u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 1431655850u, 1431655765u, 1431655765u, 2863310165u, 2863311530u, 44739242u, 0u,
+0u, 2863311360u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521133909u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431655850u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 11184810u, 0u,
+0u, 2863310848u, 2863311530u, 1433053866u, 1431655765u, 1431655765u, 2857719125u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431655850u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2796202u, 0u,
+0u, 2863308800u, 2863311530u, 1437248170u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311509u, 2863311530u, 699050u, 0u,
+0u, 2863300608u, 2863311530u, 1437248170u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1437248149u, 1431655765u,
+1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 174762u, 0u,
+0u, 2863267840u, 2863311530u, 1454025386u, 1431655765u, 1431655765u, 2857719125u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1454025365u, 1431655765u,
+1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 43690u, 0u,
+0u, 2863136768u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1454025365u, 1431655765u,
+1431655765u, 1454025301u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 10922u, 0u,
+0u, 2862612480u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 2861913429u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1454025365u, 1431655765u,
+1431655765u, 1521134165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 2730u, 0u,
+0u, 2860515328u, 2863311530u, 2863311530u, 1431655766u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u,
+2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 2773833045u, 2863311530u, 2863311530u, 682u, 0u,
+0u, 2852126720u, 2863311530u, 2863311530u, 1431655770u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u,
+2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431656106u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 170u, 0u,
+0u, 2818572288u, 2863311530u, 2863311530u, 1431655786u, 1431655765u, 2861913429u, 1431655850u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u,
+2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2861913429u, 2863311530u, 2863311530u, 42u, 0u,
+0u, 2684354560u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 2862962005u, 1431655850u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u,
+2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 10u, 0u,
+0u, 2147483648u, 2863311530u, 2863311530u, 1431657130u, 1431655765u, 2862962005u, 1431655850u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311509u, 2863311530u,
+2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2u, 0u,
+0u, 0u, 2863311530u, 2863311530u, 1431661226u, 1431655765u, 2862962005u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1454025386u,
+2863311509u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863289685u, 2863311530u, 2863311530u, 0u, 0u,
+0u, 0u, 2863311528u, 2863311530u, 1431677610u, 1431655765u, 2863224149u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1437248170u,
+2863311509u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655765u, 2863310165u, 2863311530u, 715827882u, 0u, 0u,
+0u, 0u, 2863311520u, 2863311530u, 1432005290u, 1431655765u, 2863224149u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1437248170u,
+2863311509u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431657130u, 1431655765u, 2863311189u, 2863311530u, 178956970u, 0u, 0u,
+0u, 0u, 2863311488u, 2863311530u, 1433053866u, 1431655765u, 2863224149u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1437248170u,
+2863311509u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863311445u, 2863311530u, 44739242u, 0u, 0u,
+0u, 0u, 2863310848u, 2863311530u, 1437248170u, 1431655765u, 2863224149u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1437248170u,
+2863311445u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863311525u, 2863311530u, 2796202u, 0u, 0u,
+0u, 0u, 2863308800u, 2863311530u, 1521134250u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1433053866u,
+2863311445u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 1431655765u, 2863311529u, 2863311530u, 699050u, 0u, 0u,
+0u, 0u, 2863300608u, 2863311530u, 1789569706u, 1431655765u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 1433053866u,
+2863311445u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 2505397589u, 2863311530u, 2863311530u, 174762u, 0u, 0u,
+0u, 0u, 2863267840u, 2863311530u, 2863311530u, 1431655766u, 2863289685u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1432005290u,
+2863311189u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431661226u, 2773833045u, 2863311530u, 2863311530u, 43690u, 0u, 0u,
+0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1431655786u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1432005290u,
+2863311189u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 2857719125u, 2863311530u, 2863311530u, 2730u, 0u, 0u,
+0u, 0u, 2860515328u, 2863311530u, 2863311530u, 1431655850u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1431743146u,
+2863310165u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2862962005u, 2863311530u, 2863311530u, 682u, 0u, 0u,
+0u, 0u, 2852126720u, 2863311530u, 2863311530u, 1431657130u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1431743146u,
+2863306069u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2863224149u, 2863311530u, 2863311530u, 170u, 0u, 0u,
+0u, 0u, 2684354560u, 2863311530u, 2863311530u, 1431677610u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1431677610u,
+2863306069u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2863306069u, 2863311530u, 2863311530u, 10u, 0u, 0u,
+0u, 0u, 2147483648u, 2863311530u, 2863311530u, 1431743146u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 1431661226u,
+2863289685u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2863311189u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2863311528u, 2863311530u, 1433053866u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 1431657130u,
+2862962005u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2863311445u, 2863311530u, 715827882u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2863311530u, 1454025386u, 2863310165u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 1431656106u,
+2861913429u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431677610u, 2863311525u, 2863311530u, 178956970u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311360u, 2863311530u, 1789569706u, 1789569365u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 1431655786u,
+2857719125u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431743146u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1789569366u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 1431655770u,
+2773833045u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773920425u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863300608u, 2863311530u, 2863311530u, 1789569386u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 1431655766u,
+2505397589u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857806505u, 2863311530u, 2863311530u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863267840u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1789569706u, 1431655765u,
+1431655765u, 2863311529u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863049385u, 2863311530u, 2863311530u, 43690u, 0u, 0u, 0u,
+0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1521134250u, 1431655765u,
+1431655765u, 2863311525u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1454025386u, 1431655765u,
+1431655765u, 2863311509u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u,
+0u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1433053866u, 1431655765u,
+1431655765u, 2863311189u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 42u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1432005290u, 1431655765u,
+1431655765u, 2863310165u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 2u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431655765u,
+1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1431656106u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 1431677610u, 1431657109u,
+1431655765u, 2863289685u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2862962005u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863308800u, 2863311530u, 2863311530u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431661225u,
+1431655765u, 2863224149u, 1431655766u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 2863311530u, 699050u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431661226u, 1431677610u,
+1431655765u, 2863224149u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 2863311530u, 43690u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 1454025386u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431657130u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311525u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 2505398954u, 1431656106u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655850u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 1431657130u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431657130u, 1431655785u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311488u, 2863311530u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2773833045u, 1431656106u, 1431655765u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863306069u, 2863311530u, 2863311530u, 44739242u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 1437248170u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431656106u, 1431655765u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863300608u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 1431655765u, 2863311530u, 2863311530u, 2863311530u, 174762u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 2863311530u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655770u, 1431655765u, 1431655765u, 1431655765u, 2857719125u, 2863311530u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 2863311530u, 1431661226u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2862962005u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 1433053866u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431657130u, 1431655765u,
+1431655765u, 2863224149u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 2863311189u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 42u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 1789569706u, 1431655765u, 1431655765u, 1431655765u, 2840941909u, 1431661226u, 1431655765u,
+1431655765u, 2863224149u, 1431655786u, 1431655765u, 1431655765u, 1431655765u, 2863311529u, 2863311530u, 2863311530u, 715827882u, 0u, 2684354560u, 682u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 682u, 0u, 2863311360u, 2863311530u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 1431655765u, 2857719125u, 1431677610u, 1431655765u,
+1431655765u, 2863289685u, 1431655786u, 1431655765u, 1431655765u, 2840941909u, 2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 2860515328u, 2730u, 0u, 0u, 0u,
+0u, 0u, 0u, 2684354560u, 10922u, 0u, 2863308800u, 2863311530u, 2863311530u, 2863311530u, 1431743146u, 1431655765u, 1431655765u, 2857719125u, 1431743146u, 1431655765u,
+1431655765u, 2863306069u, 1431655786u, 1431655765u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2863311530u, 699050u, 0u, 2863300608u, 10922u, 0u, 0u, 0u,
+0u, 0u, 0u, 2684354560u, 174762u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 1521134250u, 1431655765u, 1431655765u, 2857719125u, 1432005290u, 1431655765u,
+1431655765u, 2863310165u, 1431655786u, 1431655765u, 1431655765u, 2863311445u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 2863310848u, 43690u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2796202u, 0u, 2852126720u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655850u, 1431655765u, 2857719125u, 1433053866u, 1431655765u,
+1431655765u, 2863311189u, 1431655786u, 1431655765u, 2505397589u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 2863311488u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 44739242u, 0u, 2147483648u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1432005290u, 1431655765u, 2857719125u, 1437248170u, 1431655765u,
+1431655765u, 2863311509u, 1431655786u, 1431655765u, 2863224149u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 2863311520u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311530u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431655766u, 2857719125u, 1521134250u, 1431655765u,
+1431655765u, 2863311525u, 1431655786u, 1431655765u, 2863311509u, 2863311530u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 2863311528u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311530u, 42u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431743146u, 2861913429u, 2863311530u, 1431655765u,
+1431655765u, 2863311530u, 1431655850u, 2857719125u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 2863311530u, 174762u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311530u, 682u, 0u, 2863267840u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2861913450u, 2863311530u, 1431655786u,
+2840941909u, 2863311530u, 1431655850u, 2863311445u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 43690u, 0u, 2147483648u, 699050u, 43680u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863311530u, 10922u, 0u, 2860515328u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1431657130u,
+2862962005u, 2863311530u, 2861913514u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 682u, 0u, 2684354560u, 174762u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2863311530u, 174762u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 1432005290u,
+2863311189u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 2684354560u, 174762u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2863311530u, 699050u, 0u, 0u, 2863311520u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 178956970u, 0u, 0u, 2818572288u, 174762u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2684354560u, 2510989994u, 2796202u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 2818572288u, 174762u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2684354560u, 1437248170u, 11184810u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 2852126720u, 699050u, 699050u, 0u, 0u, 0u,
+0u, 0u, 0u, 2684354560u, 1433053866u, 44739241u, 0u, 0u, 2818572288u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 42u, 0u, 0u, 2852126720u, 2863311530u, 11184810u, 0u, 0u, 0u,
+0u, 0u, 0u, 2818572288u, 1433053866u, 44739241u, 0u, 0u, 0u, 2863311528u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 715827882u, 0u, 0u, 2860515328u, 2852126720u, 2863311530u, 178956970u, 0u, 0u, 0u,
+0u, 0u, 0u, 2818572288u, 1432005290u, 178956969u, 0u, 0u, 0u, 2863308800u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 2862612480u, 2852126722u, 2863311530u, 715827882u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 1432005290u, 178956970u, 655360u, 0u, 0u, 2862612480u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2730u, 0u, 0u, 2863311520u, 2852126730u, 2863311530u, 2863311530u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 1431743146u, 178956970u, 178946048u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 2147483648u, 2863311530u, 2852126762u, 2863311530u, 2863311530u, 0u, 0u, 0u,
+0u, 0u, 0u, 2860515328u, 2505484970u, 178956970u, 2863300608u, 2u, 0u, 0u, 2863311360u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 2818572288u, 2863311530u, 2852126762u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2860515328u, 2505484970u, 178956970u, 2863300608u, 682u, 0u, 0u, 2863136768u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10922u, 0u, 0u, 2860515328u, 2863311530u, 2818572458u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2860515328u, 2774182570u, 178956970u, 2863300608u, 43690u, 0u, 0u, 2684354560u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2863311530u, 10u, 0u, 0u, 2862612480u, 2863311530u, 2818572458u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2862612480u, 2863311530u, 44739242u, 2863136768u, 2796202u, 0u, 0u, 0u, 2863310848u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 2796202u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2684354730u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2862612480u, 2863311530u, 44739242u, 2863136768u, 715827882u, 0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 2863267840u, 2863311530u, 2684354730u, 2863311530u, 2863311530u, 10u, 0u, 0u,
+0u, 0u, 0u, 2863136768u, 2863311530u, 11184810u, 2863136768u, 2863311530u, 2730u, 0u, 0u, 0u, 2863311360u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 11184810u, 0u, 0u, 0u, 0u, 2863300608u, 2862612490u, 2147483818u, 2863311530u, 2863311530u, 10u, 0u, 0u,
+0u, 0u, 0u, 2863136768u, 2863311530u, 11184810u, 2863136768u, 2863311530u, 10922u, 0u, 0u, 0u, 2852126720u, 2863311530u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 2863311530u, 170u, 0u, 0u, 0u, 0u, 2863308800u, 2860515330u, 170u, 2863311530u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2863267840u, 2863311530u, 699050u, 2863136768u, 2863311530u, 43690u, 0u, 0u, 0u, 0u, 2863267840u, 2863311530u, 2863311530u,
+2863311530u, 2863311530u, 43690u, 0u, 0u, 0u, 0u, 2796032u, 2863310848u, 2818572288u, 42u, 2863311520u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 0u, 2863267840u, 2863139498u, 43690u, 2863136768u, 2862615210u, 43690u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u,
+2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u, 11184810u, 715827712u, 0u, 0u, 715825152u, 2863311360u, 2u, 0u, 0u,
+0u, 0u, 0u, 2863300608u, 2862613162u, 682u, 2863136768u, 2818572970u, 43690u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 11184810u, 715827712u, 0u, 0u, 0u, 2863310848u, 2u, 0u, 0u,
+0u, 0u, 0u, 2863310848u, 2862613162u, 682u, 2863136768u, 2147484330u, 43690u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2818572288u, 11184810u, 715827712u, 0u, 0u, 0u, 2863310848u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2862612650u, 2730u, 2863267840u, 682u, 43690u, 704643072u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2818572288u, 11184810u, 178956928u, 0u, 0u, 0u, 2863310848u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2862612650u, 10922u, 2863267840u, 170u, 43688u, 2863300608u, 170u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2818572288u, 2796202u, 178956928u, 0u, 11184768u, 2720u, 715827712u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2862612650u, 10922u, 2863267840u, 170u, 43680u, 2863310848u, 10922u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 178946048u, 2818572288u, 699050u, 178956960u, 0u, 11184810u, 43680u, 178956928u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311520u, 2862612522u, 43690u, 2863267840u, 44040362u, 43680u, 2863311488u, 43690u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311360u, 2147483648u, 699050u, 715827872u, 2684354560u, 44739242u, 699040u, 44739240u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311488u, 2862612522u, 43690u, 2863300608u, 178257962u, 10912u, 2863311528u, 699050u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2863311520u, 10u, 699048u, 715827872u, 2852126720u, 44739242u, 2863311520u, 11184810u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863311360u, 2862612522u, 43690u, 2863300608u, 178782250u, 2688u, 2863311530u, 11184810u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 11184768u, 2863311528u, 170u, 699040u, 715827872u, 2862612480u, 11184810u, 2863311488u, 2796202u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863308800u, 2863136938u, 43690u, 2863300608u, 178782378u, 2147483648u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 178956970u, 2863311530u, 682u, 699040u, 715827872u, 2863136768u, 2796202u, 2863311488u, 699050u, 0u, 0u, 0u,
+0u, 0u, 0u, 2863300608u, 2863136938u, 43690u, 2863308800u, 178956970u, 2684354560u, 2863311530u, 2863311530u, 0u, 178956968u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 178956970u, 2863311530u, 10922u, 699040u, 2863311520u, 2863267840u, 699050u, 2863311360u, 43690u, 0u, 0u, 0u,
+0u, 0u, 0u, 2862612480u, 2863136938u, 43690u, 2863308800u, 178956970u, 2818572288u, 11184810u, 2863311528u, 2684354560u, 2863311530u, 2u, 0u, 0u,
+0u, 0u, 10880u, 2862612480u, 178956970u, 2863311528u, 174762u, 699040u, 2863311520u, 2863267840u, 699050u, 2863310848u, 2730u, 0u, 0u, 0u,
+0u, 0u, 0u, 2852126720u, 2863136938u, 43690u, 2863308800u, 178956970u, 2852126720u, 2796202u, 2863311488u, 2852126722u, 2863311530u, 42u, 0u, 0u,
+0u, 2863136768u, 11184810u, 2863136768u, 178956970u, 2863311520u, 2796202u, 699008u, 2863311520u, 2863267842u, 699050u, 2863308800u, 170u, 0u, 0u, 0u,
+0u, 0u, 0u, 2147483648u, 2863136938u, 43690u, 2863310848u, 178956970u, 2852126720u, 699050u, 2863311360u, 2860515330u, 2863311530u, 170u, 2863311528u, 11184810u,
+2684354560u, 2863311530u, 178956970u, 2863136768u, 11184810u, 2863310848u, 11184810u, 699008u, 2863311520u, 2863136770u, 699050u, 2863300608u, 2u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863136768u, 10922u, 2863310848u, 44739242u, 2860515328u, 174762u, 2863310848u, 2863136770u, 2863311530u, 682u, 2863311530u, 715827882u,
+2818572288u, 2863311530u, 2863311530u, 2863136768u, 11184810u, 2863310848u, 178956970u, 2796160u, 2863311520u, 2147483658u, 699050u, 11010048u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2863136768u, 10922u, 2863310848u, 44738570u, 2860515328u, 174762u, 2863308800u, 2863267842u, 2863311530u, 2730u, 2863311530u, 2863311530u,
+2818572288u, 2863311530u, 2863311530u, 2860515338u, 2796202u, 2863308800u, 2863311530u, 2796192u, 2863311488u, 2147483690u, 699050u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2862612480u, 10922u, 2863311360u, 44736514u, 2862612480u, 43690u, 2863308800u, 2863300610u, 2863311530u, 10922u, 2863311530u, 2863311530u,
+2818572298u, 2863311530u, 2863311530u, 2852126762u, 2796202u, 2863308800u, 2863311530u, 2796202u, 2863311488u, 2147483818u, 174762u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2862612480u, 10922u, 2863311360u, 11182082u, 2862612480u, 43690u, 2863300608u, 2863300610u, 2863306410u, 43690u, 2863311528u, 2863311530u,
+2818572330u, 2863311530u, 2863311530u, 2818572330u, 2796202u, 2863300608u, 2863311530u, 2796202u, 2863311488u, 2147484330u, 174762u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2860515328u, 43690u, 2863311488u, 11182080u, 2862612480u, 43690u, 2863300608u, 2863308802u, 2863224170u, 174762u, 2863311520u, 2863311530u,
+2147483690u, 1521134250u, 2863311445u, 2684354730u, 2796202u, 2863300608u, 2863311530u, 2796202u, 2863311360u, 2147486378u, 174762u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2852126720u, 174762u, 2863311488u, 2793472u, 2862612480u, 43690u, 2863300608u, 2863310850u, 2862962010u, 174762u, 2863311488u, 2863311190u,
+170u, 1521134250u, 2863310165u, 2684355242u, 2796202u, 2863300608u, 2863311530u, 11184810u, 2863310848u, 2818747050u, 43690u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2818572288u, 174762u, 2863311520u, 696320u, 2863136768u, 43690u, 2863267840u, 2863310848u, 2861913434u, 699050u, 2863311488u, 2863310166u,
+170u, 1521134248u, 2863310165u, 2684355242u, 2796202u, 2863300608u, 2863311530u, 11184810u, 2863310848u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 2147483648u, 174762u, 2863311528u, 688128u, 2863136768u, 43690u, 2863267840u, 2863310848u, 2861913430u, 699050u, 2863311360u, 2863310165u,
+170u, 1521134248u, 2863306069u, 2684357290u, 11184810u, 2863267840u, 2863311530u, 11184810u, 2863308800u, 2863311530u, 10922u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684398240u, 2863311530u, 0u, 2863136768u, 43690u, 178782208u, 2863311360u, 2857719126u, 2796202u, 2863311360u, 2863310165u,
+170u, 1521134248u, 2863289685u, 2147486378u, 11184810u, 2863267840u, 2863311530u, 11184810u, 2863300608u, 2863311530u, 2730u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684354560u, 715827882u, 0u, 2863136810u, 43690u, 0u, 2863311360u, 2857719126u, 2796202u, 2863311360u, 2863310165u,
+170u, 1521134248u, 2863289685u, 2147494570u, 11184810u, 2863267840u, 2863311530u, 11184810u, 2863267840u, 2863311530u, 682u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2147483648u, 2863136938u, 43690u, 0u, 2863311360u, 2840941910u, 2796202u, 2863311360u, 2863310165u,
+170u, 1521134248u, 2863289685u, 2147494570u, 11184810u, 2863267840u, 2863311370u, 44739242u, 2863136768u, 2863311530u, 170u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2684354562u, 2862612650u, 174762u, 0u, 2863311488u, 2840941910u, 11184810u, 2863311360u, 2863310165u,
+170u, 1521134248u, 2863224149u, 2147494570u, 11184810u, 2863136768u, 2863308802u, 44739242u, 2862612480u, 2863311530u, 10u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863311530u, 2818572330u, 2862612650u, 174762u, 0u, 2863311488u, 2840941910u, 11184810u, 2863311360u, 2863310165u,
+42u, 1521134248u, 2863224149u, 2147494570u, 11184810u, 2863136768u, 2863267842u, 44739242u, 2852126720u, 2863311530u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863311488u, 2862623402u, 2862612650u, 174762u, 0u, 2863311488u, 2840941910u, 11184810u, 2863311360u, 2863311189u,
+42u, 1521134248u, 2863224149u, 2147527338u, 11184810u, 2863136768u, 2863136770u, 44739242u, 2684354560u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2863300608u, 2863311530u, 2862612522u, 699050u, 0u, 2863311488u, 2773833050u, 11184810u, 2863311360u, 2863311189u,
+10u, 1521134248u, 2863224149u, 2147527338u, 11184810u, 2863136768u, 2860515330u, 178956970u, 0u, 2796202u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2862612480u, 2863311530u, 2860515370u, 2796202u, 0u, 2863311488u, 2773833050u, 11184810u, 2863311360u, 2863311530u,
+2u, 1521134248u, 2863224149u, 2147527338u, 44739242u, 2863136768u, 2818572290u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2860515338u, 2796202u, 0u, 2863311488u, 2773833050u, 11184810u, 2863311360u, 2863311530u,
+0u, 1521134248u, 2863224149u, 43690u, 44739242u, 2862612480u, 2147483658u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2852126722u, 11184810u, 0u, 2863311488u, 2773833050u, 11184810u, 2863311360u, 715827882u,
+0u, 1521134248u, 2862962005u, 43690u, 44739242u, 2862612480u, 10u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311360u, 2852126722u, 178956970u, 11010048u, 2863311488u, 2773833050u, 11184810u, 2863311488u, 715827882u,
+0u, 1521134248u, 2862962005u, 43690u, 44739242u, 2862612480u, 10u, 178956960u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863300608u, 2818572288u, 2863311530u, 44736522u, 2863311360u, 2773833066u, 11184810u, 2863311488u, 2863311530u,
+2u, 1521134248u, 2862962005u, 43690u, 44739242u, 2862612480u, 42u, 178956800u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 715128832u, 2818572288u, 2863311530u, 44739242u, 2863311360u, 2773833066u, 11184810u, 2863311488u, 2863311530u,
+42u, 1521134240u, 2862962005u, 10922u, 178956970u, 2862612480u, 42u, 178954240u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 44739242u, 2863311360u, 2773833130u, 2796202u, 2863311488u, 2863311362u,
+42u, 1789569696u, 2862962005u, 10922u, 178956970u, 2862612480u, 170u, 178946048u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2147483648u, 2863311530u, 11184810u, 2863310848u, 2773833130u, 2796202u, 2863311488u, 2863310848u,
+170u, 1789569696u, 2863224149u, 10922u, 178956970u, 2862612480u, 2730u, 44564480u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311530u, 11184810u, 2863310848u, 2840941994u, 2796202u, 2863311488u, 2863310848u,
+682u, 1789569696u, 2863224149u, 10922u, 178956970u, 2862612480u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311520u, 2796202u, 2863308800u, 2840942250u, 699050u, 2863311488u, 2863308800u,
+682u, 1789569696u, 2863224149u, 2730u, 715827882u, 2863136768u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311488u, 699050u, 2863308800u, 2857720490u, 174762u, 2863311488u, 2863308800u,
+682u, 1789569696u, 2863224149u, 2730u, 2863311530u, 2863267842u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863310848u, 174762u, 2863300608u, 2861935274u, 174762u, 2863311488u, 2863308800u,
+682u, 1789569696u, 2863289685u, 2730u, 2863311530u, 2863267850u, 2730u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863267840u, 170u, 2863267840u, 2863311530u, 43690u, 2863311488u, 2863300608u,
+2730u, 1789569696u, 2863289685u, 682u, 2863311530u, 2863267882u, 682u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 10922u, 2863311488u, 2863300608u,
+2730u, 1789569696u, 2863306069u, 2147483818u, 2863311530u, 2863136778u, 42u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863136768u, 2863311530u, 2730u, 2863311520u, 2863300608u,
+2730u, 2863311520u, 2863310165u, 2684354730u, 2863311530u, 176160778u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2860515328u, 2863311530u, 682u, 2863311520u, 2863300610u,
+2730u, 2863311528u, 2863311530u, 2684354602u, 2863311530u, 2u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2852126720u, 2863311530u, 42u, 2863311530u, 2863267850u,
+10922u, 2863311530u, 2863311530u, 2684354562u, 178956970u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2684354560u, 2863311530u, 2147483650u, 2863311530u, 2863267882u,
+2684529322u, 2863311530u, 2863311530u, 2147483648u, 699050u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 715827880u, 2147483648u, 2863311530u, 2863267882u,
+2685053610u, 2863311530u, 715827882u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 172032u, 0u, 2863311530u, 2863136810u,
+2685053610u, 2863311530u, 11184810u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311528u, 2862612522u,
+2684529322u, 2863311530u, 174762u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2863311360u, 2860515330u,
+2147527338u, 10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u,
+0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 2818572288u,
+10922u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u);
+fn logo_tex(x: i32, y: i32) -> u32 {            // the texel's class, 0 outside the map
+  if (x < 0 || y < 0 || x >= LOGO_TX.x || y >= LOGO_TX.y) { return 0u; }
+  let w = LOGO_MAP[y * 32 + x / 16]; return (w >> (u32(x % 16) * 2u)) & 3u; }
+fn logo_draw(q: vec2<f32>, pxm: f32) -> CubeHit {   // returns coverage and colour (CubeHit is declared below; WGSL allows any order)
+  var h = CubeHit(0., vec3(0.));
+  if (abs(q.x) > LOGO_W * 0.5 + pxm || q.y < -pxm || q.y > LOGO_H + pxm) { return h; }   // cost (R19): the bounding box first
+  let uv = vec2((q.x / LOGO_W + 0.5) * f32(LOGO_TX.x), (1. - q.y / LOGO_H) * f32(LOGO_TX.y)) - 0.5;   // texel space, y down
+  let i = vec2<i32>(floor(uv)); let fr = uv - floor(uv);
+  var c = vec3(0.); var a = 0.;
+  for (var k = 0; k < 4; k++) {
+    let o = vec2(k % 2, k / 2); let wgt = select(1. - fr.x, fr.x, o.x == 1) * select(1. - fr.y, fr.y, o.y == 1);
+    let t = logo_tex(i.x + o.x, i.y + o.y);
+    if (t > 0u) { c += LOGO_COL[t] * wgt; a += wgt; } }
+  h.cov = clamp(a, 0., 1.); h.col = c / max(a, 1e-4);
+  return h; }
+// ---- 13 YOBOT SQUINT (V34): from the template's default scene (OMS_Vizzie_Shader_YobotSquint_Base_White_V02.wgsl, its seven source outlines) ----
+const YB_DOME_COL = vec3(0.92, 0.92, 0.92);        // yobot_squint_dome: white, as in the source (eyes cut out)
+const YB_MOUTH_COL = vec3(0.92, 0.92, 0.92);       // yobot_squint_mouth: white, as in the source
+const YB_HEADPHONES_COL = vec3(0.92, 0.92, 0.92);  // yobot_squint_headphones: white, as in the source (cup openings cut out)
+const YB_EYE_COL = vec3(0., 0., 0.);               // yobot_squint_eye.R / .L: fill colour when filled
+const YB_EYE_FILL: f32 = 0.;                       // yobot_squint_eye.R / .L: 0 = open, as in the source (what is behind shows through) · 1 = filled
+const YB_CUP_COL = vec3(0., 0., 0.);               // yobot_squint_cup.R / .L: fill colour when filled
+const YB_CUP_FILL: f32 = 0.;                       // yobot_squint_cup.R / .L: 0 = open, as in the source · 1 = filled
+const YB_DOME_SHOW: f32 = 1.;                      // each object shown (1) or hidden (0)
+const YB_EYE_R_SHOW: f32 = 1.;
+const YB_EYE_L_SHOW: f32 = 1.;
+const YB_MOUTH_SHOW: f32 = 1.;
+const YB_HEADPHONES_SHOW: f32 = 1.;
+const YB_CUP_R_SHOW: f32 = 1.;
+const YB_CUP_L_SHOW: f32 = 1.;
+const YB_OPACITY: f32 = 0.75;                      // V1.3.22a (BLOG0309, Wes): the whole Yobot at 75% strength over the scene, as one layer (overlaps not doubled)
+var<private> YB_P: array<vec2<f32>, 306> = array<vec2<f32>, 306>(
+  vec2(-0.59242,-0.42455), vec2(-0.58314,-0.46187), vec2(-0.57109,-0.49966), vec2(0.57009,-0.49966), vec2(0.58214,-0.46189),
+  vec2(0.59142,-0.42457), vec2(0.59829,-0.38673), vec2(0.60370,-0.33558), vec2(0.60492,-0.29679), vec2(0.60316,-0.25028),
+  vec2(0.59260,-0.17493), vec2(0.57766,-0.11695), vec2(0.55727,-0.06136), vec2(0.53174,-0.00844), vec2(0.50138,0.04147),
+  vec2(0.46650,0.08810), vec2(0.42740,0.13111), vec2(0.38438,0.17021), vec2(0.33776,0.20510), vec2(0.28784,0.23546),
+  vec2(0.23493,0.26098), vec2(0.17933,0.28137), vec2(0.12136,0.29631), vec2(0.06131,0.30550), vec2(-0.00050,0.30864),
+  vec2(-0.06232,0.30550), vec2(-0.12237,0.29631), vec2(-0.18034,0.28137), vec2(-0.23594,0.26098), vec2(-0.28885,0.23546),
+  vec2(-0.33877,0.20510), vec2(-0.38539,0.17021), vec2(-0.43856,0.12071), vec2(-0.47664,0.07677), vec2(-0.51042,0.02929),
+  vec2(-0.53960,-0.02140), vec2(-0.56387,-0.07502), vec2(-0.58292,-0.13124), vec2(-0.59646,-0.18976), vec2(-0.60416,-0.25028),
+  vec2(-0.60579,-0.30975), vec2(-0.60254,-0.36122), vec2(-0.42339,-0.14188), vec2(-0.37050,-0.14934), vec2(-0.32064,-0.16166),
+  vec2(-0.27411,-0.17777), vec2(-0.23121,-0.19663), vec2(-0.19224,-0.21719), vec2(-0.12728,-0.25924), vec2(-0.08162,-0.29553),
+  vec2(-0.05453,-0.32085), vec2(-0.09804,-0.33534), vec2(-0.12684,-0.34729), vec2(-0.16747,-0.37991), vec2(-0.19072,-0.39348),
+  vec2(-0.20381,-0.39800), vec2(-0.21786,-0.40022), vec2(-0.23287,-0.39954), vec2(-0.24883,-0.39536), vec2(-0.26572,-0.38709),
+  vec2(-0.28030,-0.37690), vec2(-0.30347,-0.35293), vec2(-0.31248,-0.33963), vec2(-0.32644,-0.31158), vec2(-0.35109,-0.23296),
+  vec2(-0.36547,-0.20198), vec2(-0.37768,-0.18294), vec2(-0.39778,-0.15926), vec2(-0.41111,-0.14814), vec2(0.43123,-0.13933),
+  vec2(0.37485,-0.15244), vec2(0.32046,-0.17006), vec2(0.26860,-0.19110), vec2(0.21983,-0.21449), vec2(0.17471,-0.23915),
+  vec2(0.09765,-0.28799), vec2(0.04188,-0.32903), vec2(0.00790,-0.35716), vec2(0.05704,-0.35206), vec2(0.09533,-0.35250),
+  vec2(0.10737,-0.35641), vec2(0.14112,-0.37551), vec2(0.16265,-0.38082), vec2(0.17622,-0.38178), vec2(0.21038,-0.37885),
+  vec2(0.23151,-0.37435), vec2(0.25757,-0.36618), vec2(0.27865,-0.35620), vec2(0.29535,-0.34474), vec2(0.30827,-0.33212),
+  vec2(0.31801,-0.31865), vec2(0.33031,-0.29045), vec2(0.34297,-0.23798), vec2(0.35240,-0.21795), vec2(0.36502,-0.19889),
+  vec2(0.37958,-0.18081), vec2(0.40284,-0.15767), vec2(0.41783,-0.14630), vec2(-0.56991,-0.49966), vec2(-0.56637,-0.51421),
+  vec2(-0.56037,-0.52765), vec2(-0.55218,-0.53973), vec2(-0.54205,-0.55019), vec2(-0.53025,-0.55877), vec2(-0.51703,-0.56522),
+  vec2(-0.50264,-0.56928), vec2(-0.48734,-0.57069), vec2(0.49410,-0.57021), vec2(0.51602,-0.56511), vec2(0.52923,-0.55867),
+  vec2(0.54103,-0.55011), vec2(0.55116,-0.53967), vec2(0.55935,-0.52761), vec2(0.56536,-0.51419), vec2(0.56892,-0.49966),
+  vec2(-0.91724,-0.19101), vec2(-0.91333,-0.22643), vec2(-0.90431,-0.25715), vec2(-0.89032,-0.28056), vec2(-0.87664,-0.29173),
+  vec2(-0.86516,-0.33679), vec2(-0.84825,-0.37805), vec2(-0.83099,-0.40573), vec2(-0.80946,-0.42976), vec2(-0.79259,-0.44340),
+  vec2(-0.77062,-0.45665), vec2(-0.74002,-0.47044), vec2(-0.71264,-0.47995), vec2(-0.67677,-0.48948), vec2(-0.64999,-0.49438),
+  vec2(-0.61401,-0.49796), vec2(-0.58333,-0.49838), vec2(-0.59982,-0.44079), vec2(-0.60934,-0.39088), vec2(-0.61515,-0.33285),
+  vec2(-0.61520,-0.27033), vec2(-0.61272,-0.23824), vec2(-0.60624,-0.19266), vec2(-0.59704,-0.15044), vec2(-0.58577,-0.11172),
+  vec2(-0.55967,-0.04525), vec2(-0.53957,-0.00549), vec2(-0.52147,0.02514), vec2(-0.57496,0.04190), vec2(-0.55614,0.11580),
+  vec2(-0.53258,0.10934), vec2(-0.48444,0.16692), vec2(-0.45230,0.19917), vec2(-0.42373,0.22462), vec2(-0.39124,0.25037),
+  vec2(-0.35478,0.27573), vec2(-0.28497,0.31527), vec2(-0.22082,0.34259), vec2(-0.15141,0.36407), vec2(-0.11389,0.37250),
+  vec2(-0.06980,0.37958), vec2(-0.00217,0.38459), vec2(0.06664,0.37979), vec2(0.13775,0.36711), vec2(0.18034,0.35568),
+  vec2(0.21989,0.34253), vec2(0.28404,0.31521), vec2(0.35385,0.27567), vec2(0.39031,0.25030), vec2(0.42280,0.22455),
+  vec2(0.45137,0.19911), vec2(0.48350,0.16685), vec2(0.53165,0.10927), vec2(0.55521,0.11573), vec2(0.57415,0.04131),
+  vec2(0.52147,0.02475), vec2(0.53957,-0.00588), vec2(0.55967,-0.04563), vec2(0.58577,-0.11211), vec2(0.59704,-0.15083),
+  vec2(0.60624,-0.19305), vec2(0.61272,-0.23862), vec2(0.61520,-0.27071), vec2(0.61515,-0.33324), vec2(0.60934,-0.39127),
+  vec2(0.59982,-0.44118), vec2(0.58333,-0.49877), vec2(0.61401,-0.49835), vec2(0.64999,-0.49477), vec2(0.67677,-0.48987),
+  vec2(0.71264,-0.48033), vec2(0.74002,-0.47082), vec2(0.77062,-0.45704), vec2(0.79259,-0.44378), vec2(0.80946,-0.43015),
+  vec2(0.83099,-0.40611), vec2(0.84825,-0.37844), vec2(0.86516,-0.33718), vec2(0.87578,-0.29255), vec2(0.89032,-0.28094),
+  vec2(0.90431,-0.25754), vec2(0.91333,-0.22681), vec2(0.91740,-0.18212), vec2(0.91502,-0.14649), vec2(0.90780,-0.11183),
+  vec2(0.89563,-0.08036), vec2(0.88471,-0.06226), vec2(0.86406,-0.04110), vec2(0.84275,-0.03033), vec2(0.83107,-0.00887),
+  vec2(0.81650,0.01100), vec2(0.79859,0.02840), vec2(0.78824,0.03588), vec2(0.76847,0.04630), vec2(0.74242,0.05404),
+  vec2(0.71491,0.05700), vec2(0.69131,0.05687), vec2(0.65513,0.14818), vec2(0.68046,0.15775), vec2(0.66096,0.19294),
+  vec2(0.62473,0.24876), vec2(0.58274,0.30264), vec2(0.54077,0.34815), vec2(0.49084,0.39391), vec2(0.43247,0.43821),
+  vec2(0.38287,0.46944), vec2(0.32286,0.50047), vec2(0.25727,0.52701), vec2(0.19766,0.54543), vec2(0.12854,0.56053),
+  vec2(0.06705,0.56852), vec2(-0.00153,0.57154), vec2(-0.06798,0.56858), vec2(-0.12947,0.56060), vec2(-0.19860,0.54550),
+  vec2(-0.26890,0.52322), vec2(-0.33133,0.49703), vec2(-0.38381,0.46950), vec2(-0.43340,0.43828), vec2(-0.49177,0.39398),
+  vec2(-0.54170,0.34821), vec2(-0.58367,0.30271), vec2(-0.62566,0.24882), vec2(-0.66190,0.19301), vec2(-0.68139,0.15782),
+  vec2(-0.65606,0.14824), vec2(-0.69210,0.05728), vec2(-0.71492,0.05738), vec2(-0.74243,0.05442), vec2(-0.76847,0.04669),
+  vec2(-0.78824,0.03627), vec2(-0.79859,0.02878), vec2(-0.81650,0.01139), vec2(-0.83107,-0.00849), vec2(-0.84275,-0.02995),
+  vec2(-0.86406,-0.04071), vec2(-0.88471,-0.06188), vec2(-0.90024,-0.08997), vec2(-0.91075,-0.12275), vec2(-0.91634,-0.15798),
+  vec2(-0.68062,-0.40712), vec2(-0.70309,-0.40205), vec2(-0.72360,-0.39425), vec2(-0.74975,-0.37998), vec2(-0.76915,-0.36605),
+  vec2(-0.78207,-0.35474), vec2(-0.78879,-0.32105), vec2(-0.79436,-0.27502), vec2(-0.79607,-0.23329), vec2(-0.79465,-0.19691),
+  vec2(-0.78904,-0.15446), vec2(-0.78041,-0.11876), vec2(-0.77011,-0.08967), vec2(-0.75443,-0.05803), vec2(-0.73894,-0.03596),
+  vec2(-0.69102,-0.03615), vec2(-0.65460,-0.04067), vec2(-0.63369,-0.04885), vec2(-0.62874,-0.05493), vec2(-0.62807,-0.05855),
+  vec2(-0.65113,-0.13007), vec2(-0.66435,-0.19856), vec2(-0.66974,-0.24850), vec2(-0.67217,-0.29500), vec2(-0.67221,-0.34980),
+  vec2(-0.66882,-0.40788), vec2(0.66878,-0.40866), vec2(0.67197,-0.35820), vec2(0.67247,-0.30978), vec2(0.67084,-0.26486),
+  vec2(0.66652,-0.21585), vec2(0.65517,-0.14756), vec2(0.64138,-0.09673), vec2(0.62835,-0.06145), vec2(0.62874,-0.05532),
+  vec2(0.63773,-0.04672), vec2(0.66138,-0.03972), vec2(0.69842,-0.03617), vec2(0.73840,-0.03616), vec2(0.75443,-0.05842),
+  vec2(0.77011,-0.09006), vec2(0.78278,-0.12745), vec2(0.79078,-0.16482), vec2(0.79543,-0.20899), vec2(0.79589,-0.24711),
+  vec2(0.79296,-0.29027), vec2(0.78264,-0.35456), vec2(0.76352,-0.37080), vec2(0.74172,-0.38527), vec2(0.72360,-0.39464),
+  vec2(0.70309,-0.40244)
+);
+// signed distance to one closed contour (negative inside) + outward gradient (from the source shader)
+fn ybPoly(p: vec2<f32>, s: i32, n: i32, mn: vec2<f32>, mx: vec2<f32>) -> vec3<f32> {
+  let c = (mn + mx) * 0.5; let hb = (mx - mn) * 0.5;
+  let q = abs(p - c) - hb;
+  let bd = length(max(q, vec2(0.)));
+  if (bd > 0.12) { return vec3(bd, normalize(p - c)); }
+  var dmin = 1e9; var cl = vec2(0.); var inn = false;
+  var j = s + n - 1;
+  for (var i = s; i < s + n; i++) {
+    let a = YB_P[j]; let b = YB_P[i];
+    let e = b - a; let t = clamp(dot(p - a, e) / dot(e, e), 0., 1.); let qq = a + e * t; let dd = dot(p - qq, p - qq);
+    if (dd < dmin) { dmin = dd; cl = qq; }
+    if (((b.y > p.y) != (a.y > p.y)) && (p.x < (a.x - b.x) * (p.y - b.y) / (a.y - b.y) + b.x)) { inn = !inn; }
+    j = i;
+  }
+  let d = sqrt(dmin); let sg = select(1., -1., inn);
+  return vec3(d * sg, (p - cl) / max(d, 1e-6) * sg);
+}
+// Yobot Squint, rest pose (logo units, y up): signed distance to each of the seven outlines, negative inside
+// dome = dome outline minus both eyes · headphones = headphones outline minus both cup openings (as in the source)
+struct YB { dome: f32, eyeR: f32, eyeL: f32, mouth: f32, hp: f32, cupR: f32, cupL: f32, };
+fn yobotParts(ph: vec2<f32>) -> YB {
+  let dome = ybPoly(ph, 0, 42, vec2(-0.6058, -0.4997), vec2(0.6049, 0.3086)).x;
+  let eyeR = ybPoly(ph, 42, 27, vec2(-0.4234, -0.4002), vec2(-0.0545, -0.1419)).x;
+  let eyeL = ybPoly(ph, 69, 29, vec2(0.0079, -0.3818), vec2(0.4312, -0.1393)).x;
+  let mouth = ybPoly(ph, 98, 17, vec2(-0.5699, -0.5707), vec2(0.5689, -0.4997)).x;
+  let hp = ybPoly(ph, 115, 140, vec2(-0.9172, -0.4988), vec2(0.9174, 0.5715)).x;
+  let cupR = ybPoly(ph, 255, 26, vec2(-0.7961, -0.4079), vec2(-0.6281, -0.0360)).x;
+  let cupL = ybPoly(ph, 281, 25, vec2(0.6284, -0.4087), vec2(0.7959, -0.0362)).x;
+  return YB(max(max(dome, -eyeR), -eyeL), eyeR, eyeL, mouth, max(max(hp, -cupR), -cupL), cupR, cupL);
+}
+// coverage of one signed distance over one pixel
+fn ybCover(d: f32, px: f32) -> f32 { return 1. - smoothstep(-px, px, d); }
 struct CubeHit { cov: f32, col: vec3<f32>, };
 fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x, z); t: music time, beats
   var h = CubeHit(0., vec3(0.));
@@ -3743,26 +4743,46 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
   let px = max(pxm * 1000., 1e-4);
   let m = vec2(q.x, -q.y) * 1000.;                         // the drawing's millimetres: x right, y up
   let r = length(m);
+  let live = u.v[1].y >= 1.;                               // V36: the music has started: the drums come in on bar 1 (2.31 s); bar 0 is the YouTube video's silence, so nothing happens before it
+  let pace = amuRow(4u, i32(u.v[3].w));
+  let hiStrobe = live && pace.lvl.y > 0.5 && pace.lvl.y < 1.5 && fract(t) < 0.15;   // V35/V36: the highest pace spans (pace level 1), a white flash on every kick (the first 15 % of the beat)
   if (r < 2300.) {
     L = litOver(L, max(r - 1778., 1382. - r), COL_BAR, px);         // 06 BAR COUNTER, 396 mm, outer edge at the truss's
     L = litOver(L, max(r - 1487., 979. - r), COL_EQUIP, px);        // 07 EQUIPMENT COUNTER, the fronts to 50 mm past the mixers
     L = litOver(L, max(r - 1778., 1679. - r), COL_TRUSS, px);       // 04 TRUSS, 99 mm
     let a = atan2(m.y, m.x); let ap = (floor(a / 1.5707963) + 0.5) * 1.5707963;   // 05 TRUSS POSTS at 45, 135, 225, 315 degrees
-    let pc = vec2(cos(ap), sin(ap)) * 1728.5; let pl = m - pc; let ca = cos(ap); let sa = sin(ap);
-    L = litOver(L, cdjRect(vec2(ca * pl.x + sa * pl.y, -sa * pl.x + ca * pl.y), vec2(0.), vec2(49.5), 0.), COL_POST, px);
     if (r < 1530.) {
+      let curTrack = trackAt(u32(max(u.v[1].y, 0.)));     // V36: the counter's track, for the CDJ screens
       for (var i = 0u; i < 20u; i++) {                      // 01 CDJ-3000s 1-16, 02 DJM-A9s 1-4
         let u = RING[i]; let d = (q - u.xy) * 1000.;
         let l = vec2(u.z * d.x + u.w * d.y, -u.w * d.x + u.z * d.y);
-        if (RING_TYPE[i] == 0u) { if (abs(l.x) < 146. && abs(l.y) < 208.) { L = artCdj(L, l + vec2(164.5, 227.), px); } }
+        if (RING_TYPE[i] == 0u) { if (abs(l.x) < 146. && abs(l.y) < 208.) { L = artCdj(L, l + vec2(164.5, 227.), px);
+          let sp = vec2(l.x, -(l.y + 227. - 101.5));          // V36: the touchscreen, y up, from its centre (art 164.5, 101.5)
+          if (abs(sp.x) < 88. && abs(sp.y) < 50.) {            // one line of blue digits: the next track this deck plays (the deck he is at: the counter's number)
+            if (!live) { continue; }                           // V36: dark until the music starts
+            let n = unitTrack(i, curTrack);
+            let dg = array<u32, 4>((n / 1000u) % 10u, (n / 100u) % 10u, (n / 10u) % 10u, n % 10u);
+            var s = 1e9; for (var j = 0; j < 4; j++) { s = min(s, ledDigit(sp, vec2((f32(j) - 1.5) * 34., 0.), 48., dg[j])); }
+            E = cdjOver(E, s, LCD_BLUE, px);
+          } } }
         else { if (abs(l.x) < 205. && abs(l.y) < 246.) { L = artA9(L, l + vec2(203.7, 214.15), px); } }
       }
     }
     let al = (round(a / 0.7853982)) * 0.7853982;             // 08 LIGHTS 1-8: 250 x 125 mm, 250 mm outside the truss
     let lc = vec2(cos(al), sin(al)) * 2090.5; let ll = m - lc; let cl = cos(al); let sl = sin(al);
-    let ls = u32(max(u.v[5].x, 0.)) % 4u;                   // the section's light state: 0 white · 1 red · 2 blue · 3 off
-    E = edgeOver(E, cdjRect(vec2(cl * ll.x + sl * ll.y, -sl * ll.x + cl * ll.y), vec2(0.), vec2(62.5, 125.), 0.), LIGHT_CYCLE[ls], px);
-    E = cdjOver(E, r - 150., select(COL_OFF, COL_LIGHT, ls == 3u), px);
+    let ls = u32(max(u.v[5].x, 0.)) % 3u;                   // the section's light state: 0 white · 1 red · 2 blue (V26: no off state; the lights are always on)
+    E = edgeOver(E, cdjRect(vec2(cl * ll.x + sl * ll.y, -sl * ll.x + cl * ll.y), vec2(0.), vec2(62.5, 125.), 0.), select(vec3(0.), LIGHT_CYCLE[ls], live), px);
+    // 09 SPOTLIGHT's housing is not drawn (V28): only its light shows, below
+    if (r > 1550. && r < 1910.) {                             // 05 TRUSS POSTS 1-4, on the music (V27, V29): a full lap of the truss every bar, a strobe and a pulse on every beat
+      let orbit = select(0., fract(t / 4.) * 6.2831853, live);   // V36: still until the music starts                  // V29: round the truss, a full lap every bar (1, 2, 3, 4), like bearings
+      let pulse = select(1., 1. + 0.25 * pow(1. - fract(t), 2.), live);        // up to 25 % bigger on the beat, easing back
+      let strobe = select(vec3(0.), vec3(1.), live && fract(t) < 0.15);   // V30: a strobe: a white flash on every kick (the first 15 % of the beat), black the rest
+      for (var i = 0u; i < 4u; i++) {
+        let ap = 0.7853982 + f32(i) * 1.5707963 + orbit; let pl = m - vec2(cos(ap), sin(ap)) * 1728.5;
+        let cs = cos(ap); let sn = sin(ap);                   // V29: no turn of their own; they stay square to the ring
+        E = edgeOver(E, cdjRect(vec2(cs * pl.x + sn * pl.y, -sn * pl.x + cs * pl.y), vec2(0.), vec2(49.5 * pulse), 0.), strobe, px);
+      }
+    }
     let pose = djPose(u.v[3].y); let dd = m - pose.p;        // 03 DJ, moving on the track mapping, facing his unit, over the spotlight so he always shows
     if (dot(dd, dd) < 202500.) {
       let bar = amuRow(3u, i32(u.v[1].y)); let react = settings[1].y;       // this bar's drum and bass, 0 to 1 in the song's range
@@ -3771,16 +4791,33 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
       var hx = tk * 747796405u + 2891336453u; hx = ((hx >> ((hx >> 28u) + 4u)) ^ hx) * 277803737u; hx = (hx >> 22u) ^ hx;
       let big = 1. + 2. * f32(hx % 1024u) / 1023.;
       let swing = 0.0872665 * big * bar.norm.y * react * sin(3.1415927 * t);   // V20: the arms swing at the shoulders, a beat each way, with the bass; 5 degrees x 1 to 3 (V22)
-      let ax = vec2(-pose.f.y, pose.f.x); E = djOwn(E, vec2(dot(dd, ax), -dot(dd, pose.f)), vec2(0.), px, nod, swing, pose.tw); }   // 09 SPOTLIGHT, Ø 300 mm, over the centre: on while the lights are off
+      let bob = 1. - 0.10 * pose.out * (0.5 - 0.5 * cos(6.2831853 * t));   // V24: out on the travel ring he bobs, knees bending once a beat: up to 10 % smaller from above
+      let ax = vec2(-pose.f.y, pose.f.x); E = djOwn(E, vec2(dot(dd, ax), -dot(dd, pose.f)) / bob, vec2(0.), px / bob, nod, swing, pose.tw); }   // 09 SPOTLIGHT, Ø 300 mm, over the centre: on while the lights are off
   }
-  if (abs(m.x + 3608.) < 320. && abs(m.y + 2000.) < 300.) {   // 11 CAN, side on, 3.5 x: 53 x 133 mm, red label 6.6 to 123.3 mm up
-    let e3 = (m - vec2(-3608., -2000.)) / 3.5;
-    E = cdjOver(E, cdjRect(e3, vec2(0.), vec2(26.5, 66.5), 3.) * 3.5, CAN_ALU, px);
-    E = cdjOver(E, cdjRect(e3, vec2(0., (6.6 + 123.3) * 0.5 - 66.5), vec2(26.5, (123.3 - 6.6) * 0.5), 0.) * 3.5, CAN_RED, px);
+  if (abs(m.x - 3500.) < 500. && abs(m.y - 1500.) < 400.) {   // 13 YOBOT SQUINT (V34): top right, where the clock was (X 3 to 4, Y 1 to 2); the template's own Yobot, 0.9 m wide, white, eyes and cups open
+    let ys = 490.; let yb = yobotParts((m - vec2(3500., 1500.)) / ys);   // logo units (about 1.83 wide)
+    E = cdjOver(E, min(yb.hp, min(yb.dome, yb.mouth)) * ys, YB_BLACK, px);   // V36: black, as in the app; eyes and cups open to the canvas
+    if (hiStrobe) { E = cdjOver(E, min(min(yb.eyeR, yb.eyeL), min(yb.cupR, yb.cupL)) * ys, vec3(1.), px); }   // V36: eyes and cups strobe white with the spotlight (highest pace)
   }
-  if (length(m - vec2(3500., 1500.)) < 520.) {               // 10 LED TIMER, face on, Ø 1 m, top right (X 3 to 4, Y 1 to 2)
+  for (var ci = 0; ci < 2; ci++) {                          // 11 CANS (V33): bottom left with the JNO logo, bottom right with the Juice logo; side on, 1 m tall
+    let cc = select(vec2(3500., -1500.), vec2(-3500., -1500.), ci == 0);   // X -4 to -3 / 3 to 4, Y -2 to -1
+    if (abs(m.x - cc.x) < 230. && abs(m.y - cc.y) < 520.) {
+      let k = 1000. / 133.; let e3 = (m - cc) / k;           // can millimetres, centre at its middle (53 x 133 mm x 7.52)
+      E = edgeOver(E, cdjRect(e3, vec2(0.), vec2(26.5, 66.5), 3.) * k, CAN_ALU, px);
+      E = edgeOver(E, cdjRect(e3, vec2(0., (6.6 + 123.3) * 0.5 - 66.5), vec2(26.5, (123.3 - 6.6) * 0.5), 0.) * k, CAN_RED, px);
+      let lw = 0.34;                                         // each logo 340 mm wide, centred on the can
+      if (ci == 0) {                                         // JNO, from Blocks/Decals/JNO
+        let lq = (m - cc) / 1000. / lw + vec2(0., JNO_HALF.y);
+        let lg = jno_draw(lq, px / 1000. / lw); E = CdjLayer(E.c * (1. - lg.a) + lg.rgb, E.a * (1. - lg.a) + lg.a);
+      } else {                                               // Juice Recordings, from Blocks/Decals/Juice (its 2 m wide asset scaled to 340 mm)
+        let sc = LOGO_W / lw; let lq = (m - cc) / 1000. * sc + vec2(0., LOGO_H * 0.5);
+        let lg = logo_draw(lq, px / 1000. * sc); E = CdjLayer(E.c * (1. - lg.cov) + lg.col * lg.cov, E.a * (1. - lg.cov) + lg.cov);
+      }
+    }
+  }
+  if (length(m - vec2(-3500., 1500.)) < 520.) {              // 10 LED TIMER, face on, Ø 1 m, top left (X -4 to -3, Y 1 to 2; V34, was top right)
     let secs = u32(max(u.v[3].y, 0.) * 60. / max(amuT.head[3].y, 1.));   // elapsed time from 1.1.1: song beats (u.v[3].y, slot 13) at the AMU tempo (amuT.head[3].y)
-    E = ledTimer(E, (m - vec2(3500., 1500.)) / 500., px / 500., secs, trackAt(u32(max(u.v[1].y, 0.))));   // top the elapsed time; bottom the track count
+    E = ledTimer(E, (m - vec2(-3500., 1500.)) / 500., px / 500., secs, select(0u, trackAt(u32(max(u.v[1].y, 0.))), live));   // top the elapsed time; bottom the track count (V36: 0000 until the music starts)
   }
   if (m.x > 2200. && m.x < 2800. && m.y < -1350. && m.y > -1900.) {   // 12 PATCH CABLES 1-4
     let cy = clamp(round((m.y + 1400.) / -150.), 0., 3.) * -150. - 1400.; let c = m - vec2(2500., cy);
@@ -3790,10 +4827,13 @@ fn p1k_draw(q: vec2<f32>, pxm: f32, t: f32) -> CubeHit {   // q: plan metres (x,
   // the light: the ring of lights faces in, so the wash starts faint just inside them and builds to full over the equipment; outside it is black
   let wash = pow(clamp((2350. - r) / 900., 0., 1.), 1.6);   // 0 beyond the lights · about 0.14 at the lights · 0.55 at the truss · 0.86 at the bar counter · 1 from the equipment in
   let albedo = L.c + vec3(1. - L.a);                        // white ground under the parts
-  let ls = u32(max(u.v[5].x, 0.)) % 4u;                   // the section's light state, as for the lights
-  let spot = pow(clamp(1. - r / 1300., 0., 1.), 1.2);       // 09 SPOTLIGHT's pool: full under it, gone by 1.3 m (inside the equipment)
-  var light = select(LIGHT_CYCLE[ls] * wash, COL_LIGHT * spot, ls == 3u);   // red or blue from the ring of lights; with them off, white from the spotlight
-  if (u.v[5].x >= amuT.head[0].y - 1.) { light = vec3(1.); }   // V15: the last AMU section only: everything in its standard colour, all over (house lights up)
+  let ls = u32(max(u.v[5].x, 0.)) % 3u;                   // the section's light state, as for the lights
+  var light = LIGHT_CYCLE[ls] * wash;                      // white, red or blue from the ring of lights
+  // V35: 09 SPOTLIGHT strobes in the highest pace spans: pace level 1 (lvl.y, 1 = highest; about 33 in this mix)
+  if (hiStrobe) { light += COL_LIGHT * (1. - smoothstep(850., 1000., r)); }   // added to the lights, not instead: the centre circle, where the DJ moves; V32: a strobe from overhead, a full white flash on every kick (the first 15 % of the beat)
+  if (u.v[5].x >= amuT.head[0].y - 1.) { light = vec3(1.); }
+  if (!live) { light = vec3(0.); }                          // V36: the lights off until the music starts
+  light = max(light, vec3(mix(BG_FAR, BG_NEAR, 1. - smoothstep(2000., 3600., r))));   // V36: the canvas floor: dim grey, a little lighter round the ring and lights, never black   // V15: the last AMU section only: everything in its standard colour, all over (house lights up)
   let lit = albedo * light;
   h.cov = 1.; h.col = E.c + lit * (1. - E.a);
   return h; }
@@ -8106,7 +9146,7 @@ main().catch(e=>{ note('Error: '+e.message); });
     e.preventDefault(); e.stopPropagation(); const L=document.getElementById('labLibSec'), off=!L.classList.contains('pr-libcol'); window.__glide(L,()=>L.classList.toggle('pr-libcol',off)); showMessage('LIBRARY: list '+(off?'hidden':'shown'),'state'); },true); })();
 </script>
 <script>
-// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V12, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
+// ===================== Lab: YouTube as PLAY's sound source (OMS_Vizzie_Lab_YouTube_V13, 2026-12-10, from Vizzie Beta V1.8.16d) =====================
 // Not a build. The question: can PLAY's deck run on YouTube's player (IFrame Player API) for its sound, with the AMU made from the master driving the
 // clock and the shader, PLAY's transport, scrubbing and the chips driving the player? The player's time is the position; Vizzie never gets its audio.
 // The source object has the same shape as makeDeckAudio's (currentTime, play, pause, paused, rate, lockAt, gain, pre), so the deck code is untouched.
