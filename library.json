@@ -10,8 +10,7 @@
       "link": "https://lab.onemanshyo.com/qpad/",
       "app": "Vizzie",
       "thumb": "qpad/thumb.jpg",
-      "card": "",
-      "card_title": "QPad - Interactive looping and cue point triggering based on music"
+      "card": "Interactive looping and cue point triggering based on music"
     },
     {
       "slug": "project-1000-r3imagine",
@@ -22,8 +21,7 @@
       "link": "https://lab.onemanshyo.com/project-1000-r3imagine/",
       "app": "Vizzie",
       "thumb": "project-1000-r3imagine/thumb.jpg",
-      "card": "",
-      "card_title": "Project 1000 R3imagine - James Hype's 1000 Track DJ Set"
+      "card": "James Hype's 1000 Track DJ Set"
     }
   ]
 }
