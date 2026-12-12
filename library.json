@@ -22,6 +22,28 @@
       "app": "Vizzie",
       "thumb": "project-1000-r3imagine/thumb.jpg",
       "card": "Interactive visualizer companion for James Hype's 1000 Track DJ Set and Guinness World Record. Lets you view the YouTube stream and visualizer side by side."
+    },
+    {
+      "slug": "vizzie",
+      "title": "Vizzie",
+      "description": "Vizzie, the ONEMANSHYO music visualizer: WGSL shaders driven by a song's music understanding, with a deck, a mixer and a performance view, in the browser.",
+      "date": "2026-12-10",
+      "type": "app",
+      "link": "https://vizzie.onemanshyo.com/",
+      "app": "Vizzie",
+      "thumb": "thumbs/vizzie.jpg",
+      "card": "Music-driven WGSL shader visuals with a deck, a mixer and a performance view. The audio engine and music time clock every lab project runs on."
+    },
+    {
+      "slug": "dojo",
+      "title": "Dojo",
+      "description": "Dojo, the original ONEMANSHYO app: a DJ tool to create, organize and perform live audio-reactive visuals, in the browser.",
+      "date": "2026-11-13",
+      "type": "app",
+      "link": "https://dojo.onemanshyo.com/",
+      "app": "Dojo",
+      "thumb": "thumbs/dojo.jpg",
+      "card": "The original OMS app. Create, organize and perform live audio-reactive visuals as a DJ tool."
     }
   ]
 }
