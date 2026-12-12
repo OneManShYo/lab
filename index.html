@@ -19,4 +19,11 @@ footer{color:var(--mute);font-size:12px;margin-top:40px}
 <a class="card" href="project-1000-r3imagine/"><div class="t">Project 1000 R3imagine</div><div class="d">James Hype's 1000 Track DJ Set, played from YouTube, with Vizzie's visuals driven by the set's music understanding. Video and audio © their creator, via YouTube.</div></a>
 <a class="card" href="qpad/"><div class="t">QPad</div><div class="d">Finger drumming on a song's music understanding: its sections, segments, phrases, bars and beats as pads. Tap to jump, hold to slip, pinch to zoom. Built on Vizzie. Best on an iPad, landscape.</div></a>
 <footer>OneManShYo · lab.onemanshyo.com</footer>
+<script>
+/* The cards come from library.json (the same list onemanshyo.com's Lab page reads); the cards above are the fallback. */
+fetch('library.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(!j||!j.items||!j.items.length) return; const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.querySelectorAll('a.card').forEach(a=>a.remove()); const f=document.querySelector('footer');
+  j.items.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(it=>f.insertAdjacentHTML('beforebegin','<a class="card" href="'+e(it.slug)+'/"><div class="t">'+e(it.title)+'</div><div class="d">'+e(it.description)+'</div></a>')); }).catch(()=>{});
+</script>
+
 </main></body></html>
