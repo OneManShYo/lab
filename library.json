@@ -10,7 +10,7 @@
       "link": "https://lab.onemanshyo.com/qpad/",
       "app": "Vizzie",
       "thumb": "qpad/thumb.jpg",
-      "card": "Interactive looping and cue point triggering based on music"
+      "card": "Interactive looping and cue point triggering multi-surface interface. Automagically maps any song to playable music based trigger cues using Apple Music Understanding Framework."
     },
     {
       "slug": "project-1000-r3imagine",
@@ -21,7 +21,7 @@
       "link": "https://lab.onemanshyo.com/project-1000-r3imagine/",
       "app": "Vizzie",
       "thumb": "project-1000-r3imagine/thumb.jpg",
-      "card": "James Hype's 1000 Track DJ Set"
+      "card": "Interactive visualizer companion for James Hype's 1000 Track DJ Set and Guinness World Record. Lets you view the YouTube stream and visualizer side by side."
     }
   ]
 }
