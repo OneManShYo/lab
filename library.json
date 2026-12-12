@@ -8,7 +8,9 @@
       "date": "2026-12-12",
       "type": "page",
       "link": "https://lab.onemanshyo.com/qpad/",
-      "app": "Vizzie"
+      "app": "Vizzie",
+      "thumb": "qpad/thumb.jpg",
+      "card": "Finger drumming on a song's music understanding."
     },
     {
       "slug": "project-1000-r3imagine",
@@ -17,7 +19,9 @@
       "date": "2026-12-11",
       "type": "page",
       "link": "https://lab.onemanshyo.com/project-1000-r3imagine/",
-      "app": "Vizzie"
+      "app": "Vizzie",
+      "thumb": "project-1000-r3imagine/thumb.jpg",
+      "card": "James Hype's 1000 Track DJ Set with Vizzie visuals."
     }
   ]
 }
