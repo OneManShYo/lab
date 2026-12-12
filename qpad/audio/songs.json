@@ -10,10 +10,107 @@
    },
    "label": "Sticky Bumps",
    "catalog": "SB 202409P01",
-   "bpm": 126,
+   "bpm": 126.0,
    "mp3": "ForTheBitches/ForTheBitches_FOMO_ItsWesSmithYo-Zukie-Remix_SB_202409P01_126BPM.mp3",
    "amu": "ForTheBitches/ForTheBitches_FOMO_ItsWesSmithYo-Zukie-Remix_SB_202409P01_126BPM_sozo_v2_AMU.json",
    "cover": null,
+   "stems": null
+  },
+  {
+   "folder": "BassBumpin",
+   "title": "Bass Bumpin",
+   "artist": "Wes Smith",
+   "credit": {
+    "title": "Bass Bumpin",
+    "artist": "Wes Smith"
+   },
+   "label": "Juice Recordings",
+   "catalog": "JR1725",
+   "bpm": 134.0,
+   "mp3": "BassBumpin/BassBumpin_WesSmith_JRSR438.mp3",
+   "amu": "BassBumpin/BassBumpin_WesSmith_JRSR438_sozo_v2_AMU.json",
+   "cover": "BassBumpin/JR1725_BassBumpin_and_TimeToLaugh_1000.jpg",
+   "stems": null
+  },
+  {
+   "folder": "FollowYou",
+   "title": "Follow You",
+   "artist": "Wes Smith, Dirty Kicks",
+   "credit": {
+    "title": "Follow You",
+    "artist": "Wes Smith, Dirty Kicks"
+   },
+   "label": "Juice Recordings (USA)",
+   "catalog": "JR2205",
+   "bpm": 127.0,
+   "mp3": "FollowYou/FollowYou_WesSmith-DirtyKicks_JRSR540.mp3",
+   "amu": "FollowYou/FollowYou_WesSmith-DirtyKicks_JRSR540_sozo_v2_AMU.json",
+   "cover": "FollowYou/JR2205_RollUp_Cover_1000.jpg",
+   "stems": null
+  },
+  {
+   "folder": "InYourArms",
+   "title": "In Your Arms",
+   "artist": "Wes Smith, Short Stack",
+   "credit": {
+    "title": "In Your Arms",
+    "artist": "Wes Smith, Short Stack"
+   },
+   "label": "Juice Recordings (USA)",
+   "catalog": "JR2205",
+   "bpm": 102.0,
+   "mp3": "InYourArms/InYourArms_WesSmith-ShortStack_JRSR533.mp3",
+   "amu": "InYourArms/InYourArms_WesSmith-ShortStack_JRSR533_sozo_v2_AMU.json",
+   "cover": "InYourArms/JR2205_RollUp_Cover_1000.jpg",
+   "stems": null
+  },
+  {
+   "folder": "MakeItWork",
+   "title": "Make It Work",
+   "artist": "Wes Smith, Low End Hustler",
+   "credit": {
+    "title": "Make It Work",
+    "artist": "Wes Smith, Low End Hustler"
+   },
+   "label": "Juice Recordings (USA)",
+   "catalog": "JR2205",
+   "bpm": 97.0,
+   "mp3": "MakeItWork/MakeItWork_WesSmith-LowEndHustler_JRSR537.mp3",
+   "amu": "MakeItWork/MakeItWork_WesSmith-LowEndHustler_JRSR537_sozo_v2_AMU.json",
+   "cover": "MakeItWork/JR2205_RollUp_Cover_1000.jpg",
+   "stems": [
+    {
+     "role": "drums",
+     "mp3": "MakeItWork/Stems/MakeItWork_WesSmith-LowEndHustler_JRSR537_STEM-Drums.mp3"
+    },
+    {
+     "role": "bass",
+     "mp3": "MakeItWork/Stems/MakeItWork_WesSmith-LowEndHustler_JRSR537_STEM-Bass.mp3"
+    },
+    {
+     "role": "vocals",
+     "mp3": "MakeItWork/Stems/MakeItWork_WesSmith-LowEndHustler_JRSR537_STEM-Vocals.mp3"
+    },
+    {
+     "role": "other",
+     "mp3": "MakeItWork/Stems/MakeItWork_WesSmith-LowEndHustler_JRSR537_STEM-Other.mp3"
+    }
+   ]
+  },
+  {
+   "folder": "TimeToLaugh",
+   "title": "Time To Laugh",
+   "artist": "Wes Smith",
+   "credit": {
+    "title": "Time To Laugh",
+    "artist": "Wes Smith"
+   },
+   "label": "Juice Recordings",
+   "catalog": "JR1725",
+   "bpm": 134.0,
+   "mp3": "TimeToLaugh/TimeToLaugh_WesSmith_JRSR439.mp3",
+   "amu": "TimeToLaugh/TimeToLaugh_WesSmith_JRSR439_sozo_v2_AMU.json",
+   "cover": "TimeToLaugh/JR1725_BassBumpin_and_TimeToLaugh_1000.jpg",
    "stems": null
   }
  ]
